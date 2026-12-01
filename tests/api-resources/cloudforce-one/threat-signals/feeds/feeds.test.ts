@@ -46,6 +46,7 @@ const runTests = (client: PartialCloudflare<{ cloudforceOne: { threatSignals: { 
       display_name: 'display_name',
       enabled: true,
       poll_interval_s: 60,
+      tagging_enabled: true,
       title: 'title',
       url: 'https://example.com',
     });
@@ -120,6 +121,7 @@ const runTests = (client: PartialCloudflare<{ cloudforceOne: { threatSignals: { 
         display_name: 'display_name',
         enabled: true,
         poll_interval_s: 60,
+        tagging_enabled: true,
         title: 'title',
       },
     );

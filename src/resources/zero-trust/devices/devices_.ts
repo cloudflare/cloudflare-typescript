@@ -14,6 +14,32 @@ export class BaseDevices extends APIResource {
   ] as const);
 
   /**
+   * Updates properties of a WARP device.
+   *
+   * @example
+   * ```ts
+   * const device =
+   *   await client.zeroTrust.devices.devices.update(
+   *     'device_id',
+   *     { account_id: 'account_id' },
+   *   );
+   * ```
+   */
+  update(
+    deviceID: string,
+    params: DeviceUpdateParams,
+    options?: RequestOptions,
+  ): APIPromise<DeviceUpdateResponse> {
+    const { account_id, ...body } = params;
+    return (
+      this._client.patch(path`/accounts/${account_id}/devices/physical-devices/${deviceID}`, {
+        body,
+        ...options,
+      }) as APIPromise<{ result: DeviceUpdateResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
+
+  /**
    * Lists WARP devices.
    *
    * @example
@@ -108,6 +134,186 @@ export class BaseDevices extends APIResource {
 export class Devices extends BaseDevices {}
 
 export type DeviceListResponsesCursorPagination = CursorPagination<DeviceListResponse>;
+
+/**
+ * A WARP Device.
+ */
+export interface DeviceUpdateResponse {
+  /**
+   * The unique ID of the device.
+   */
+  id: string;
+
+  /**
+   * The number of active registrations for the device. Active registrations are
+   * those which haven't been revoked or deleted.
+   */
+  active_registrations: number;
+
+  /**
+   * The RFC3339 timestamp when the device was created.
+   */
+  created_at: string;
+
+  /**
+   * The RFC3339 timestamp when the device was last seen.
+   */
+  last_seen_at: string | null;
+
+  /**
+   * The name of the device.
+   */
+  name: string;
+
+  /**
+   * Tags assigned to the device. An empty object if the device has no tags.
+   */
+  tags: { [key: string]: string };
+
+  /**
+   * The RFC3339 timestamp when the device was last updated.
+   */
+  updated_at: string;
+
+  /**
+   * Version of the WARP client.
+   */
+  client_version?: string | null;
+
+  /**
+   * The RFC3339 timestamp when the device was deleted.
+   */
+  deleted_at?: string | null;
+
+  /**
+   * The device operating system.
+   */
+  device_type?: string | null;
+
+  /**
+   * A string that uniquely identifies the hardware or virtual machine (VM).
+   */
+  hardware_id?: string | null;
+
+  /**
+   * The last seen registration for the device.
+   */
+  last_seen_registration?: DeviceUpdateResponse.LastSeenRegistration | null;
+
+  /**
+   * The last user to use the WARP device.
+   */
+  last_seen_user?: DeviceUpdateResponse.LastSeenUser | null;
+
+  /**
+   * The device MAC address.
+   */
+  mac_address?: string | null;
+
+  /**
+   * The device manufacturer.
+   */
+  manufacturer?: string | null;
+
+  /**
+   * The model name of the device.
+   */
+  model?: string | null;
+
+  /**
+   * True if this device is in
+   * [multi-user mode](https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/deployment/mdm-deployment/windows-multiuser/).
+   */
+  multiuser?: boolean;
+
+  /**
+   * The device operating system version number.
+   */
+  os_version?: string | null;
+
+  /**
+   * Additional operating system version details. For Windows, the UBR (Update Build
+   * Revision). For Mac or iOS, the Product Version Extra. For Linux, the
+   * distribution name and version.
+   */
+  os_version_extra?: string | null;
+
+  /**
+   * @deprecated **Deprecated**: IP information is provided by DEX - see
+   * https://developers.cloudflare.com/api/resources/zero_trust/subresources/dex/subresources/fleet_status/subresources/devices/methods/list/
+   */
+  public_ip?: string | null;
+
+  /**
+   * The device serial number.
+   */
+  serial_number?: string | null;
+}
+
+export namespace DeviceUpdateResponse {
+  /**
+   * The last seen registration for the device.
+   */
+  export interface LastSeenRegistration {
+    /**
+     * A summary of the device profile evaluated for the registration.
+     */
+    policy?: LastSeenRegistration.Policy | null;
+  }
+
+  export namespace LastSeenRegistration {
+    /**
+     * A summary of the device profile evaluated for the registration.
+     */
+    export interface Policy {
+      /**
+       * The ID of the device settings profile.
+       */
+      id: string;
+
+      /**
+       * Whether the device settings profile is the default profile for the account.
+       */
+      default: boolean;
+
+      /**
+       * Whether the device settings profile was deleted.
+       */
+      deleted: boolean;
+
+      /**
+       * The name of the device settings profile.
+       */
+      name: string;
+
+      /**
+       * The RFC3339 timestamp of when the device settings profile last changed for the
+       * registration.
+       */
+      updated_at: string;
+    }
+  }
+
+  /**
+   * The last user to use the WARP device.
+   */
+  export interface LastSeenUser {
+    /**
+     * UUID.
+     */
+    id?: string;
+
+    /**
+     * The contact email address of the user.
+     */
+    email?: string;
+
+    /**
+     * The enrolled device user's name.
+     */
+    name?: string;
+  }
+}
 
 /**
  * A WARP Device.
@@ -473,6 +679,19 @@ export namespace DeviceGetResponse {
 
 export type DeviceRevokeResponse = unknown;
 
+export interface DeviceUpdateParams {
+  /**
+   * Path param
+   */
+  account_id: string;
+
+  /**
+   * Body param: Replaces all tags assigned to the physical device. An empty object
+   * removes all tags.
+   */
+  tags?: { [key: string]: string };
+}
+
 export interface DeviceListParams extends CursorPaginationParams {
   /**
    * Path param
@@ -595,11 +814,13 @@ export interface DeviceRevokeParams {
 
 export declare namespace Devices {
   export {
+    type DeviceUpdateResponse as DeviceUpdateResponse,
     type DeviceListResponse as DeviceListResponse,
     type DeviceDeleteResponse as DeviceDeleteResponse,
     type DeviceGetResponse as DeviceGetResponse,
     type DeviceRevokeResponse as DeviceRevokeResponse,
     type DeviceListResponsesCursorPagination as DeviceListResponsesCursorPagination,
+    type DeviceUpdateParams as DeviceUpdateParams,
     type DeviceListParams as DeviceListParams,
     type DeviceDeleteParams as DeviceDeleteParams,
     type DeviceGetParams as DeviceGetParams,

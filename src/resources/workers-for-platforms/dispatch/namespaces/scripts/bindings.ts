@@ -90,7 +90,8 @@ export type BindingGetResponse =
   | BindingGetResponse.WorkersBindingKindWorkflow
   | BindingGetResponse.WorkersBindingKindWasmModule
   | BindingGetResponse.WorkersBindingKindVPCService
-  | BindingGetResponse.WorkersBindingKindVPCNetwork;
+  | BindingGetResponse.WorkersBindingKindVPCNetwork
+  | BindingGetResponse.WorkersBindingKindWorkerLoader;
 
 export namespace BindingGetResponse {
   export interface WorkersBindingKindAI {
@@ -914,6 +915,18 @@ export namespace BindingGetResponse {
      * UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
      */
     tunnel_id?: string;
+  }
+
+  export interface WorkersBindingKindWorkerLoader {
+    /**
+     * A JavaScript variable name for the binding.
+     */
+    name: string;
+
+    /**
+     * The kind of resource that the binding provides.
+     */
+    type: 'worker_loader';
   }
 }
 

@@ -44,6 +44,7 @@ const runTests = (client: PartialCloudflare<{ radar: { dns: BaseDNS } }>) => {
       client.radar.dns.summaryV2(
         'AS',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           cacheHit: [true],
           continent: ['string'],
@@ -88,6 +89,7 @@ const runTests = (client: PartialCloudflare<{ radar: { dns: BaseDNS } }>) => {
       client.radar.dns.timeseries(
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           cacheHit: [true],
           continent: ['string'],
@@ -132,6 +134,7 @@ const runTests = (client: PartialCloudflare<{ radar: { dns: BaseDNS } }>) => {
         'AS',
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           cacheHit: [true],
           continent: ['string'],

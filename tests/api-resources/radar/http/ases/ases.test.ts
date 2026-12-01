@@ -43,6 +43,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: { ases: BaseAses } 
     await expect(
       client.radar.http.ases.get(
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

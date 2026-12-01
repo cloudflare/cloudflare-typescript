@@ -46,6 +46,28 @@ const runTests = (
     const response = await client.workersForPlatforms.dispatch.namespaces.create({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       name: 'my-dispatch-namespace',
+      trusted_workers: false,
+    });
+  });
+
+  test('update: only required params', async () => {
+    const responsePromise = client.workersForPlatforms.dispatch.namespaces.update('my-dispatch-namespace', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('update: required and optional params', async () => {
+    const response = await client.workersForPlatforms.dispatch.namespaces.update('my-dispatch-namespace', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      name: 'my-dispatch-namespace',
+      trusted_workers: false,
     });
   });
 
@@ -84,6 +106,27 @@ const runTests = (
   test('delete: required and optional params', async () => {
     const response = await client.workersForPlatforms.dispatch.namespaces.delete('my-dispatch-namespace', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+    });
+  });
+
+  test('edit: only required params', async () => {
+    const responsePromise = client.workersForPlatforms.dispatch.namespaces.edit('my-dispatch-namespace', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('edit: required and optional params', async () => {
+    const response = await client.workersForPlatforms.dispatch.namespaces.edit('my-dispatch-namespace', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      name: 'my-dispatch-namespace',
+      trusted_workers: false,
     });
   });
 

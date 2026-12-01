@@ -78,7 +78,8 @@ export interface CTAlertingSubscription {
   /**
    * Email addresses that receive CT alert notifications for the zone. A maximum of
    * 100 addresses may be configured. Each address must be a valid RFC 5322 email
-   * address and must not contain a comma.
+   * address and must not contain a comma. Omitted from responses when no addresses
+   * are configured.
    */
   emails?: Array<string>;
 }
@@ -97,7 +98,8 @@ export interface AlertingEditParams {
   /**
    * Body param: Email addresses that receive CT alert notifications for the zone. A
    * maximum of 100 addresses may be configured. Each address must be a valid RFC
-   * 5322 email address and must not contain a comma.
+   * 5322 email address and must not contain a comma. Omitted from responses when no
+   * addresses are configured.
    */
   emails?: Array<string>;
 }

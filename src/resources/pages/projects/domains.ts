@@ -2,7 +2,11 @@
 
 import { APIResource } from '../../../core/resource';
 import { APIPromise } from '../../../core/api-promise';
-import { PagePromise, SinglePage } from '../../../core/pagination';
+import {
+  PagePromise,
+  V4PagePaginationArray,
+  type V4PagePaginationArrayParams,
+} from '../../../core/pagination';
 import { RequestOptions } from '../../../internal/request-options';
 import { path } from '../../../internal/utils/path';
 
@@ -59,12 +63,12 @@ export class BaseDomains extends APIResource {
     projectName: string,
     params: DomainListParams,
     options?: RequestOptions,
-  ): PagePromise<DomainListResponsesSinglePage, DomainListResponse> {
-    const { account_id } = params;
+  ): PagePromise<DomainListResponsesV4PagePaginationArray, DomainListResponse> {
+    const { account_id, ...query } = params;
     return this._client.getAPIList(
       path`/accounts/${account_id}/pages/projects/${projectName}/domains`,
-      SinglePage<DomainListResponse>,
-      options,
+      V4PagePaginationArray<DomainListResponse>,
+      { query, ...options },
     );
   }
 
@@ -151,7 +155,7 @@ export class BaseDomains extends APIResource {
 }
 export class Domains extends BaseDomains {}
 
-export type DomainListResponsesSinglePage = SinglePage<DomainListResponse>;
+export type DomainListResponsesV4PagePaginationArray = V4PagePaginationArray<DomainListResponse>;
 
 export interface DomainCreateResponse {
   id: string;
@@ -340,9 +344,9 @@ export interface DomainCreateParams {
   name: string;
 }
 
-export interface DomainListParams {
+export interface DomainListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   account_id: string;
 }
@@ -393,7 +397,7 @@ export declare namespace Domains {
     type DomainDeleteResponse as DomainDeleteResponse,
     type DomainEditResponse as DomainEditResponse,
     type DomainGetResponse as DomainGetResponse,
-    type DomainListResponsesSinglePage as DomainListResponsesSinglePage,
+    type DomainListResponsesV4PagePaginationArray as DomainListResponsesV4PagePaginationArray,
     type DomainCreateParams as DomainCreateParams,
     type DomainListParams as DomainListParams,
     type DomainDeleteParams as DomainDeleteParams,

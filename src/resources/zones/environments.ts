@@ -181,6 +181,11 @@ export namespace EnvironmentCreateResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -203,6 +208,11 @@ export namespace EnvironmentUpdateResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -225,6 +235,11 @@ export namespace EnvironmentListResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -247,6 +262,11 @@ export namespace EnvironmentDeleteResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -269,6 +289,11 @@ export namespace EnvironmentEditResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -291,6 +316,11 @@ export namespace EnvironmentRollbackResponse {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursor;
 
     ref: string;
@@ -321,6 +351,11 @@ export namespace EnvironmentCreateParams {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursorParam;
 
     ref: string;
@@ -351,6 +386,11 @@ export namespace EnvironmentUpdateParams {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursorParam;
 
     ref: string;
@@ -395,6 +435,11 @@ export namespace EnvironmentEditParams {
 
     name: string;
 
+    /**
+     * Pagination cursors for the list of items. Pass a value as the `cursor` query
+     * parameter to request the next or previous set of records. Cursors are opaque
+     * string tokens; make no assumptions about their content or length.
+     */
     position: ItemsAPI.ListCursorParam;
 
     ref: string;

@@ -49,7 +49,7 @@ const runTests = (client: PartialCloudflare<{ abuseReports: { mitigations: BaseM
       effective_before: '2009-11-10T23:00:00Z',
       entity_type: 'url_pattern',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       sort: 'type,asc',
       status: 'pending',
       type: 'type',

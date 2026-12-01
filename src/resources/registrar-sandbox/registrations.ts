@@ -55,17 +55,30 @@ export class BaseRegistrations extends APIResource {
    *
    * @example
    * ```ts
-   * const registration = await client.registrarSandbox.registrations.create({
-   *   account_id: '023e105f4ecef8ad9ca31a8372d0c353',
-   *   domain_name: 'my-brand-example.io',
-   *   contacts: {
-   *     administrator: { ... },
-   *     billing: { ... },
-   *     registrant: { ... },
-   *     technical: { ... },
-   *   },
-   *   years: 1,
-   * });
+   * const registration =
+   *   await client.registrarSandbox.registrations.create({
+   *     account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *     domain_name: 'my-brand-example.ca',
+   *     contact_extensions: { ca_legal_type: 'CCT' },
+   *     contacts: {
+   *       registrant: {
+   *         email: 'ada@example.ca',
+   *         phone: '+1.6135550100',
+   *         postal_info: {
+   *           address: {
+   *             city: 'Ottawa',
+   *             country_code: 'CA',
+   *             postal_code: 'K1A 0B1',
+   *             state: 'ON',
+   *             street: '123 Queen St',
+   *           },
+   *           name: 'Ada Lovelace',
+   *           organization: 'Example Canada Inc',
+   *         },
+   *       },
+   *     },
+   *     years: 1,
+   *   });
    * ```
    */
   create(params: RegistrationCreateParams, options?: RequestOptions): APIPromise<RegistrationCreateResponse> {

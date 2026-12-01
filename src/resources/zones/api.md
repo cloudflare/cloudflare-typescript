@@ -230,6 +230,20 @@ Methods:
 
 - <code title="get /zones/{zone_id}/available_rate_plans">client.zones.ratePlans.<a href="./src/resources/zones/rate-plans.ts">get</a>({ ...params }) -> RatePlanGetResponsesSinglePage</code>
 
+## OhttpGateway
+
+Types:
+
+- <code><a href="./src/resources/zones/ohttp-gateway.ts">OhttpGatewayCreateResponse</a></code>
+- <code><a href="./src/resources/zones/ohttp-gateway.ts">OhttpGatewayDeleteResponse</a></code>
+- <code><a href="./src/resources/zones/ohttp-gateway.ts">OhttpGatewayGetResponse</a></code>
+
+Methods:
+
+- <code title="put /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttpGateway.<a href="./src/resources/zones/ohttp-gateway.ts">create</a>({ ...params }) -> OhttpGatewayCreateResponse</code>
+- <code title="delete /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttpGateway.<a href="./src/resources/zones/ohttp-gateway.ts">delete</a>({ ...params }) -> OhttpGatewayDeleteResponse</code>
+- <code title="get /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttpGateway.<a href="./src/resources/zones/ohttp-gateway.ts">get</a>({ ...params }) -> OhttpGatewayGetResponse</code>
+
 ## Entitlements
 
 Types:

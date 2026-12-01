@@ -1463,7 +1463,9 @@ export namespace IdentityProvider {
       scopes?: Array<string>;
 
       /**
-       * The token_endpoint URL of your IdP
+       * The token_endpoint URL of your IdP. Updates that change its origin (scheme,
+       * host, or port) require client_secret in the request. Path-only changes do not
+       * require client_secret.
        */
       token_url?: string;
     }
@@ -2221,7 +2223,8 @@ export namespace IdentityProvider {
       header_attributes?: Array<Config.HeaderAttribute>;
 
       /**
-       * X509 certificate to verify the signature in the SAML authentication response
+       * X509 certificate to verify the signature in the SAML authentication response.
+       * Mutually exclusive with `metadata_url`.
        */
       idp_public_certs?: Array<string>;
 
@@ -2237,6 +2240,13 @@ export namespace IdentityProvider {
        * enforces a URL length limit.
        */
       max_sso_url_length?: number;
+
+      /**
+       * HTTPS URL of the IdP's SAML metadata document from which Access reads the
+       * signing certificates used to verify SAML authentication responses. Mutually
+       * exclusive with `idp_public_certs`.
+       */
+      metadata_url?: string;
 
       /**
        * Sign the SAML authentication request with Access credentials. To verify the
@@ -3262,7 +3272,9 @@ export namespace IdentityProviderParam {
       scopes?: Array<string>;
 
       /**
-       * The token_endpoint URL of your IdP
+       * The token_endpoint URL of your IdP. Updates that change its origin (scheme,
+       * host, or port) require client_secret in the request. Path-only changes do not
+       * require client_secret.
        */
       token_url?: string;
     }
@@ -3620,7 +3632,8 @@ export namespace IdentityProviderParam {
       header_attributes?: Array<Config.HeaderAttribute>;
 
       /**
-       * X509 certificate to verify the signature in the SAML authentication response
+       * X509 certificate to verify the signature in the SAML authentication response.
+       * Mutually exclusive with `metadata_url`.
        */
       idp_public_certs?: Array<string>;
 
@@ -3636,6 +3649,13 @@ export namespace IdentityProviderParam {
        * enforces a URL length limit.
        */
       max_sso_url_length?: number;
+
+      /**
+       * HTTPS URL of the IdP's SAML metadata document from which Access reads the
+       * signing certificates used to verify SAML authentication responses. Mutually
+       * exclusive with `idp_public_certs`.
+       */
+      metadata_url?: string;
 
       /**
        * Sign the SAML authentication request with Access credentials. To verify the
@@ -4905,7 +4925,9 @@ export namespace IdentityProviderListResponse {
       scopes?: Array<string>;
 
       /**
-       * The token_endpoint URL of your IdP
+       * The token_endpoint URL of your IdP. Updates that change its origin (scheme,
+       * host, or port) require client_secret in the request. Path-only changes do not
+       * require client_secret.
        */
       token_url?: string;
     }
@@ -5663,7 +5685,8 @@ export namespace IdentityProviderListResponse {
       header_attributes?: Array<Config.HeaderAttribute>;
 
       /**
-       * X509 certificate to verify the signature in the SAML authentication response
+       * X509 certificate to verify the signature in the SAML authentication response.
+       * Mutually exclusive with `metadata_url`.
        */
       idp_public_certs?: Array<string>;
 
@@ -5679,6 +5702,13 @@ export namespace IdentityProviderListResponse {
        * enforces a URL length limit.
        */
       max_sso_url_length?: number;
+
+      /**
+       * HTTPS URL of the IdP's SAML metadata document from which Access reads the
+       * signing certificates used to verify SAML authentication responses. Mutually
+       * exclusive with `idp_public_certs`.
+       */
+      metadata_url?: string;
 
       /**
        * Sign the SAML authentication request with Access credentials. To verify the
@@ -6898,7 +6928,9 @@ export declare namespace IdentityProviderCreateParams {
       scopes?: Array<string>;
 
       /**
-       * The token_endpoint URL of your IdP
+       * The token_endpoint URL of your IdP. Updates that change its origin (scheme,
+       * host, or port) require client_secret in the request. Path-only changes do not
+       * require client_secret.
        */
       token_url?: string;
     }
@@ -7316,7 +7348,8 @@ export declare namespace IdentityProviderCreateParams {
       header_attributes?: Array<Config.HeaderAttribute>;
 
       /**
-       * X509 certificate to verify the signature in the SAML authentication response
+       * X509 certificate to verify the signature in the SAML authentication response.
+       * Mutually exclusive with `metadata_url`.
        */
       idp_public_certs?: Array<string>;
 
@@ -7332,6 +7365,13 @@ export declare namespace IdentityProviderCreateParams {
        * enforces a URL length limit.
        */
       max_sso_url_length?: number;
+
+      /**
+       * HTTPS URL of the IdP's SAML metadata document from which Access reads the
+       * signing certificates used to verify SAML authentication responses. Mutually
+       * exclusive with `idp_public_certs`.
+       */
+      metadata_url?: string;
 
       /**
        * Sign the SAML authentication request with Access credentials. To verify the
@@ -8202,7 +8242,9 @@ export declare namespace IdentityProviderUpdateParams {
       scopes?: Array<string>;
 
       /**
-       * The token_endpoint URL of your IdP
+       * The token_endpoint URL of your IdP. Updates that change its origin (scheme,
+       * host, or port) require client_secret in the request. Path-only changes do not
+       * require client_secret.
        */
       token_url?: string;
     }
@@ -8620,7 +8662,8 @@ export declare namespace IdentityProviderUpdateParams {
       header_attributes?: Array<Config.HeaderAttribute>;
 
       /**
-       * X509 certificate to verify the signature in the SAML authentication response
+       * X509 certificate to verify the signature in the SAML authentication response.
+       * Mutually exclusive with `metadata_url`.
        */
       idp_public_certs?: Array<string>;
 
@@ -8636,6 +8679,13 @@ export declare namespace IdentityProviderUpdateParams {
        * enforces a URL length limit.
        */
       max_sso_url_length?: number;
+
+      /**
+       * HTTPS URL of the IdP's SAML metadata document from which Access reads the
+       * signing certificates used to verify SAML authentication responses. Mutually
+       * exclusive with `idp_public_certs`.
+       */
+      metadata_url?: string;
 
       /**
        * Sign the SAML authentication request with Access credentials. To verify the

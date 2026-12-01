@@ -71,17 +71,20 @@ export class TotalTLS extends BaseTotalTLS {}
 
 /**
  * The Certificate Authority that Total TLS certificates will be issued through.
+ * Not returned in responses when Total TLS is disabled.
  */
 export type CertificateAuthority = 'google' | 'lets_encrypt' | 'ssl_com';
 
 /**
  * The Certificate Authority that Total TLS certificates will be issued through.
+ * Not returned in responses when Total TLS is disabled.
  */
 export type CertificateAuthorityParam = 'google' | 'lets_encrypt' | 'ssl_com';
 
 export interface TotalTLSUpdateResponse {
   /**
    * The Certificate Authority that Total TLS certificates will be issued through.
+   * Not returned in responses when Total TLS is disabled.
    */
   certificate_authority?: CertificateAuthority;
 
@@ -92,7 +95,8 @@ export interface TotalTLSUpdateResponse {
   enabled?: boolean;
 
   /**
-   * The validity period in days for the certificates ordered via Total TLS.
+   * The validity period in days for the certificates ordered via Total TLS. Not
+   * returned when Total TLS is disabled.
    */
   validity_period?: 90;
 }
@@ -100,6 +104,7 @@ export interface TotalTLSUpdateResponse {
 export interface TotalTLSEditResponse {
   /**
    * The Certificate Authority that Total TLS certificates will be issued through.
+   * Not returned in responses when Total TLS is disabled.
    */
   certificate_authority?: CertificateAuthority;
 
@@ -110,7 +115,8 @@ export interface TotalTLSEditResponse {
   enabled?: boolean;
 
   /**
-   * The validity period in days for the certificates ordered via Total TLS.
+   * The validity period in days for the certificates ordered via Total TLS. Not
+   * returned when Total TLS is disabled.
    */
   validity_period?: 90;
 }
@@ -118,6 +124,7 @@ export interface TotalTLSEditResponse {
 export interface TotalTLSGetResponse {
   /**
    * The Certificate Authority that Total TLS certificates will be issued through.
+   * Not returned in responses when Total TLS is disabled.
    */
   certificate_authority?: CertificateAuthority;
 
@@ -128,7 +135,8 @@ export interface TotalTLSGetResponse {
   enabled?: boolean;
 
   /**
-   * The validity period in days for the certificates ordered via Total TLS.
+   * The validity period in days for the certificates ordered via Total TLS. Not
+   * returned when Total TLS is disabled.
    */
   validity_period?: 90;
 }
@@ -147,7 +155,7 @@ export interface TotalTLSUpdateParams {
 
   /**
    * Body param: The Certificate Authority that Total TLS certificates will be issued
-   * through.
+   * through. Not returned in responses when Total TLS is disabled.
    */
   certificate_authority?: CertificateAuthorityParam;
 }
@@ -166,7 +174,7 @@ export interface TotalTLSEditParams {
 
   /**
    * Body param: The Certificate Authority that Total TLS certificates will be issued
-   * through.
+   * through. Not returned in responses when Total TLS is disabled.
    */
   certificate_authority?: CertificateAuthorityParam;
 }

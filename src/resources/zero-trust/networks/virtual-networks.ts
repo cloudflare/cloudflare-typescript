@@ -2,7 +2,11 @@
 
 import { APIResource } from '../../../core/resource';
 import { APIPromise } from '../../../core/api-promise';
-import { PagePromise, SinglePage } from '../../../core/pagination';
+import {
+  PagePromise,
+  V4PagePaginationArray,
+  type V4PagePaginationArrayParams,
+} from '../../../core/pagination';
 import { RequestOptions } from '../../../internal/request-options';
 import { path } from '../../../internal/utils/path';
 
@@ -51,11 +55,11 @@ export class BaseVirtualNetworks extends APIResource {
   list(
     params: VirtualNetworkListParams,
     options?: RequestOptions,
-  ): PagePromise<VirtualNetworksSinglePage, VirtualNetwork> {
+  ): PagePromise<VirtualNetworksV4PagePaginationArray, VirtualNetwork> {
     const { account_id, ...query } = params;
     return this._client.getAPIList(
       path`/accounts/${account_id}/teamnet/virtual_networks`,
-      SinglePage<VirtualNetwork>,
+      V4PagePaginationArray<VirtualNetwork>,
       { query, ...options },
     );
   }
@@ -140,7 +144,7 @@ export class BaseVirtualNetworks extends APIResource {
 }
 export class VirtualNetworks extends BaseVirtualNetworks {}
 
-export type VirtualNetworksSinglePage = SinglePage<VirtualNetwork>;
+export type VirtualNetworksV4PagePaginationArray = V4PagePaginationArray<VirtualNetwork>;
 
 export interface VirtualNetwork {
   /**
@@ -202,7 +206,7 @@ export interface VirtualNetworkCreateParams {
   is_default_network?: boolean;
 }
 
-export interface VirtualNetworkListParams {
+export interface VirtualNetworkListParams extends V4PagePaginationArrayParams {
   /**
    * Path param: Cloudflare account ID
    */
@@ -279,7 +283,7 @@ export interface VirtualNetworkGetParams {
 export declare namespace VirtualNetworks {
   export {
     type VirtualNetwork as VirtualNetwork,
-    type VirtualNetworksSinglePage as VirtualNetworksSinglePage,
+    type VirtualNetworksV4PagePaginationArray as VirtualNetworksV4PagePaginationArray,
     type VirtualNetworkCreateParams as VirtualNetworkCreateParams,
     type VirtualNetworkListParams as VirtualNetworkListParams,
     type VirtualNetworkDeleteParams as VirtualNetworkDeleteParams,

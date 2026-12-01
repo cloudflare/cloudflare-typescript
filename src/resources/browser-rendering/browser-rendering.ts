@@ -33,6 +33,15 @@ import * as ScrapeAPI from './scrape';
 import { BaseScrape, Scrape, ScrapeCreateParams, ScrapeCreateResponse } from './scrape';
 import * as ScreenshotAPI from './screenshot';
 import { BaseScreenshot, Screenshot, ScreenshotCreateParams, ScreenshotCreateResponse } from './screenshot';
+import * as ScriptAPI from './script';
+import {
+  BaseScript,
+  Script,
+  ScriptCreateParams,
+  ScriptCreateResponse,
+  ScriptExecuteParams,
+  ScriptExecuteResponse,
+} from './script';
 import * as SnapshotAPI from './snapshot';
 import { BaseSnapshot, Snapshot, SnapshotCreateParams, SnapshotCreateResponse } from './snapshot';
 import * as DevtoolsAPI from './devtools/devtools';
@@ -54,6 +63,7 @@ export class BrowserRendering extends BaseBrowserRendering {
     this._client,
   );
   crawl: CrawlAPI.Crawl = new CrawlAPI.Crawl(this._client);
+  script: ScriptAPI.Script = new ScriptAPI.Script(this._client);
   devtools: DevtoolsAPI.Devtools = new DevtoolsAPI.Devtools(this._client);
 }
 
@@ -77,6 +87,8 @@ BrowserRendering.AccessibilityTree = AccessibilityTree;
 BrowserRendering.BaseAccessibilityTree = BaseAccessibilityTree;
 BrowserRendering.Crawl = Crawl;
 BrowserRendering.BaseCrawl = BaseCrawl;
+BrowserRendering.Script = Script;
+BrowserRendering.BaseScript = BaseScript;
 BrowserRendering.Devtools = Devtools;
 BrowserRendering.BaseDevtools = BaseDevtools;
 
@@ -148,6 +160,15 @@ export declare namespace BrowserRendering {
     type CrawlCreateParams as CrawlCreateParams,
     type CrawlDeleteParams as CrawlDeleteParams,
     type CrawlGetParams as CrawlGetParams,
+  };
+
+  export {
+    Script as Script,
+    BaseScript as BaseScript,
+    type ScriptCreateResponse as ScriptCreateResponse,
+    type ScriptExecuteResponse as ScriptExecuteResponse,
+    type ScriptCreateParams as ScriptCreateParams,
+    type ScriptExecuteParams as ScriptExecuteParams,
   };
 
   export { Devtools as Devtools, BaseDevtools as BaseDevtools };

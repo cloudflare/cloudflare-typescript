@@ -455,6 +455,11 @@ export namespace PresetCreateResponse {
 
       accept_stage_requests?: boolean;
 
+      /**
+       * Allows renaming the meeting for the current session
+       */
+      can_edit_meeting_title?: boolean;
+
       is_recorder?: boolean;
 
       stage_access?: 'ALLOWED' | 'NOT_ALLOWED' | 'CAN_REQUEST';
@@ -915,6 +920,11 @@ export namespace PresetUpdateResponse {
 
       accept_stage_requests?: boolean;
 
+      /**
+       * Allows renaming the meeting for the current session
+       */
+      can_edit_meeting_title?: boolean;
+
       is_recorder?: boolean;
 
       stage_access?: 'ALLOWED' | 'NOT_ALLOWED' | 'CAN_REQUEST';
@@ -1374,6 +1384,11 @@ export namespace PresetDeleteResponse {
       waiting_room_type: 'SKIP' | 'ON_PRIVILEGED_USER_ENTRY' | 'SKIP_ON_ACCEPT';
 
       accept_stage_requests?: boolean;
+
+      /**
+       * Allows renaming the meeting for the current session
+       */
+      can_edit_meeting_title?: boolean;
 
       is_recorder?: boolean;
 
@@ -1878,6 +1893,11 @@ export namespace PresetGetPresetByIDResponse {
 
       accept_stage_requests?: boolean;
 
+      /**
+       * Allows renaming the meeting for the current session
+       */
+      can_edit_meeting_title?: boolean;
+
       is_recorder?: boolean;
 
       stage_access?: 'ALLOWED' | 'NOT_ALLOWED' | 'CAN_REQUEST';
@@ -2338,6 +2358,11 @@ export namespace PresetReplacePresetByIDResponse {
 
       accept_stage_requests?: boolean;
 
+      /**
+       * Allows renaming the meeting for the current session
+       */
+      can_edit_meeting_title?: boolean;
+
       is_recorder?: boolean;
 
       stage_access?: 'ALLOWED' | 'NOT_ALLOWED' | 'CAN_REQUEST';
@@ -2781,6 +2806,11 @@ export namespace PresetCreateParams {
 
     accept_stage_requests?: boolean;
 
+    /**
+     * Allows renaming the meeting for the current session
+     */
+    can_edit_meeting_title?: boolean;
+
     is_recorder?: boolean;
 
     stage_access?: 'ALLOWED' | 'NOT_ALLOWED' | 'CAN_REQUEST';
@@ -3175,6 +3205,11 @@ export namespace PresetUpdateParams {
     can_change_participant_permissions?: boolean;
 
     can_edit_display_name?: boolean;
+
+    /**
+     * Allows renaming the meeting for the current session
+     */
+    can_edit_meeting_title?: boolean;
 
     can_livestream?: boolean;
 
@@ -3721,6 +3756,11 @@ export namespace PresetReplacePresetByIDParams {
     waiting_room_type: 'SKIP' | 'ON_PRIVILEGED_USER_ENTRY' | 'SKIP_ON_ACCEPT';
 
     accept_stage_requests?: boolean;
+
+    /**
+     * Allows renaming the meeting for the current session
+     */
+    can_edit_meeting_title?: boolean;
 
     is_recorder?: boolean;
 

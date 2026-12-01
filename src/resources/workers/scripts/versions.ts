@@ -204,7 +204,10 @@ export namespace VersionCreateResponse {
       compatibility_date?: string;
 
       /**
-       * Flags that enable or disable certain features in the Workers runtime.
+       * Lists the flags this version sets explicitly to enable or disable Workers
+       * runtime features. Excludes behavior that `compatibility_date` enables. Responses
+       * omit the field when the list is empty, so a missing field means the version sets
+       * zero flags.
        */
       compatibility_flags?: Array<string>;
 
@@ -418,6 +421,11 @@ export namespace VersionCreateResponse {
          * The amount of CPU time this Worker can use in milliseconds.
          */
         cpu_ms?: number;
+
+        /**
+         * The number of subrequests this Worker can make per request.
+         */
+        subrequests?: number;
       }
     }
   }
@@ -854,7 +862,10 @@ export namespace VersionGetResponse {
       compatibility_date?: string;
 
       /**
-       * Flags that enable or disable certain features in the Workers runtime.
+       * Lists the flags this version sets explicitly to enable or disable Workers
+       * runtime features. Excludes behavior that `compatibility_date` enables. Responses
+       * omit the field when the list is empty, so a missing field means the version sets
+       * zero flags.
        */
       compatibility_flags?: Array<string>;
 
@@ -1068,6 +1079,11 @@ export namespace VersionGetResponse {
          * The amount of CPU time this Worker can use in milliseconds.
          */
         cpu_ms?: number;
+
+        /**
+         * The number of subrequests this Worker can make per request.
+         */
+        subrequests?: number;
       }
     }
   }
@@ -1206,6 +1222,7 @@ export namespace VersionCreateParams {
       | Metadata.WorkersBindingKindWasmModule
       | Metadata.WorkersBindingKindVPCService
       | Metadata.WorkersBindingKindVPCNetwork
+      | Metadata.WorkersBindingKindWorkerLoader
     >;
 
     /**
@@ -2145,6 +2162,18 @@ export namespace VersionCreateParams {
        * UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
        */
       tunnel_id?: string;
+    }
+
+    export interface WorkersBindingKindWorkerLoader {
+      /**
+       * A JavaScript variable name for the binding.
+       */
+      name: string;
+
+      /**
+       * The kind of resource that the binding provides.
+       */
+      type: 'worker_loader';
     }
 
     /**

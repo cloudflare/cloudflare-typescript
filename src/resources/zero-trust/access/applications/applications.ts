@@ -3678,7 +3678,8 @@ export namespace ApplicationCreateResponse {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -3979,6 +3980,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -5028,6 +5030,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -5755,6 +5758,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -8083,6 +8087,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -8715,6 +8720,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -9331,6 +9337,7 @@ export namespace ApplicationCreateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -9962,7 +9969,8 @@ export namespace ApplicationUpdateResponse {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -10263,6 +10271,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -11312,6 +11321,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -12039,6 +12049,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -14367,6 +14378,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -14999,6 +15011,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -15615,6 +15628,7 @@ export namespace ApplicationUpdateResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -16246,7 +16260,8 @@ export namespace ApplicationListResponse {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -16547,6 +16562,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -17596,6 +17612,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -18323,6 +18340,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -20651,6 +20669,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -21283,6 +21302,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -21899,6 +21919,7 @@ export namespace ApplicationListResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -22537,7 +22558,8 @@ export namespace ApplicationGetResponse {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -22838,6 +22860,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -23887,6 +23910,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -24614,6 +24638,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -26942,6 +26967,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -27574,6 +27600,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -28190,6 +28217,7 @@ export namespace ApplicationGetResponse {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -28825,7 +28853,8 @@ export declare namespace ApplicationCreateParams {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -29140,6 +29169,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -30167,6 +30197,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -30884,6 +30915,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -33110,6 +33142,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -33728,6 +33761,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -34332,6 +34366,7 @@ export declare namespace ApplicationCreateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -34941,7 +34976,8 @@ export declare namespace ApplicationUpdateParams {
 
     export interface AccessEndUserPublicDestination {
       /**
-       * The public hostname and optional path to secure.
+       * The public hostname and optional path to secure. Non-ASCII whitespace in the
+       * path must be percent-encoded.
        */
       uri: string;
 
@@ -35256,6 +35292,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -36283,6 +36320,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -37000,6 +37038,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -39226,6 +39265,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -39844,6 +39884,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }
@@ -40448,6 +40489,7 @@ export declare namespace ApplicationUpdateParams {
        * The URI of the destination. Public destinations' URIs can include a domain and
        * path with
        * [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+       * Non-ASCII whitespace in the path must be percent-encoded.
        */
       uri?: string;
     }

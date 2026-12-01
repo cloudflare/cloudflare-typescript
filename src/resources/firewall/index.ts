@@ -38,6 +38,14 @@ export {
   type LockdownsV4PagePaginationArray,
 } from './lockdowns';
 export {
+  PayloadLogging,
+  BasePayloadLogging,
+  type PayloadLoggingKey,
+  type PayloadLoggingUpdateParams,
+  type PayloadLoggingDeleteParams,
+  type PayloadLoggingGetParams,
+} from './payload-logging';
+export {
   Rules,
   BaseRules,
   type DeletedFilter,

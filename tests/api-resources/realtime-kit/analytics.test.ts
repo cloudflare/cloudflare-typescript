@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { analytics: BaseAnalytics } }>) => {
-  // requires accumulated historical data
-  test.skip('getOrgAnalytics: only required params', async () => {
+  test('getOrgAnalytics: only required params', async () => {
     const responsePromise = client.realtimeKit.analytics.getOrgAnalytics(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -42,8 +41,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { analytics: BaseAnal
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires accumulated historical data
-  test.skip('getOrgAnalytics: required and optional params', async () => {
+  test('getOrgAnalytics: required and optional params', async () => {
     const response = await client.realtimeKit.analytics.getOrgAnalytics(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {

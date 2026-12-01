@@ -162,6 +162,14 @@ export interface BulkGetParams {
   include_ranking?: boolean;
 
   /**
+   * Query param: Skip the DNS resolution-history lookup for faster responses.
+   * Defaults to `false`. Set to `true` if you only need categorization data; no DNS
+   * resolution history is returned for any domain. Matches the `skip_dns` parameter
+   * on `/intel/domain`.
+   */
+  skip_dns?: boolean;
+
+  /**
    * Query param: **Deprecated.** Previously controlled whether the ranking lookup
    * was skipped (defaulted to `false`, meaning ranking ran). The endpoint's default
    * behavior is being flipped — ranking is now opt-in via `include_ranking=true` —

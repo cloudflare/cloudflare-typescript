@@ -126,8 +126,9 @@ export class BaseThreatEvents extends APIResource {
   ] as const);
 
   /**
-   * Creates an event. Without `datasetId`, the event is created in the default
-   * Cloudforce One Threat Events dataset. To create a dataset, use
+   * Creates an event in the dataset given by `datasetId`. Omitting `datasetId` is
+   * deprecated: the event is created in the default Cloudforce One Threat Events
+   * dataset, and a future release will reject the request. To create a dataset, use
    * `threat-intel datasets create`.
    *
    * @example
@@ -202,24 +203,6 @@ export class BaseThreatEvents extends APIResource {
   ): APIPromise<ThreatEventBulkCreateResponse> {
     const { account_id, ...body } = params;
     return this._client.post(path`/accounts/${account_id}/cloudforce-one/events/create/bulk`, {
-      body,
-      ...options,
-    });
-  }
-
-  /**
-   * Legacy. Use `threat-intel events bulk-create` (`POST /events/create/bulk`) and
-   * `threat-intel events relationships create` (`POST /events/relationships/create`)
-   * instead.
-   *
-   * @deprecated This endpoint is deprecated and will be removed in a future version.
-   */
-  bulkCreateRelationships(
-    params: ThreatEventBulkCreateRelationshipsParams,
-    options?: RequestOptions,
-  ): APIPromise<ThreatEventBulkCreateRelationshipsResponse> {
-    const { account_id, ...body } = params;
-    return this._client.post(path`/accounts/${account_id}/cloudforce-one/events/create/bulk/relationships`, {
       body,
       ...options,
     });
@@ -470,50 +453,6 @@ export namespace ThreatEventBulkCreateResponse {
     uuid: string;
   }
 
-  export interface Error {
-    /**
-     * Error message
-     */
-    error: string;
-
-    /**
-     * Index of the event that caused the error
-     */
-    eventIndex: number;
-  }
-}
-
-/**
- * Result of bulk relationship creation operation
- */
-export interface ThreatEventBulkCreateRelationshipsResponse {
-  /**
-   * Number of events created
-   */
-  createdEventsCount: number;
-
-  /**
-   * Number of indicators created
-   */
-  createdIndicatorsCount: number;
-
-  /**
-   * Number of relationships created
-   */
-  createdRelationshipsCount: number;
-
-  /**
-   * Number of errors encountered
-   */
-  errorCount: number;
-
-  /**
-   * Array of error details
-   */
-  errors?: Array<ThreatEventBulkCreateRelationshipsResponse.Error>;
-}
-
-export namespace ThreatEventBulkCreateRelationshipsResponse {
   export interface Error {
     /**
      * Error message
@@ -843,7 +782,14 @@ export interface ThreatEventListParams {
   pageSize?: number;
 
   /**
-   * Query param
+   * Query param: JSON-encoded. Structured search as a JSON array of {field, op,
+   * value} objects, AND'd together. Max 10 conditions per request. `in` and `notIn`
+   * take an array of up to 100 values. `containsAny` takes an array of up to 50
+   * strings and matches when the field contains any of them; it is not supported for
+   * `indicator`, `date`, `killChain`, or `hasChildren`. Exclusions: `not` drops
+   * events without a value for the field; `notIn` and `notContains` keep them. On
+   * intelligence datasets, a `notIn` list containing `"unknown"` also drops them;
+   * analytics datasets treat `"unknown"` as a literal value.
    */
   search?: Array<
     | ThreatEventListParams.UnionMember0
@@ -852,6 +798,7 @@ export interface ThreatEventListParams {
     | ThreatEventListParams.UnionMember3
     | ThreatEventListParams.UnionMember4
     | ThreatEventListParams.UnionMember5
+    | ThreatEventListParams.UnionMember6
   >;
 
   /**
@@ -870,6 +817,7 @@ export interface ThreatEventListParams {
       | ThreatEventListParams.UnionMember3
       | ThreatEventListParams.UnionMember4
       | ThreatEventListParams.UnionMember5
+      | ThreatEventListParams.UnionMember6
     >
   >;
 }
@@ -904,7 +852,8 @@ export namespace ThreatEventListParams {
       | 'contains'
       | 'startsWith'
       | 'endsWith'
-      | 'find';
+      | 'find'
+      | 'notContains';
 
     value: string;
   }
@@ -927,12 +876,33 @@ export namespace ThreatEventListParams {
       | 'tlp'
       | 'uuid';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<string>;
   }
 
   export interface UnionMember2 {
+    field:
+      | 'attacker'
+      | 'attackerCountry'
+      | 'category'
+      | 'createdAt'
+      | 'event'
+      | 'indicatorType'
+      | 'mitreAttack'
+      | 'mitreCapec'
+      | 'tags'
+      | 'targetCountry'
+      | 'targetIndustry'
+      | 'tlp'
+      | 'uuid';
+
+    op: 'containsAny';
+
+    value: Array<string>;
+  }
+
+  export interface UnionMember3 {
     field: 'killChain';
 
     op: 'equals' | 'not' | 'gt' | 'gte' | 'lt' | 'lte';
@@ -940,15 +910,15 @@ export namespace ThreatEventListParams {
     value: number | string;
   }
 
-  export interface UnionMember3 {
+  export interface UnionMember4 {
     field: 'killChain';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<number | string>;
   }
 
-  export interface UnionMember4 {
+  export interface UnionMember5 {
     field: 'hasChildren';
 
     op: 'equals' | 'not' | 'gt' | 'gte' | 'lt' | 'lte';
@@ -956,10 +926,10 @@ export namespace ThreatEventListParams {
     value: unknown | boolean;
   }
 
-  export interface UnionMember5 {
+  export interface UnionMember6 {
     field: 'hasChildren';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<unknown | boolean>;
   }
@@ -993,7 +963,8 @@ export namespace ThreatEventListParams {
       | 'contains'
       | 'startsWith'
       | 'endsWith'
-      | 'find';
+      | 'find'
+      | 'notContains';
 
     value: string;
   }
@@ -1016,12 +987,33 @@ export namespace ThreatEventListParams {
       | 'tlp'
       | 'uuid';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<string>;
   }
 
   export interface UnionMember2 {
+    field:
+      | 'attacker'
+      | 'attackerCountry'
+      | 'category'
+      | 'createdAt'
+      | 'event'
+      | 'indicatorType'
+      | 'mitreAttack'
+      | 'mitreCapec'
+      | 'tags'
+      | 'targetCountry'
+      | 'targetIndustry'
+      | 'tlp'
+      | 'uuid';
+
+    op: 'containsAny';
+
+    value: Array<string>;
+  }
+
+  export interface UnionMember3 {
     field: 'killChain';
 
     op: 'equals' | 'not' | 'gt' | 'gte' | 'lt' | 'lte';
@@ -1029,15 +1021,15 @@ export namespace ThreatEventListParams {
     value: number | string;
   }
 
-  export interface UnionMember3 {
+  export interface UnionMember4 {
     field: 'killChain';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<number | string>;
   }
 
-  export interface UnionMember4 {
+  export interface UnionMember5 {
     field: 'hasChildren';
 
     op: 'equals' | 'not' | 'gt' | 'gte' | 'lt' | 'lte';
@@ -1045,10 +1037,10 @@ export namespace ThreatEventListParams {
     value: unknown | boolean;
   }
 
-  export interface UnionMember5 {
+  export interface UnionMember6 {
     field: 'hasChildren';
 
-    op: 'in';
+    op: 'in' | 'notIn';
 
     value: Array<unknown | boolean>;
   }
@@ -1078,85 +1070,6 @@ export interface ThreatEventBulkCreateParams {
 }
 
 export namespace ThreatEventBulkCreateParams {
-  export interface Data {
-    category: string;
-
-    date: string;
-
-    event: string;
-
-    raw: Data.Raw;
-
-    tlp: string;
-
-    accountId?: number;
-
-    attacker?: string | null;
-
-    attackerCountry?: string;
-
-    datasetId?: string;
-
-    indicator?: string;
-
-    /**
-     * Array of indicators for this event. Supports multiple indicators per event for
-     * complex scenarios.
-     */
-    indicators?: Array<Data.Indicator>;
-
-    indicatorType?: string;
-
-    insight?: string;
-
-    tags?: Array<string>;
-
-    targetCountry?: string;
-
-    targetIndustry?: string;
-  }
-
-  export namespace Data {
-    export interface Raw {
-      data: { [key: string]: unknown } | null;
-
-      source?: string;
-
-      tlp?: string;
-    }
-
-    export interface Indicator {
-      /**
-       * The type of indicator (e.g., DOMAIN, IP, JA3, HASH)
-       */
-      indicatorType: string;
-
-      /**
-       * The indicator value (e.g., domain name, IP address, hash)
-       */
-      value: string;
-    }
-  }
-}
-
-export interface ThreatEventBulkCreateRelationshipsParams {
-  /**
-   * Path param: Account ID.
-   */
-  account_id: string;
-
-  /**
-   * Body param
-   */
-  data: Array<ThreatEventBulkCreateRelationshipsParams.Data>;
-
-  /**
-   * Body param
-   */
-  datasetId: string;
-}
-
-export namespace ThreatEventBulkCreateRelationshipsParams {
   export interface Data {
     category: string;
 
@@ -1352,13 +1265,11 @@ export declare namespace ThreatEvents {
     type ThreatEventCreateResponse as ThreatEventCreateResponse,
     type ThreatEventListResponse as ThreatEventListResponse,
     type ThreatEventBulkCreateResponse as ThreatEventBulkCreateResponse,
-    type ThreatEventBulkCreateRelationshipsResponse as ThreatEventBulkCreateRelationshipsResponse,
     type ThreatEventEditResponse as ThreatEventEditResponse,
     type ThreatEventGetResponse as ThreatEventGetResponse,
     type ThreatEventCreateParams as ThreatEventCreateParams,
     type ThreatEventListParams as ThreatEventListParams,
     type ThreatEventBulkCreateParams as ThreatEventBulkCreateParams,
-    type ThreatEventBulkCreateRelationshipsParams as ThreatEventBulkCreateRelationshipsParams,
     type ThreatEventEditParams as ThreatEventEditParams,
     type ThreatEventGetParams as ThreatEventGetParams,
   };

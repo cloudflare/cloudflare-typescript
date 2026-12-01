@@ -10,7 +10,7 @@ import {
   CertificateAsssociationsSinglePage,
 } from './associations';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -65,11 +65,11 @@ export class BaseMTLSCertificates extends APIResource {
   list(
     params: MTLSCertificateListParams,
     options?: RequestOptions,
-  ): PagePromise<MTLSCertificatesSinglePage, MTLSCertificate> {
+  ): PagePromise<MTLSCertificatesV4PagePaginationArray, MTLSCertificate> {
     const { account_id, ...query } = params;
     return this._client.getAPIList(
       path`/accounts/${account_id}/mtls_certificates`,
-      SinglePage<MTLSCertificate>,
+      V4PagePaginationArray<MTLSCertificate>,
       { query, ...options },
     );
   }
@@ -132,7 +132,7 @@ export class MTLSCertificates extends BaseMTLSCertificates {
   associations: AssociationsAPI.Associations = new AssociationsAPI.Associations(this._client);
 }
 
-export type MTLSCertificatesSinglePage = SinglePage<MTLSCertificate>;
+export type MTLSCertificatesV4PagePaginationArray = V4PagePaginationArray<MTLSCertificate>;
 
 export interface MTLSCertificate {
   /**
@@ -146,7 +146,11 @@ export interface MTLSCertificate {
   ca?: boolean;
 
   /**
-   * The uploaded root CA certificate.
+   * The uploaded root CA certificate. Responses return the certificates as
+   * Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each
+   * certificate block ends with a newline, base64 lines are wrapped at 64
+   * characters, text between blocks is dropped, and a chain may be reordered.
+   * Compare certificates by their decoded content rather than as strings.
    */
   certificates?: string;
 
@@ -198,7 +202,11 @@ export interface MTLSCertificateCreateResponse {
   ca?: boolean;
 
   /**
-   * The uploaded root CA certificate.
+   * The uploaded root CA certificate. Responses return the certificates as
+   * Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each
+   * certificate block ends with a newline, base64 lines are wrapped at 64
+   * characters, text between blocks is dropped, and a chain may be reordered.
+   * Compare certificates by their decoded content rather than as strings.
    */
   certificates?: string;
 
@@ -255,7 +263,11 @@ export interface MTLSCertificateCreateParams {
   ca: boolean;
 
   /**
-   * Body param: The uploaded root CA certificate.
+   * Body param: The uploaded root CA certificate. Responses return the certificates
+   * as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded.
+   * Each certificate block ends with a newline, base64 lines are wrapped at 64
+   * characters, text between blocks is dropped, and a chain may be reordered.
+   * Compare certificates by their decoded content rather than as strings.
    */
   certificates: string;
 
@@ -273,11 +285,24 @@ export interface MTLSCertificateCreateParams {
   private_key?: string;
 }
 
-export interface MTLSCertificateListParams {
+export interface MTLSCertificateListParams extends V4PagePaginationArrayParams {
   /**
    * Path param: Identifier.
    */
   account_id: string;
+
+  /**
+   * Query param: Alias for per_page. Defaults to 50 when neither per_page nor limit
+   * is provided. Takes precedence over per_page. Values above 1000 are capped
+   * at 1000.
+   */
+  limit?: number;
+
+  /**
+   * Query param: Number of results to skip. Defaults to 0. Takes precedence over
+   * page, including when offset is 0.
+   */
+  offset?: number;
 
   /**
    * Query param: Filters results by certificate type. Multiple types can be
@@ -307,7 +332,7 @@ export declare namespace MTLSCertificates {
   export {
     type MTLSCertificate as MTLSCertificate,
     type MTLSCertificateCreateResponse as MTLSCertificateCreateResponse,
-    type MTLSCertificatesSinglePage as MTLSCertificatesSinglePage,
+    type MTLSCertificatesV4PagePaginationArray as MTLSCertificatesV4PagePaginationArray,
     type MTLSCertificateCreateParams as MTLSCertificateCreateParams,
     type MTLSCertificateListParams as MTLSCertificateListParams,
     type MTLSCertificateDeleteParams as MTLSCertificateDeleteParams,

@@ -73,6 +73,7 @@ const runTests = (client: PartialCloudflare<{ zeroTrust: { casb: { integrations:
   test('update: required and optional params', async () => {
     const response = await client.zeroTrust.casb.integrations.update('id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      config: { gitlab: { group_ids: ['x'], project_ids: ['x'] } },
       credentials: { access_token: 'bar', refresh_token: 'bar' },
       dlp_profiles: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
       name: 'x',

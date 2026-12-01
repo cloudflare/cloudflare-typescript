@@ -45,6 +45,7 @@ const runTests = (client: PartialCloudflare<{ intel: { domains: { bulks: BaseBul
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       domain: ['string'],
       include_ranking: true,
+      skip_dns: true,
       skip_ranking: true,
     });
   });

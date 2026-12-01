@@ -69,20 +69,34 @@ Methods:
 
 Types:
 
-- <code><a href="./src/resources/alerting/policies.ts">Mechanism</a></code>
-- <code><a href="./src/resources/alerting/policies.ts">Policy</a></code>
-- <code><a href="./src/resources/alerting/policies.ts">PolicyFilter</a></code>
-- <code><a href="./src/resources/alerting/policies.ts">PolicyCreateResponse</a></code>
-- <code><a href="./src/resources/alerting/policies.ts">PolicyUpdateResponse</a></code>
-- <code><a href="./src/resources/alerting/policies.ts">PolicyDeleteResponse</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">Mechanism</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">Policy</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">PolicyFilter</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">PolicyCreateResponse</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">PolicyUpdateResponse</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">PolicyDeleteResponse</a></code>
+- <code><a href="./src/resources/alerting/policies/policies.ts">PolicyTestResponse</a></code>
 
 Methods:
 
-- <code title="post /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/resources/alerting/policies.ts">create</a>({ ...params }) -> PolicyCreateResponse</code>
-- <code title="put /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies.ts">update</a>(policyID, { ...params }) -> PolicyUpdateResponse</code>
-- <code title="get /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/resources/alerting/policies.ts">list</a>({ ...params }) -> PoliciesSinglePage</code>
-- <code title="delete /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies.ts">delete</a>(policyID, { ...params }) -> PolicyDeleteResponse</code>
-- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies.ts">get</a>(policyID, { ...params }) -> Policy</code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">create</a>({ ...params }) -> PolicyCreateResponse</code>
+- <code title="put /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">update</a>(policyID, { ...params }) -> PolicyUpdateResponse</code>
+- <code title="get /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">list</a>({ ...params }) -> PoliciesSinglePage</code>
+- <code title="delete /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">delete</a>(policyID, { ...params }) -> PolicyDeleteResponse</code>
+- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">get</a>(policyID, { ...params }) -> Policy</code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies/{policy_id}/test">client.alerting.policies.<a href="./src/resources/alerting/policies/policies.ts">test</a>(policyID, { ...params }) -> PolicyTestResponse</code>
+
+### Email
+
+Types:
+
+- <code><a href="./src/resources/alerting/policies/email.ts">EmailDetailsResponse</a></code>
+- <code><a href="./src/resources/alerting/policies/email.ts">EmailUnsubscribeResponse</a></code>
+
+Methods:
+
+- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe">client.alerting.policies.email.<a href="./src/resources/alerting/policies/email.ts">details</a>(policyID, { ...params }) -> EmailDetailsResponse</code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe">client.alerting.policies.email.<a href="./src/resources/alerting/policies/email.ts">unsubscribe</a>(policyID, { ...params }) -> EmailUnsubscribeResponse</code>
 
 ## Silences
 

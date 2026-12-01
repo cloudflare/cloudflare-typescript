@@ -58,7 +58,7 @@ const runTests = (
       limit: 0,
       non_identityOp: 'eq',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       ray_idOp: 'eq',
       since: '2020-07-01T05:20:00Z',
       until: '2020-10-01T05:20:00Z',

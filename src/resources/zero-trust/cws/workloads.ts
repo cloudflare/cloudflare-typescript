@@ -86,7 +86,9 @@ export class BaseWorkloads extends APIResource {
   }
 
   /**
-   * Deletes the workload if it is not targeted by a policy set.
+   * Deletes the workload if it is not targeted by a policy set. When policy sets
+   * still reference it, the error identifies each policy set by ID and name so those
+   * relationships can be removed first.
    *
    * @example
    * ```ts

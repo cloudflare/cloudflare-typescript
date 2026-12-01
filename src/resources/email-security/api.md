@@ -298,8 +298,10 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/email-security/submissions.ts">SubmissionCreateResponse</a></code>
 - <code><a href="./src/resources/email-security/submissions.ts">SubmissionListResponse</a></code>
 
 Methods:
 
+- <code title="post /accounts/{account_id}/email-security/submissions">client.emailSecurity.submissions.<a href="./src/resources/email-security/submissions.ts">create</a>({ ...params }) -> SubmissionCreateResponse</code>
 - <code title="get /accounts/{account_id}/email-security/submissions">client.emailSecurity.submissions.<a href="./src/resources/email-security/submissions.ts">list</a>({ ...params }) -> SubmissionListResponsesV4PagePaginationArray</code>

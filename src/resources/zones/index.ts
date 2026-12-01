@@ -51,6 +51,16 @@ export {
 } from './holds';
 export { Observability, BaseObservability } from './observability/index';
 export {
+  OhttpGateway,
+  BaseOhttpGateway,
+  type OhttpGatewayCreateResponse,
+  type OhttpGatewayDeleteResponse,
+  type OhttpGatewayGetResponse,
+  type OhttpGatewayCreateParams,
+  type OhttpGatewayDeleteParams,
+  type OhttpGatewayGetParams,
+} from './ohttp-gateway';
+export {
   Plans,
   BasePlans,
   type AvailableRatePlan,

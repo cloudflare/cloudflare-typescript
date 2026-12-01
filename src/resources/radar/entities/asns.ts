@@ -142,6 +142,14 @@ export namespace ASNListResponse {
   export interface ASN {
     asn: number;
 
+    /**
+     * Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+     * plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+     * `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+     * servers). `null` when the AS is not classified.
+     */
+    category: 'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | null;
+
     country: string;
 
     countryName: string;
@@ -261,7 +269,13 @@ export namespace ASNGetResponse {
   export interface ASN {
     asn: number;
 
-    confidenceLevel: number;
+    /**
+     * Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+     * plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+     * `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+     * servers). `null` when the AS is not classified.
+     */
+    category: 'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | null;
 
     country: string;
 
@@ -283,6 +297,11 @@ export namespace ASNGetResponse {
     website: string;
 
     aka?: string;
+
+    /**
+     * Omitted when `includeConfidenceLevel` is `false`.
+     */
+    confidenceLevel?: number;
   }
 
   export namespace ASN {
@@ -310,6 +329,14 @@ export namespace ASNGetResponse {
 
     export interface Related {
       asn: number;
+
+      /**
+       * Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+       * plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+       * `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+       * servers). `null` when the AS is not classified.
+       */
+      category: 'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | null;
 
       name: string;
 
@@ -331,6 +358,14 @@ export namespace ASNIPResponse {
   export interface ASN {
     asn: number;
 
+    /**
+     * Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+     * plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+     * `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+     * servers). `null` when the AS is not classified.
+     */
+    category: 'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | null;
+
     country: string;
 
     countryName: string;
@@ -378,6 +413,14 @@ export namespace ASNIPResponse {
 
     export interface Related {
       asn: number;
+
+      /**
+       * Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+       * plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+       * `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+       * servers). `null` when the AS is not classified.
+       */
+      category: 'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | null;
 
       name: string;
 
@@ -521,6 +564,12 @@ export interface ASNGetParams {
    * Format in which results will be returned.
    */
   format?: 'JSON' | 'CSV';
+
+  /**
+   * Include the traffic data confidence level in the response. Set to `false` to
+   * skip it and get a faster response.
+   */
+  includeConfidenceLevel?: boolean;
 }
 
 export interface ASNIPParams {

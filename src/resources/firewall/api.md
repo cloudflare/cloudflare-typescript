@@ -80,6 +80,18 @@ Methods:
 - <code title="delete /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}">client.firewall.uaRules.<a href="./src/resources/firewall/ua-rules.ts">delete</a>(uaRuleID, { ...params }) -> UARuleDeleteResponse</code>
 - <code title="get /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}">client.firewall.uaRules.<a href="./src/resources/firewall/ua-rules.ts">get</a>(uaRuleID, { ...params }) -> UARuleGetResponse</code>
 
+## PayloadLogging
+
+Types:
+
+- <code><a href="./src/resources/firewall/payload-logging.ts">PayloadLoggingKey</a></code>
+
+Methods:
+
+- <code title="put /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payloadLogging.<a href="./src/resources/firewall/payload-logging.ts">update</a>({ ...params }) -> PayloadLoggingKey</code>
+- <code title="delete /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payloadLogging.<a href="./src/resources/firewall/payload-logging.ts">delete</a>({ ...params }) -> PayloadLoggingKey</code>
+- <code title="get /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payloadLogging.<a href="./src/resources/firewall/payload-logging.ts">get</a>({ ...params }) -> PayloadLoggingKey</code>
+
 ## WAF
 
 ### Overrides

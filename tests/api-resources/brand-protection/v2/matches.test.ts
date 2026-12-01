@@ -51,6 +51,7 @@ const runTests = (client: PartialCloudflare<{ brandProtection: { v2: { matches: 
       offset: 'offset',
       order: 'asc',
       orderBy: 'domain',
+      quality: 'high',
     });
   });
 };

@@ -105,7 +105,7 @@ const runTests = (client: PartialCloudflare<{ pipelines: { sinks: BaseSinks } }>
       name: 'x',
       order_by: 'name',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       pipeline_id: 'pipeline_id',
     });
   });

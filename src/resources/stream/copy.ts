@@ -55,6 +55,13 @@ export interface CopyCreateParams {
   creator?: string;
 
   /**
+   * Body param: Specifies whether to generate a preview rendition before the
+   * standard encoding ladder. `default` generates only the standard encoding ladder.
+   * `previewFirst` generates a preview rendition first.
+   */
+  encodingMode?: 'default' | 'previewFirst';
+
+  /**
    * Body param: A video's URL. The server must be publicly routable and support
    * `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to
    * `HTTP HEAD` requests with a `content-range` header that includes the size of the

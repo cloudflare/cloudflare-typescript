@@ -150,7 +150,7 @@ export class BaseVersions extends APIResource {
       {
         body,
         ...options,
-        headers: buildHeaders([{ Accept: 'application/vnd.google.protobuf' }, options?.headers]),
+        headers: buildHeaders([{ Accept: 'application/protobuf' }, options?.headers]),
         __binaryResponse: true,
       },
     );
@@ -209,9 +209,9 @@ export interface Version {
   author_id?: string;
 
   /**
-   * List of bindings attached to a Worker. You can find more about bindings on our
-   * docs:
-   * https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+   * Bindings attached to the version, as an array of objects that each name
+   * themselves. A create or patch request can send `bindings` or `env`, and a read
+   * returns both. A request that sends both fails with error 10021.
    */
   bindings?: Array<
     | Version.WorkersBindingKindAI
@@ -252,6 +252,7 @@ export interface Version {
     | Version.WorkersBindingKindWasmModule
     | Version.WorkersBindingKindVPCService
     | Version.WorkersBindingKindVPCNetwork
+    | Version.WorkersBindingKindWorkerLoader
   >;
 
   /**
@@ -268,9 +269,12 @@ export interface Version {
   compatibility_date?: string;
 
   /**
-   * Flags that enable or disable certain features in the Workers runtime. Used to
-   * enable upcoming features or opt in or out of specific changes not included in a
-   * `compatibility_date`.
+   * Enables or disables specific Workers runtime features, such as upcoming features
+   * or changes outside the `compatibility_date`.
+   *
+   * Responses list only the flags this version sets explicitly and exclude behavior
+   * that `compatibility_date` enables. Responses omit the field when the list is
+   * empty, so a missing field means the version sets zero flags.
    */
   compatibility_flags?: Array<string>;
 
@@ -279,6 +283,21 @@ export interface Version {
    * Durable Object classes of this Worker script.
    */
   containers?: Array<Version.Container>;
+
+  /**
+   * Bindings attached to the version, as a map from binding name to binding. Each
+   * value holds the same payload as the matching `bindings` entry, without `name`.
+   * Reads derive `env` from `bindings`, so the two fields always list the same
+   * bindings and `env` carries nothing extra. Reads omit secret values in both
+   * fields.
+   *
+   * A create or patch request can send `env` or `bindings`, and a request that sends
+   * both fails with error 10021. To copy a version, drop `env` from the read before
+   * sending it back, and use `inherit` bindings for secrets. In a patch, `env`
+   * entries merge one binding at a time: set an entry to `null` to remove that
+   * binding, while a `bindings` array replaces the whole set.
+   */
+  env?: { [key: string]: Version.Env };
 
   /**
    * Declarative exports for the version, including Durable Object classes (with
@@ -330,6 +349,11 @@ export interface Version {
 
   /**
    * Code, sourcemaps, and other content used at runtime.
+   *
+   * Source maps use content type `application/source-map`. Responses include them
+   * only when requested with `include=modules,sourcemaps`. Workers stores the source
+   * map fields used to remap stack traces, so a returned source map is equivalent to
+   * the uploaded file but not byte-identical.
    *
    * This includes
    * [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers)
@@ -1279,6 +1303,18 @@ export namespace Version {
     tunnel_id?: string;
   }
 
+  export interface WorkersBindingKindWorkerLoader {
+    /**
+     * A JavaScript variable name for the binding.
+     */
+    name: string;
+
+    /**
+     * The kind of resource that the binding provides.
+     */
+    type: 'worker_loader';
+  }
+
   /**
    * Global CacheW configuration for the Worker. When caching is on, the platform
    * provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the
@@ -1306,6 +1342,20 @@ export namespace Version {
      * Select which Durable Object class should get this container attached.
      */
     class_name: string;
+  }
+
+  /**
+   * A single entry in the `env` map. An entry holds the same payload as an entry of
+   * `bindings` without the `name` property, because the map key supplies the name.
+   * See `binding_item` for the payload of each binding kind.
+   */
+  export interface Env {
+    /**
+     * The kind of resource that the binding provides.
+     */
+    type: string;
+
+    [k: string]: unknown;
   }
 
   /**
@@ -1942,9 +1992,9 @@ export interface VersionCreateParams {
   assets?: VersionCreateParams.Assets;
 
   /**
-   * Body param: List of bindings attached to a Worker. You can find more about
-   * bindings on our docs:
-   * https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+   * Body param: Bindings attached to the version, as an array of objects that each
+   * name themselves. A create or patch request can send `bindings` or `env`, and a
+   * read returns both. A request that sends both fails with error 10021.
    */
   bindings?: Array<
     | VersionCreateParams.WorkersBindingKindAI
@@ -1985,6 +2035,7 @@ export interface VersionCreateParams {
     | VersionCreateParams.WorkersBindingKindWasmModule
     | VersionCreateParams.WorkersBindingKindVPCService
     | VersionCreateParams.WorkersBindingKindVPCNetwork
+    | VersionCreateParams.WorkersBindingKindWorkerLoader
   >;
 
   /**
@@ -2002,9 +2053,12 @@ export interface VersionCreateParams {
   compatibility_date?: string;
 
   /**
-   * Body param: Flags that enable or disable certain features in the Workers
-   * runtime. Used to enable upcoming features or opt in or out of specific changes
-   * not included in a `compatibility_date`.
+   * Body param: Enables or disables specific Workers runtime features, such as
+   * upcoming features or changes outside the `compatibility_date`.
+   *
+   * Responses list only the flags this version sets explicitly and exclude behavior
+   * that `compatibility_date` enables. Responses omit the field when the list is
+   * empty, so a missing field means the version sets zero flags.
    */
   compatibility_flags?: Array<string>;
 
@@ -2013,6 +2067,21 @@ export interface VersionCreateParams {
    * attached to Durable Object classes of this Worker script.
    */
   containers?: Array<VersionCreateParams.Container>;
+
+  /**
+   * Body param: Bindings attached to the version, as a map from binding name to
+   * binding. Each value holds the same payload as the matching `bindings` entry,
+   * without `name`. Reads derive `env` from `bindings`, so the two fields always
+   * list the same bindings and `env` carries nothing extra. Reads omit secret values
+   * in both fields.
+   *
+   * A create or patch request can send `env` or `bindings`, and a request that sends
+   * both fails with error 10021. To copy a version, drop `env` from the read before
+   * sending it back, and use `inherit` bindings for secrets. In a patch, `env`
+   * entries merge one binding at a time: set an entry to `null` to remove that
+   * binding, while a `bindings` array replaces the whole set.
+   */
+  env?: { [key: string]: VersionCreateParams.Env };
 
   /**
    * Body param: Declarative exports for the version, including Durable Object
@@ -2050,6 +2119,11 @@ export interface VersionCreateParams {
 
   /**
    * Body param: Code, sourcemaps, and other content used at runtime.
+   *
+   * Source maps use content type `application/source-map`. Responses include them
+   * only when requested with `include=modules,sourcemaps`. Workers stores the source
+   * map fields used to remap stack traces, so a returned source map is equivalent to
+   * the uploaded file but not byte-identical.
    *
    * This includes
    * [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers)
@@ -3000,6 +3074,18 @@ export namespace VersionCreateParams {
     tunnel_id?: string;
   }
 
+  export interface WorkersBindingKindWorkerLoader {
+    /**
+     * A JavaScript variable name for the binding.
+     */
+    name: string;
+
+    /**
+     * The kind of resource that the binding provides.
+     */
+    type: 'worker_loader';
+  }
+
   /**
    * Global CacheW configuration for the Worker. When caching is on, the platform
    * provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the
@@ -3027,6 +3113,20 @@ export namespace VersionCreateParams {
      * Select which Durable Object class should get this container attached.
      */
     class_name: string;
+  }
+
+  /**
+   * A single entry in the `env` map. An entry holds the same payload as an entry of
+   * `bindings` without the `name` property, because the map key supplies the name.
+   * See `binding_item` for the payload of each binding kind.
+   */
+  export interface Env {
+    /**
+     * The kind of resource that the binding provides.
+     */
+    type: string;
+
+    [k: string]: unknown;
   }
 
   /**
@@ -3410,11 +3510,12 @@ export interface VersionGetParams {
   worker_id: string;
 
   /**
-   * Query param: Whether to include the `modules` property of the version in the
-   * response, which contains code and sourcemap content and may add several
-   * megabytes to the response size.
+   * Query param: Optional properties to include in the response. `modules` includes
+   * the `modules` property, which contains code and may add several megabytes to the
+   * response size. `modules,sourcemaps` also includes the version's source maps in
+   * `modules`.
    */
-  include?: 'modules';
+  include?: 'modules' | 'modules,sourcemaps';
 }
 
 export interface VersionProfileParams {

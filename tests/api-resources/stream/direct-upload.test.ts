@@ -47,6 +47,7 @@ const runTests = (client: PartialCloudflare<{ stream: { directUpload: BaseDirect
       maxDurationSeconds: 1,
       allowedOrigins: ['example.com'],
       creator: 'creator-id_abcde12345',
+      encodingMode: 'default',
       expiry: '2021-01-02T02:20:00Z',
       meta: { name: 'video12345.mp4' },
       requireSignedURLs: true,

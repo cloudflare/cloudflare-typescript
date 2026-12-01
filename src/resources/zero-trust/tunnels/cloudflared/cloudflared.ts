@@ -6,6 +6,8 @@ import { CloudflareTunnelsV4PagePaginationArray } from '../../../shared';
 import * as ConfigurationsAPI from './configurations';
 import {
   BaseConfigurations,
+  ConfigurationDeleteParams,
+  ConfigurationDeleteResponse,
   ConfigurationGetParams,
   ConfigurationGetResponse,
   ConfigurationUpdateParams,
@@ -316,8 +318,10 @@ export declare namespace Cloudflared {
     Configurations as Configurations,
     BaseConfigurations as BaseConfigurations,
     type ConfigurationUpdateResponse as ConfigurationUpdateResponse,
+    type ConfigurationDeleteResponse as ConfigurationDeleteResponse,
     type ConfigurationGetResponse as ConfigurationGetResponse,
     type ConfigurationUpdateParams as ConfigurationUpdateParams,
+    type ConfigurationDeleteParams as ConfigurationDeleteParams,
     type ConfigurationGetParams as ConfigurationGetParams,
   };
 

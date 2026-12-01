@@ -49,6 +49,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
       name: 'my-worker',
       logpush: true,
       observability: {
+        agents: {
+          enabled: true,
+          head_sampling_rate: 1,
+          persist: true,
+        },
         enabled: true,
         head_sampling_rate: 1,
         issues: { enabled: true },
@@ -74,6 +79,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
         limits: { cpu_ms: 50, subrequests: 1000 },
         logpush: true,
         observability: {
+          agents: {
+            enabled: true,
+            head_sampling_rate: 1,
+            persist: true,
+          },
           enabled: true,
           head_sampling_rate: 1,
           issues: { enabled: true },
@@ -124,6 +134,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
       name: 'my-worker',
       logpush: true,
       observability: {
+        agents: {
+          enabled: true,
+          head_sampling_rate: 1,
+          persist: true,
+        },
         enabled: true,
         head_sampling_rate: 1,
         issues: { enabled: true },
@@ -149,6 +164,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
         limits: { cpu_ms: 50, subrequests: 1000 },
         logpush: true,
         observability: {
+          agents: {
+            enabled: true,
+            head_sampling_rate: 1,
+            persist: true,
+          },
           enabled: true,
           head_sampling_rate: 1,
           issues: { enabled: true },
@@ -245,6 +265,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
       logpush: true,
       name: 'my-worker',
       observability: {
+        agents: {
+          enabled: true,
+          head_sampling_rate: 1,
+          persist: true,
+        },
         enabled: true,
         head_sampling_rate: 1,
         issues: { enabled: true },
@@ -273,6 +298,11 @@ const runTests = (client: PartialCloudflare<{ workers: { beta: { workers: BaseWo
         limits: { cpu_ms: 50, subrequests: 1000 },
         logpush: true,
         observability: {
+          agents: {
+            enabled: true,
+            head_sampling_rate: 1,
+            persist: true,
+          },
           enabled: true,
           head_sampling_rate: 1,
           issues: { enabled: true },

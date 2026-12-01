@@ -53,8 +53,7 @@ const runTests = (client: PartialCloudflare<{ workers: { scripts: { content: Bas
     });
   });
 
-  // Mock server doesn't support string responses
-  test.skip('get: required and optional params', async () => {
+  test('get: required and optional params', async () => {
     const response = await client.workers.scripts.content.get('this-is_my_script-01', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
     });

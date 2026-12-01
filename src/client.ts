@@ -46,6 +46,7 @@ import { AISecurity } from './resources/ai-security/ai-security';
 import { AI } from './resources/ai/ai';
 import { AISearch } from './resources/aisearch/aisearch';
 import { Alerting } from './resources/alerting/alerting';
+import { AnalyticsEngine } from './resources/analytics-engine/analytics-engine';
 import {
   AnalyticsQuery,
   AnalyticsQuerySummaryParams,
@@ -1042,6 +1043,7 @@ export class Cloudflare extends BaseCloudflare {
   ssl: API.SSL = new API.SSL(this);
   acm: API.ACM = new API.ACM(this);
   analyticsQuery: API.AnalyticsQuery = new API.AnalyticsQuery(this);
+  analyticsEngine: API.AnalyticsEngine = new API.AnalyticsEngine(this);
   argo: API.Argo = new API.Argo(this);
   certificateAuthorities: API.CertificateAuthorities = new API.CertificateAuthorities(this);
   clientCertificates: API.ClientCertificates = new API.ClientCertificates(this);
@@ -1334,6 +1336,11 @@ export class Cloudflare extends BaseCloudflare {
   iam: API.IAM = new API.IAM(this);
   cloudConnector: API.CloudConnector = new API.CloudConnector(this);
   botnetFeed: API.BotnetFeed = new API.BotnetFeed(this);
+  /**
+   * Security.txt configuration for a zone, including vulnerability reporting
+   * contacts, disclosure policies, and other information published at
+   * `/.well-known/security.txt` when enabled.
+   */
   securityTXT: API.SecurityTXT = new API.SecurityTXT(this);
   workflows: API.Workflows = new API.Workflows(this);
   resourceSharing: API.ResourceSharing = new API.ResourceSharing(this);
@@ -1370,6 +1377,7 @@ Cloudflare.Cache = Cache;
 Cloudflare.SSL = SSL;
 Cloudflare.ACM = ACM;
 Cloudflare.AnalyticsQuery = AnalyticsQuery;
+Cloudflare.AnalyticsEngine = AnalyticsEngine;
 Cloudflare.Argo = Argo;
 Cloudflare.CertificateAuthorities = CertificateAuthorities;
 Cloudflare.ClientCertificates = ClientCertificates;
@@ -1566,6 +1574,8 @@ export declare namespace Cloudflare {
     type AnalyticsQueryTimeseriesParams as AnalyticsQueryTimeseriesParams,
     type AnalyticsQueryTopNParams as AnalyticsQueryTopNParams,
   };
+
+  export { AnalyticsEngine as AnalyticsEngine };
 
   export { Argo as Argo };
 

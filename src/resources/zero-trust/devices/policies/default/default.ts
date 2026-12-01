@@ -127,6 +127,12 @@ export interface DefaultEditResponse {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+   * interface. (Windows only). NetBT is disabled by default for security reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Whether the policy will be applied to matching devices.
    */
   enabled?: boolean;
@@ -157,6 +163,20 @@ export interface DefaultEditResponse {
    * List of routes included in the WARP client's tunnel.
    */
   include?: Array<PoliciesAPI.SplitTunnelInclude>;
+
+  /**
+   * The amount of time in minutes a user is allowed access to their LAN. A value of
+   * 0 will allow LAN access until the next WARP reconnection, such as a reboot or a
+   * laptop waking from sleep. Note that this field is omitted from the response if
+   * null or unset.
+   */
+  lan_allow_minutes?: number;
+
+  /**
+   * The size of the subnet for the local access network. Note that this field is
+   * omitted from the response if null or unset.
+   */
+  lan_allow_subnet_size?: number;
 
   policy_id?: string;
 
@@ -344,6 +364,12 @@ export interface DefaultGetResponse {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+   * interface. (Windows only). NetBT is disabled by default for security reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Whether the policy will be applied to matching devices.
    */
   enabled?: boolean;
@@ -374,6 +400,20 @@ export interface DefaultGetResponse {
    * List of routes included in the WARP client's tunnel.
    */
   include?: Array<PoliciesAPI.SplitTunnelInclude>;
+
+  /**
+   * The amount of time in minutes a user is allowed access to their LAN. A value of
+   * 0 will allow LAN access until the next WARP reconnection, such as a reboot or a
+   * laptop waking from sleep. Note that this field is omitted from the response if
+   * null or unset.
+   */
+  lan_allow_minutes?: number;
+
+  /**
+   * The size of the subnet for the local access network. Note that this field is
+   * omitted from the response if null or unset.
+   */
+  lan_allow_subnet_size?: number;
 
   policy_id?: string;
 
@@ -562,6 +602,13 @@ export interface DefaultEditParams {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Body param: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the
+   * WARP tunnel interface. (Windows only). NetBT is disabled by default for security
+   * reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Body param: List of routes excluded in the WARP client's tunnel. Both 'exclude'
    * and 'include' cannot be set in the same request.
    */
@@ -590,16 +637,15 @@ export interface DefaultEditParams {
   /**
    * Body param: The amount of time in minutes a user is allowed access to their LAN.
    * A value of 0 will allow LAN access until the next WARP reconnection, such as a
-   * reboot or a laptop waking from sleep. Note that this field is omitted from the
-   * response if null or unset.
+   * reboot or a laptop waking from sleep. Set to null to unset.
    */
-  lan_allow_minutes?: number;
+  lan_allow_minutes?: number | null;
 
   /**
-   * Body param: The size of the subnet for the local access network. Note that this
-   * field is omitted from the response if null or unset.
+   * Body param: The size of the subnet for the local access network. Set to null to
+   * unset.
    */
-  lan_allow_subnet_size?: number;
+  lan_allow_subnet_size?: number | null;
 
   /**
    * Body param: Determines if the operating system will register WARP's local

@@ -75,6 +75,7 @@ const runTests = (client: PartialCloudflare<{ radar: { netFlows: BaseNetFlows } 
       client.radar.netFlows.summaryV2(
         'ADM1',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],
@@ -109,6 +110,7 @@ const runTests = (client: PartialCloudflare<{ radar: { netFlows: BaseNetFlows } 
       client.radar.netFlows.timeseries(
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],
@@ -144,6 +146,7 @@ const runTests = (client: PartialCloudflare<{ radar: { netFlows: BaseNetFlows } 
         'ADM1',
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],

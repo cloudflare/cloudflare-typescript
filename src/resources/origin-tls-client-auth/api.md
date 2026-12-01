@@ -10,7 +10,7 @@ Types:
 Methods:
 
 - <code title="post /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.<a href="./src/resources/origin-tls-client-auth/origin-tls-client-auth.ts">create</a>({ ...params }) -> OriginTLSClientAuthCreateResponse</code>
-- <code title="get /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.<a href="./src/resources/origin-tls-client-auth/origin-tls-client-auth.ts">list</a>({ ...params }) -> OriginTLSClientAuthListResponsesSinglePage</code>
+- <code title="get /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.<a href="./src/resources/origin-tls-client-auth/origin-tls-client-auth.ts">list</a>({ ...params }) -> OriginTLSClientAuthListResponsesV4PagePaginationArray</code>
 - <code title="delete /zones/{zone_id}/origin_tls_client_auth/{certificate_id}">client.originTLSClientAuth.<a href="./src/resources/origin-tls-client-auth/origin-tls-client-auth.ts">delete</a>(certificateID, { ...params }) -> OriginTLSClientAuthDeleteResponse</code>
 - <code title="get /zones/{zone_id}/origin_tls_client_auth/{certificate_id}">client.originTLSClientAuth.<a href="./src/resources/origin-tls-client-auth/origin-tls-client-auth.ts">get</a>(certificateID, { ...params }) -> OriginTLSClientAuthGetResponse</code>
 
@@ -27,7 +27,7 @@ Types:
 Methods:
 
 - <code title="post /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.zoneCertificates.<a href="./src/resources/origin-tls-client-auth/zone-certificates.ts">create</a>({ ...params }) -> ZoneCertificateCreateResponse</code>
-- <code title="get /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.zoneCertificates.<a href="./src/resources/origin-tls-client-auth/zone-certificates.ts">list</a>({ ...params }) -> ZoneCertificateListResponsesSinglePage</code>
+- <code title="get /zones/{zone_id}/origin_tls_client_auth">client.originTLSClientAuth.zoneCertificates.<a href="./src/resources/origin-tls-client-auth/zone-certificates.ts">list</a>({ ...params }) -> ZoneCertificateListResponsesV4PagePaginationArray</code>
 - <code title="delete /zones/{zone_id}/origin_tls_client_auth/{certificate_id}">client.originTLSClientAuth.zoneCertificates.<a href="./src/resources/origin-tls-client-auth/zone-certificates.ts">delete</a>(certificateID, { ...params }) -> ZoneCertificateDeleteResponse</code>
 - <code title="get /zones/{zone_id}/origin_tls_client_auth/{certificate_id}">client.originTLSClientAuth.zoneCertificates.<a href="./src/resources/origin-tls-client-auth/zone-certificates.ts">get</a>(certificateID, { ...params }) -> ZoneCertificateGetResponse</code>
 
@@ -56,7 +56,7 @@ Types:
 Methods:
 
 - <code title="post /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates">client.originTLSClientAuth.hostnameCertificates.<a href="./src/resources/origin-tls-client-auth/hostname-certificates.ts">create</a>({ ...params }) -> HostnameCertificateCreateResponse</code>
-- <code title="get /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates">client.originTLSClientAuth.hostnameCertificates.<a href="./src/resources/origin-tls-client-auth/hostname-certificates.ts">list</a>({ ...params }) -> HostnameCertificateListResponsesSinglePage</code>
+- <code title="get /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates">client.originTLSClientAuth.hostnameCertificates.<a href="./src/resources/origin-tls-client-auth/hostname-certificates.ts">list</a>({ ...params }) -> HostnameCertificateListResponsesV4PagePaginationArray</code>
 - <code title="delete /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}">client.originTLSClientAuth.hostnameCertificates.<a href="./src/resources/origin-tls-client-auth/hostname-certificates.ts">delete</a>(certificateID, { ...params }) -> HostnameCertificateDeleteResponse</code>
 - <code title="get /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}">client.originTLSClientAuth.hostnameCertificates.<a href="./src/resources/origin-tls-client-auth/hostname-certificates.ts">get</a>(certificateID, { ...params }) -> HostnameCertificateGetResponse</code>
 

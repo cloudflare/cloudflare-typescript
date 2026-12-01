@@ -32,7 +32,6 @@ const runTests = (client: PartialCloudflare<{ googleTagGateway: { config: BaseCo
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
       enabled: true,
       endpoint: '/metrics',
-      hideOriginalIp: true,
       measurementId: 'GTM-P2F3N47Q',
     });
     const rawResponse = await responsePromise.asResponse();
@@ -49,8 +48,8 @@ const runTests = (client: PartialCloudflare<{ googleTagGateway: { config: BaseCo
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
       enabled: true,
       endpoint: '/metrics',
-      hideOriginalIp: true,
       measurementId: 'GTM-P2F3N47Q',
+      hideOriginalIp: true,
       setUpTag: true,
     });
   });

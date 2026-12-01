@@ -11,8 +11,8 @@ import {
   DeploymentGroupEditParams,
   DeploymentGroupGetParams,
   DeploymentGroupListParams,
+  DeploymentGroupListResponse,
   DeploymentGroups,
-  DeploymentGroupsV4PagePaginationArray,
 } from './deployment-groups';
 import * as DevicesDevicesAPI from './devices_';
 import {
@@ -23,6 +23,8 @@ import {
   DeviceListResponsesCursorPagination,
   DeviceRevokeParams,
   DeviceRevokeResponse,
+  DeviceUpdateParams,
+  DeviceUpdateResponse,
   Devices as DevicesAPIDevices,
 } from './devices_';
 import * as DEXTestsAPI from './dex-tests';
@@ -69,6 +71,8 @@ import {
 import * as OverrideCodesAPI from './override-codes';
 import {
   BaseOverrideCodes,
+  OverrideCodeCreateParams,
+  OverrideCodeCreateResponse,
   OverrideCodeGetParams,
   OverrideCodeGetResponse,
   OverrideCodeListParams,
@@ -515,10 +519,12 @@ export declare namespace Devices {
   export {
     DevicesAPIDevices as Devices,
     DevicesAPIBaseDevices as BaseDevices,
+    type DeviceUpdateResponse as DeviceUpdateResponse,
     type DeviceListResponse as DeviceListResponse,
     type DeviceDeleteResponse as DeviceDeleteResponse,
     type DeviceRevokeResponse as DeviceRevokeResponse,
     type DeviceListResponsesCursorPagination as DeviceListResponsesCursorPagination,
+    type DeviceUpdateParams as DeviceUpdateParams,
     type DeviceDeleteParams as DeviceDeleteParams,
     type DeviceRevokeParams as DeviceRevokeParams,
   };
@@ -574,8 +580,8 @@ export declare namespace Devices {
     DeploymentGroups as DeploymentGroups,
     BaseDeploymentGroups as BaseDeploymentGroups,
     type DeploymentGroup as DeploymentGroup,
+    type DeploymentGroupListResponse as DeploymentGroupListResponse,
     type DeploymentGroupDeleteResponse as DeploymentGroupDeleteResponse,
-    type DeploymentGroupsV4PagePaginationArray as DeploymentGroupsV4PagePaginationArray,
     type DeploymentGroupCreateParams as DeploymentGroupCreateParams,
     type DeploymentGroupListParams as DeploymentGroupListParams,
     type DeploymentGroupDeleteParams as DeploymentGroupDeleteParams,
@@ -669,8 +675,10 @@ export declare namespace Devices {
   export {
     OverrideCodes as OverrideCodes,
     BaseOverrideCodes as BaseOverrideCodes,
+    type OverrideCodeCreateResponse as OverrideCodeCreateResponse,
     type OverrideCodeListResponse as OverrideCodeListResponse,
     type OverrideCodeGetResponse as OverrideCodeGetResponse,
+    type OverrideCodeCreateParams as OverrideCodeCreateParams,
     type OverrideCodeListParams as OverrideCodeListParams,
     type OverrideCodeGetParams as OverrideCodeGetParams,
   };

@@ -7,7 +7,7 @@ export {
   type TenantAccount,
   type AccountListResponse,
   type AccountListParams,
-  type AccountListResponsesV4PagePaginationArray,
+  type AccountListResponsesSinglePage,
 } from './accounts';
 export { Entitlements, BaseEntitlements } from './entitlements';
 export { Memberships, BaseMemberships } from './memberships';

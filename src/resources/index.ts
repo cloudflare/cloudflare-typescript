@@ -12,6 +12,7 @@ export { AbuseReports, BaseAbuseReports } from './abuse-reports/abuse-reports';
 export { Accounts, BaseAccounts } from './accounts/accounts';
 export { Addressing, BaseAddressing } from './addressing/addressing';
 export { Alerting, BaseAlerting } from './alerting/alerting';
+export { AnalyticsEngine, BaseAnalyticsEngine } from './analytics-engine/analytics-engine';
 export {
   AnalyticsQuery,
   BaseAnalyticsQuery,

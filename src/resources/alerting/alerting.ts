@@ -16,23 +16,6 @@ import {
   HistoryListParams,
   HistoryResource,
 } from './history';
-import * as PoliciesAPI from './policies';
-import {
-  BasePolicies,
-  Mechanism,
-  Policies,
-  PoliciesSinglePage,
-  Policy,
-  PolicyCreateParams,
-  PolicyCreateResponse,
-  PolicyDeleteParams,
-  PolicyDeleteResponse,
-  PolicyFilter,
-  PolicyGetParams,
-  PolicyListParams,
-  PolicyUpdateParams,
-  PolicyUpdateResponse,
-} from './policies';
 import * as SilencesAPI from './silences';
 import {
   BaseSilences,
@@ -52,6 +35,25 @@ import {
 } from './silences';
 import * as DestinationsAPI from './destinations/destinations';
 import { BaseDestinations, Destinations } from './destinations/destinations';
+import * as PoliciesAPI from './policies/policies';
+import {
+  BasePolicies,
+  Mechanism,
+  Policies,
+  PoliciesSinglePage,
+  Policy,
+  PolicyCreateParams,
+  PolicyCreateResponse,
+  PolicyDeleteParams,
+  PolicyDeleteResponse,
+  PolicyFilter,
+  PolicyGetParams,
+  PolicyListParams,
+  PolicyTestParams,
+  PolicyTestResponse,
+  PolicyUpdateParams,
+  PolicyUpdateResponse,
+} from './policies/policies';
 
 export class BaseAlerting extends APIResource {
   static override readonly _key: readonly ['alerting'] = Object.freeze(['alerting'] as const);
@@ -102,12 +104,14 @@ export declare namespace Alerting {
     type PolicyCreateResponse as PolicyCreateResponse,
     type PolicyUpdateResponse as PolicyUpdateResponse,
     type PolicyDeleteResponse as PolicyDeleteResponse,
+    type PolicyTestResponse as PolicyTestResponse,
     type PoliciesSinglePage as PoliciesSinglePage,
     type PolicyCreateParams as PolicyCreateParams,
     type PolicyUpdateParams as PolicyUpdateParams,
     type PolicyListParams as PolicyListParams,
     type PolicyDeleteParams as PolicyDeleteParams,
     type PolicyGetParams as PolicyGetParams,
+    type PolicyTestParams as PolicyTestParams,
   };
 
   export {

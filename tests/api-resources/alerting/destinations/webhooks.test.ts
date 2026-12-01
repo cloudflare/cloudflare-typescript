@@ -58,7 +58,6 @@ const runTests = (client: PartialCloudflare<{ alerting: { destinations: { webhoo
     const responsePromise = client.alerting.destinations.webhooks.update('b115d5ec15c641ee8b7692c449b5227b', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       name: 'Slack Webhook',
-      url: 'https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -74,8 +73,6 @@ const runTests = (client: PartialCloudflare<{ alerting: { destinations: { webhoo
     const response = await client.alerting.destinations.webhooks.update('b115d5ec15c641ee8b7692c449b5227b', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       name: 'Slack Webhook',
-      url: 'https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd',
-      secret: 'secret',
     });
   });
 

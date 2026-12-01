@@ -1284,6 +1284,12 @@ export interface PipelineGetV1Response {
   name: string;
 
   /**
+   * Indicates that a stream or sink has a newer version than the one this pipeline
+   * uses. Update Pipeline Tables moves the pipeline to the latest versions.
+   */
+  outdated: boolean;
+
+  /**
    * Specifies SQL for the Pipeline processing flow.
    */
   sql: string;
@@ -1738,7 +1744,7 @@ export interface PipelineListParams {
   /**
    * Query param: Specifies the number of pipelines per page.
    */
-  per_page?: string;
+  per_page?: number;
 
   /**
    * Query param: Specifies the prefix of pipeline name to search.

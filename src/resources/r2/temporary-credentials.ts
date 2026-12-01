@@ -13,7 +13,8 @@ export class BaseTemporaryCredentials extends APIResource {
 
   /**
    * Creates temporary access credentials on a bucket that can be optionally scoped
-   * to prefixes or objects.
+   * to prefixes or objects. The credentials grant either a permission level or an
+   * explicit list of S3 actions.
    *
    * @example
    * ```ts
@@ -22,8 +23,9 @@ export class BaseTemporaryCredentials extends APIResource {
    *     account_id: '023e105f4ecef8ad9ca31a8372d0c353',
    *     bucket: 'example-bucket',
    *     parentAccessKeyId: 'example-access-key-id',
-   *     permission: 'object-read-write',
    *     ttlSeconds: 3600,
+   *     permission: 'object-read-write',
+   *     prefixes: ['example-prefix/'],
    *   });
    * ```
    */
@@ -55,19 +57,48 @@ export interface TemporaryCredential {
   parentAccessKeyId: string;
 
   /**
-   * Permissions allowed on the credentials.
-   */
-  permission: 'admin-read-write' | 'admin-read-only' | 'object-read-write' | 'object-read-only';
-
-  /**
    * Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days).
    */
   ttlSeconds: number;
 
   /**
+   * S3 actions allowed on the credentials; requests for any other action are denied.
+   * For example, `["GetObject", "HeadObject"]` allows reading objects without
+   * listing them. Exactly one of `permission` or `actions` must be provided. The
+   * parent token must have Object Read & Write permission if any action writes, and
+   * Object Read otherwise.
+   */
+  actions?: Array<
+    | 'HeadBucket'
+    | 'HeadObject'
+    | 'GetObject'
+    | 'GetBucketLocation'
+    | 'ListObjectsV1'
+    | 'ListObjectsV2'
+    | 'ListMultipartUploads'
+    | 'ListParts'
+    | 'PutObject'
+    | 'DeleteObject'
+    | 'DeleteObjects'
+    | 'DeleteObjectsByPrefix'
+    | 'CopyObject'
+    | 'CreateMultipartUpload'
+    | 'UploadPart'
+    | 'UploadPartCopy'
+    | 'AbortMultipartUpload'
+    | 'CompleteMultipartUpload'
+  >;
+
+  /**
    * Optional object paths to scope the credentials to.
    */
   objects?: Array<string>;
+
+  /**
+   * Permissions allowed on the credentials. Exactly one of `permission` or `actions`
+   * must be provided.
+   */
+  permission?: 'admin-read-write' | 'admin-read-only' | 'object-read-write' | 'object-read-only';
 
   /**
    * Optional prefix paths to scope the credentials to.
@@ -110,20 +141,49 @@ export interface TemporaryCredentialCreateParams {
   parentAccessKeyId: string;
 
   /**
-   * Body param: Permissions allowed on the credentials.
-   */
-  permission: 'admin-read-write' | 'admin-read-only' | 'object-read-write' | 'object-read-only';
-
-  /**
    * Body param: Lifetime of the temporary credentials in seconds, up to 604800
    * seconds (7 days).
    */
   ttlSeconds: number;
 
   /**
+   * Body param: S3 actions allowed on the credentials; requests for any other action
+   * are denied. For example, `["GetObject", "HeadObject"]` allows reading objects
+   * without listing them. Exactly one of `permission` or `actions` must be provided.
+   * The parent token must have Object Read & Write permission if any action writes,
+   * and Object Read otherwise.
+   */
+  actions?: Array<
+    | 'HeadBucket'
+    | 'HeadObject'
+    | 'GetObject'
+    | 'GetBucketLocation'
+    | 'ListObjectsV1'
+    | 'ListObjectsV2'
+    | 'ListMultipartUploads'
+    | 'ListParts'
+    | 'PutObject'
+    | 'DeleteObject'
+    | 'DeleteObjects'
+    | 'DeleteObjectsByPrefix'
+    | 'CopyObject'
+    | 'CreateMultipartUpload'
+    | 'UploadPart'
+    | 'UploadPartCopy'
+    | 'AbortMultipartUpload'
+    | 'CompleteMultipartUpload'
+  >;
+
+  /**
    * Body param: Optional object paths to scope the credentials to.
    */
   objects?: Array<string>;
+
+  /**
+   * Body param: Permissions allowed on the credentials. Exactly one of `permission`
+   * or `actions` must be provided.
+   */
+  permission?: 'admin-read-write' | 'admin-read-only' | 'object-read-write' | 'object-read-only';
 
   /**
    * Body param: Optional prefix paths to scope the credentials to.

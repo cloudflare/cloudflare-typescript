@@ -10,6 +10,18 @@ import {
   ConnectivitySettingGetResponse,
   ConnectivitySettings,
 } from './connectivity-settings';
+import * as RegionsAPI from './regions';
+import {
+  AccountRegion,
+  AccountRegionsSinglePage,
+  ActiveAccountRegion,
+  BaseRegions,
+  RegionDeleteParams,
+  RegionGetParams,
+  RegionListParams,
+  RegionUpdateParams,
+  Regions,
+} from './regions';
 import * as SeatsAPI from './seats';
 import { BaseSeats, Seat, SeatEditParams, Seats, SeatsSinglePage } from './seats';
 import * as AccessAPI from './access/access';
@@ -116,6 +128,7 @@ export class ZeroTrust extends BaseZeroTrust {
   casb: CasbAPI.Casb = new CasbAPI.Casb(this._client);
   dex: DEXAPI.DEX = new DEXAPI.DEX(this._client);
   tunnels: TunnelsAPI.Tunnels = new TunnelsAPI.Tunnels(this._client);
+  regions: RegionsAPI.Regions = new RegionsAPI.Regions(this._client);
   connectivitySettings: ConnectivitySettingsAPI.ConnectivitySettings =
     new ConnectivitySettingsAPI.ConnectivitySettings(this._client);
   dlp: DLPAPI.DLP = new DLPAPI.DLP(this._client);
@@ -143,6 +156,8 @@ ZeroTrust.DEX = DEX;
 ZeroTrust.BaseDEX = BaseDEX;
 ZeroTrust.Tunnels = Tunnels;
 ZeroTrust.BaseTunnels = BaseTunnels;
+ZeroTrust.Regions = Regions;
+ZeroTrust.BaseRegions = BaseRegions;
 ZeroTrust.ConnectivitySettings = ConnectivitySettings;
 ZeroTrust.BaseConnectivitySettings = BaseConnectivitySettings;
 ZeroTrust.DLP = DLP;
@@ -227,6 +242,18 @@ export declare namespace ZeroTrust {
     type TunnelListResponse as TunnelListResponse,
     type TunnelListResponsesV4PagePaginationArray as TunnelListResponsesV4PagePaginationArray,
     type TunnelListParams as TunnelListParams,
+  };
+
+  export {
+    Regions as Regions,
+    BaseRegions as BaseRegions,
+    type AccountRegion as AccountRegion,
+    type ActiveAccountRegion as ActiveAccountRegion,
+    type AccountRegionsSinglePage as AccountRegionsSinglePage,
+    type RegionUpdateParams as RegionUpdateParams,
+    type RegionListParams as RegionListParams,
+    type RegionDeleteParams as RegionDeleteParams,
+    type RegionGetParams as RegionGetParams,
   };
 
   export {

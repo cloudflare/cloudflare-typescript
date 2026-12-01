@@ -34,8 +34,9 @@ export class BaseInterconnects extends APIResource {
   }
 
   /**
-   * Lists all network interconnects configured for the account, including physical
-   * and virtual connections.
+   * Lists network interconnects of a single type configured for the account. The
+   * `type` query parameter selects the type to list; when omitted, only `direct`
+   * interconnects are returned.
    *
    * @example
    * ```ts
@@ -113,6 +114,28 @@ export class BaseInterconnects extends APIResource {
   }
 
   /**
+   * Retrieves the default customer name that will be used in the LOA if no name is
+   * provided to the `/accounts/{account_id}/cni/interconnects/{icon}/loa` endpoint.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.networkInterconnects.interconnects.loaDefaultName(
+   *     'icon',
+   *     { account_id: 'account_id' },
+   *   );
+   * ```
+   */
+  loaDefaultName(
+    icon: string,
+    params: InterconnectLOADefaultNameParams,
+    options?: RequestOptions,
+  ): APIPromise<InterconnectLOADefaultNameResponse> {
+    const { account_id } = params;
+    return this._client.get(path`/accounts/${account_id}/cni/interconnects/${icon}/loa/default`, options);
+  }
+
+  /**
    * Gets the current operational status of a network interconnect, including link
    * state and traffic metrics.
    *
@@ -142,8 +165,6 @@ export type InterconnectCreateResponse =
 
 export namespace InterconnectCreateResponse {
   export interface NscInterconnectPhysicalBody {
-    account: string;
-
     facility: NscInterconnectPhysicalBody.Facility;
 
     name: string;
@@ -162,8 +183,6 @@ export namespace InterconnectCreateResponse {
     virtual_port_reservation_id: string;
 
     ccr_device_name?: string | null;
-
-    owner?: string;
   }
 
   export namespace NscInterconnectPhysicalBody {
@@ -175,8 +194,6 @@ export namespace InterconnectCreateResponse {
   }
 
   export interface NscInterconnectGcpPartnerBody {
-    account: string;
-
     name: string;
 
     region: string;
@@ -184,8 +201,6 @@ export namespace InterconnectCreateResponse {
     type: string;
 
     virtual_port_reservation_id: string;
-
-    owner?: string;
 
     /**
      * Bandwidth structure as visible through the customer-facing API.
@@ -205,8 +220,6 @@ export interface InterconnectListResponse {
 
 export namespace InterconnectListResponse {
   export interface NscInterconnectPhysicalBody {
-    account: string;
-
     facility: NscInterconnectPhysicalBody.Facility;
 
     name: string;
@@ -225,8 +238,6 @@ export namespace InterconnectListResponse {
     virtual_port_reservation_id: string;
 
     ccr_device_name?: string | null;
-
-    owner?: string;
   }
 
   export namespace NscInterconnectPhysicalBody {
@@ -238,8 +249,6 @@ export namespace InterconnectListResponse {
   }
 
   export interface NscInterconnectGcpPartnerBody {
-    account: string;
-
     name: string;
 
     region: string;
@@ -247,8 +256,6 @@ export namespace InterconnectListResponse {
     type: string;
 
     virtual_port_reservation_id: string;
-
-    owner?: string;
 
     /**
      * Bandwidth structure as visible through the customer-facing API.
@@ -263,8 +270,6 @@ export type InterconnectGetResponse =
 
 export namespace InterconnectGetResponse {
   export interface NscInterconnectPhysicalBody {
-    account: string;
-
     facility: NscInterconnectPhysicalBody.Facility;
 
     name: string;
@@ -283,8 +288,6 @@ export namespace InterconnectGetResponse {
     virtual_port_reservation_id: string;
 
     ccr_device_name?: string | null;
-
-    owner?: string;
   }
 
   export namespace NscInterconnectPhysicalBody {
@@ -296,8 +299,6 @@ export namespace InterconnectGetResponse {
   }
 
   export interface NscInterconnectGcpPartnerBody {
-    account: string;
-
     name: string;
 
     region: string;
@@ -306,13 +307,18 @@ export namespace InterconnectGetResponse {
 
     virtual_port_reservation_id: string;
 
-    owner?: string;
-
     /**
      * Bandwidth structure as visible through the customer-facing API.
      */
     speed?: '50M' | '100M' | '200M' | '300M' | '400M' | '500M' | '1G' | '2G' | '5G' | '10G' | '20G' | '50G';
   }
+}
+
+export interface InterconnectLOADefaultNameResponse {
+  /**
+   * The default customer name for the interconnect
+   */
+  name: string;
 }
 
 export type InterconnectStatusResponse =
@@ -443,7 +449,8 @@ export interface InterconnectListParams {
   site?: string | null;
 
   /**
-   * Query param: If specified, only show interconnects of the given type
+   * Query param: Type of interconnect to list, such as `direct` or `gcp_partner`.
+   * Defaults to `direct`.
    */
   type?: string | null;
 }
@@ -475,6 +482,13 @@ export interface InterconnectLOAParams {
   name?: string | null;
 }
 
+export interface InterconnectLOADefaultNameParams {
+  /**
+   * Customer account tag
+   */
+  account_id: string;
+}
+
 export interface InterconnectStatusParams {
   /**
    * Customer account tag
@@ -487,12 +501,14 @@ export declare namespace Interconnects {
     type InterconnectCreateResponse as InterconnectCreateResponse,
     type InterconnectListResponse as InterconnectListResponse,
     type InterconnectGetResponse as InterconnectGetResponse,
+    type InterconnectLOADefaultNameResponse as InterconnectLOADefaultNameResponse,
     type InterconnectStatusResponse as InterconnectStatusResponse,
     type InterconnectCreateParams as InterconnectCreateParams,
     type InterconnectListParams as InterconnectListParams,
     type InterconnectDeleteParams as InterconnectDeleteParams,
     type InterconnectGetParams as InterconnectGetParams,
     type InterconnectLOAParams as InterconnectLOAParams,
+    type InterconnectLOADefaultNameParams as InterconnectLOADefaultNameParams,
     type InterconnectStatusParams as InterconnectStatusParams,
   };
 }

@@ -30,10 +30,9 @@ export class BaseWidgets extends APIResource {
    * ```
    */
   create(params: WidgetCreateParams, options?: RequestOptions): APIPromise<Widget> {
-    const { account_id, direction, filter, order, page, per_page, ...body } = params;
+    const { account_id, ...body } = params;
     return (
       this._client.post(path`/accounts/${account_id}/challenges/widgets`, {
-        query: { direction, filter, order, page, per_page },
         body,
         ...options,
       }) as APIPromise<{ result: Widget }>
@@ -359,40 +358,6 @@ export interface WidgetCreateParams {
   name: string;
 
   /**
-   * Query param: Direction to order widgets.
-   */
-  direction?: 'asc' | 'desc';
-
-  /**
-   * Query param: Filter widgets by field. The `name` field uses case-insensitive
-   * substring matching; `sitekey` uses exact matching. Format: `field:value`
-   *
-   * Supported fields:
-   *
-   * - `name` - Filter by widget name (e.g., `filter=name:login-form`)
-   * - `sitekey` - Filter by sitekey (e.g., `filter=sitekey:0x4AAA`)
-   *
-   * Returns 400 Bad Request if the field is unsupported or format is invalid. An
-   * empty filter value returns all results.
-   */
-  filter?: string;
-
-  /**
-   * Query param: Field to order widgets by.
-   */
-  order?: 'id' | 'sitekey' | 'name' | 'created_on' | 'modified_on';
-
-  /**
-   * Query param: Page number of paginated results.
-   */
-  page?: number;
-
-  /**
-   * Query param: Number of items per page.
-   */
-  per_page?: number;
-
-  /**
    * Body param: If bot_fight_mode is set to `true`, Cloudflare issues
    * computationally expensive challenges in response to malicious bots (ENT only).
    */
@@ -467,12 +432,6 @@ export interface WidgetUpdateParams {
    * Body param: Do not show any Cloudflare branding on the widget (ENT only).
    */
   offlabel?: boolean;
-
-  /**
-   * Body param: Region where this widget can be used. This cannot be changed after
-   * creation.
-   */
-  region?: 'world' | 'china';
 }
 
 export interface WidgetListParams extends V4PagePaginationArrayParams {

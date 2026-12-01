@@ -2,7 +2,11 @@
 
 import { APIResource } from '../../../core/resource';
 import { APIPromise } from '../../../core/api-promise';
-import { PagePromise, SinglePage } from '../../../core/pagination';
+import {
+  PagePromise,
+  V4PagePaginationArray,
+  type V4PagePaginationArrayParams,
+} from '../../../core/pagination';
 import { RequestOptions } from '../../../internal/request-options';
 import { path } from '../../../internal/utils/path';
 
@@ -33,12 +37,12 @@ export class BaseTLS extends APIResource {
     settingID: 'ciphers' | 'min_tls_version' | 'http2',
     params: TLSListParams,
     options?: RequestOptions,
-  ): PagePromise<TLSListResponsesSinglePage, TLSListResponse> {
-    const { zone_id } = params;
+  ): PagePromise<TLSListResponsesV4PagePaginationArray, TLSListResponse> {
+    const { zone_id, ...query } = params;
     return this._client.getAPIList(
       path`/zones/${zone_id}/hostnames/settings/${settingID}`,
-      SinglePage<TLSListResponse>,
-      options,
+      V4PagePaginationArray<TLSListResponse>,
+      { query, ...options },
     );
   }
 
@@ -70,7 +74,7 @@ export class BaseTLS extends APIResource {
 }
 export class TLS extends BaseTLS {}
 
-export type TLSListResponsesSinglePage = SinglePage<TLSListResponse>;
+export type TLSListResponsesV4PagePaginationArray = V4PagePaginationArray<TLSListResponse>;
 
 export interface Setting {
   /**
@@ -234,11 +238,24 @@ export interface TLSUpdateParams {
   value: SettingValueParam;
 }
 
-export interface TLSListParams {
+export interface TLSListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
+
+  /**
+   * Query param: Alias for per_page. Defaults to 50 when neither per_page nor limit
+   * is provided. Takes precedence over per_page. Values above 1000 are capped
+   * at 1000.
+   */
+  limit?: number;
+
+  /**
+   * Query param: Number of results to skip. Defaults to 0. Takes precedence over
+   * page, including when offset is 0.
+   */
+  offset?: number;
 }
 
 export interface TLSDeleteParams {
@@ -283,7 +300,7 @@ export declare namespace TLS {
     type SettingValue as SettingValue,
     type TLSListResponse as TLSListResponse,
     type TLSDeleteResponse as TLSDeleteResponse,
-    type TLSListResponsesSinglePage as TLSListResponsesSinglePage,
+    type TLSListResponsesV4PagePaginationArray as TLSListResponsesV4PagePaginationArray,
     type TLSUpdateParams as TLSUpdateParams,
     type TLSListParams as TLSListParams,
     type TLSDeleteParams as TLSDeleteParams,

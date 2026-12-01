@@ -94,6 +94,7 @@ const runTests = (client: PartialCloudflare<{ queues: { subscriptions: BaseSubsc
       order: 'created_at',
       page: 1,
       per_page: 1,
+      queue_id: 'queue_id',
     });
   });
 

@@ -220,19 +220,9 @@ export namespace CertificateUpdateResponse {
     certificate_authority?: Shared.CertificateCA;
 
     /**
-     * If a custom uploaded certificate is used.
-     */
-    custom_certificate?: string;
-
-    /**
      * The identifier for the Custom CSR that was used.
      */
     custom_csr_id?: string;
-
-    /**
-     * The key for a custom uploaded certificate.
-     */
-    custom_key?: string;
 
     /**
      * DCV Delegation records for domain validation.

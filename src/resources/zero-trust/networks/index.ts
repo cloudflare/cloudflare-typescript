@@ -35,5 +35,5 @@ export {
   type VirtualNetworkDeleteParams,
   type VirtualNetworkEditParams,
   type VirtualNetworkGetParams,
-  type VirtualNetworksSinglePage,
+  type VirtualNetworksV4PagePaginationArray,
 } from './virtual-networks';

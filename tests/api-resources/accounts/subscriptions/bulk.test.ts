@@ -50,7 +50,7 @@ const runTests = (client: PartialCloudflare<{ accounts: { subscriptions: { bulk:
         {
           frequency: 'monthly',
           rate_plan: {
-            id: 'free',
+            id: 'business',
             currency: 'USD',
             externally_managed: false,
             is_contract: false,

@@ -45,6 +45,7 @@ const runTests = (
   test('create: required and optional params', async () => {
     const response = await client.zeroTrust.gateway.certificates.create({
       account_id: '699d98642c564d2e855e9661899b7252',
+      region: 'wnam',
       validity_period_days: 1826,
     });
   });

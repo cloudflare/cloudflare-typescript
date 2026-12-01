@@ -213,8 +213,11 @@ export interface CertificateCreateResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -273,8 +276,11 @@ export interface CertificateListResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -333,8 +339,11 @@ export interface CertificateDeleteResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -393,8 +402,11 @@ export interface CertificateActivateResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -453,8 +465,11 @@ export interface CertificateDeactivateResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -513,8 +528,11 @@ export interface CertificateGetResponse {
   issuer_raw?: string;
 
   /**
-   * Indicate the read-only region the certificate authority's key material is pinned
-   * to. Omitted for certificates that were created without a region.
+   * Indicate the read-only Data Localization Suite region the certificate
+   * authority's key material is pinned to. This corresponds to one of the regions
+   * selected for the account via the account region setting
+   * (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates
+   * that were created without a region.
    */
   region?: string;
 
@@ -533,6 +551,15 @@ export interface CertificateCreateParams {
    * Path param: Specify the Cloudflare account identifier.
    */
   account_id: string;
+
+  /**
+   * Body param: Pin the generated certificate authority's key material to one of the
+   * account's selected Data Localization Suite regions. **Important**: This field is
+   * only settable during certificate creation. Certificates become immutable after
+   * creation - use the `/activate` and `/deactivate` endpoints to manage certificate
+   * lifecycle.
+   */
+  region?: string;
 
   /**
    * Body param: Sets the certificate validity period in days (range: 1-10,950 days /

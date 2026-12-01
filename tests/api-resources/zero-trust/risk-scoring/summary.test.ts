@@ -28,7 +28,9 @@ const parentPartialClient = createClient({
 
 const runTests = (client: PartialCloudflare<{ zeroTrust: { riskScoring: { summary: BaseSummary } } }>) => {
   test('get: only required params', async () => {
-    const responsePromise = client.zeroTrust.riskScoring.summary.get({ account_id: 'account_id' });
+    const responsePromise = client.zeroTrust.riskScoring.summary.get({
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -39,7 +41,13 @@ const runTests = (client: PartialCloudflare<{ zeroTrust: { riskScoring: { summar
   });
 
   test('get: required and optional params', async () => {
-    const response = await client.zeroTrust.riskScoring.summary.get({ account_id: 'account_id' });
+    const response = await client.zeroTrust.riskScoring.summary.get({
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+      direction: 'asc',
+      order_by: 'last_event',
+      page: 1,
+      per_page: 1,
+    });
   });
 };
 describe('resource summary', () => runTests(client));

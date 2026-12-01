@@ -799,7 +799,15 @@ export interface IntuneInput {
   /**
    * Compliance Status.
    */
-  compliance_status: 'compliant' | 'noncompliant' | 'unknown' | 'notapplicable' | 'ingraceperiod' | 'error';
+  compliance_status:
+    | 'compliant'
+    | 'noncompliant'
+    | 'unknown'
+    | 'notapplicable'
+    | 'ingraceperiod'
+    | 'error'
+    | 'conflict'
+    | 'configmanager';
 
   /**
    * Posture Integration ID.
@@ -811,7 +819,15 @@ export interface IntuneInputParam {
   /**
    * Compliance Status.
    */
-  compliance_status: 'compliant' | 'noncompliant' | 'unknown' | 'notapplicable' | 'ingraceperiod' | 'error';
+  compliance_status:
+    | 'compliant'
+    | 'noncompliant'
+    | 'unknown'
+    | 'notapplicable'
+    | 'ingraceperiod'
+    | 'error'
+    | 'conflict'
+    | 'configmanager';
 
   /**
    * Posture Integration ID.

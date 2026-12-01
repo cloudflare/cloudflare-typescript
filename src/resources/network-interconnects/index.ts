@@ -19,12 +19,14 @@ export {
   type InterconnectCreateResponse,
   type InterconnectListResponse,
   type InterconnectGetResponse,
+  type InterconnectLOADefaultNameResponse,
   type InterconnectStatusResponse,
   type InterconnectCreateParams,
   type InterconnectListParams,
   type InterconnectDeleteParams,
   type InterconnectGetParams,
   type InterconnectLOAParams,
+  type InterconnectLOADefaultNameParams,
   type InterconnectStatusParams,
 } from './interconnects';
 export { NetworkInterconnects, BaseNetworkInterconnects } from './network-interconnects';

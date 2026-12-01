@@ -155,7 +155,7 @@ const runTests = (client: PartialCloudflare<{ pipelines: BasePipelines }>) => {
     const response = await client.pipelines.list({
       account_id: '0123105f4ecef8ad9ca31a8372d0c353',
       page: 'page',
-      per_page: 'per_page',
+      per_page: 1,
       search: 'search',
     });
   });
@@ -275,7 +275,7 @@ const runTests = (client: PartialCloudflare<{ pipelines: BasePipelines }>) => {
       account_id: '0123105f4ecef8ad9ca31a8372d0c353',
       name: 'x',
       page: 0,
-      per_page: 0,
+      per_page: 1,
     });
   });
 

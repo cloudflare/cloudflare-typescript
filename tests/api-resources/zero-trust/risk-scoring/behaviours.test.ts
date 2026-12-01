@@ -31,8 +31,8 @@ const runTests = (
 ) => {
   test('update: only required params', async () => {
     const responsePromise = client.zeroTrust.riskScoring.behaviours.update({
-      account_id: 'account_id',
-      behaviors: { foo: { enabled: true, risk_level: 'info' } },
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+      behaviors: { foo: { enabled: true } },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -45,13 +45,21 @@ const runTests = (
 
   test('update: required and optional params', async () => {
     const response = await client.zeroTrust.riskScoring.behaviours.update({
-      account_id: 'account_id',
-      behaviors: { foo: { enabled: true, risk_level: 'info' } },
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+      behaviors: {
+        foo: {
+          enabled: true,
+          points: 50,
+          risk_level: 'info',
+        },
+      },
     });
   });
 
   test('get: only required params', async () => {
-    const responsePromise = client.zeroTrust.riskScoring.behaviours.get({ account_id: 'account_id' });
+    const responsePromise = client.zeroTrust.riskScoring.behaviours.get({
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -62,7 +70,9 @@ const runTests = (
   });
 
   test('get: required and optional params', async () => {
-    const response = await client.zeroTrust.riskScoring.behaviours.get({ account_id: 'account_id' });
+    const response = await client.zeroTrust.riskScoring.behaviours.get({
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+    });
   });
 };
 describe('resource behaviours', () => runTests(client));

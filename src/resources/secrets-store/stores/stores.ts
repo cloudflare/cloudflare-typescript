@@ -59,7 +59,8 @@ export class BaseStores extends APIResource {
   }
 
   /**
-   * Lists all the stores in an account.
+   * Lists account stores from an eventually consistent projection. Returns retryable
+   * HTTP 503 until initial backfill completes; empty accounts are ready immediately.
    *
    * @example
    * ```ts

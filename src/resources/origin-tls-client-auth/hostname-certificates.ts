@@ -2,7 +2,7 @@
 
 import { APIResource } from '../../core/resource';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -60,12 +60,12 @@ export class BaseHostnameCertificates extends APIResource {
   list(
     params: HostnameCertificateListParams,
     options?: RequestOptions,
-  ): PagePromise<HostnameCertificateListResponsesSinglePage, HostnameCertificateListResponse> {
-    const { zone_id } = params;
+  ): PagePromise<HostnameCertificateListResponsesV4PagePaginationArray, HostnameCertificateListResponse> {
+    const { zone_id, ...query } = params;
     return this._client.getAPIList(
       path`/zones/${zone_id}/origin_tls_client_auth/hostnames/certificates`,
-      SinglePage<HostnameCertificateListResponse>,
-      options,
+      V4PagePaginationArray<HostnameCertificateListResponse>,
+      { query, ...options },
     );
   }
 
@@ -127,7 +127,8 @@ export class BaseHostnameCertificates extends APIResource {
 }
 export class HostnameCertificates extends BaseHostnameCertificates {}
 
-export type HostnameCertificateListResponsesSinglePage = SinglePage<HostnameCertificateListResponse>;
+export type HostnameCertificateListResponsesV4PagePaginationArray =
+  V4PagePaginationArray<HostnameCertificateListResponse>;
 
 export interface Certificate {
   /**
@@ -391,11 +392,24 @@ export interface HostnameCertificateCreateParams {
   private_key: string;
 }
 
-export interface HostnameCertificateListParams {
+export interface HostnameCertificateListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
+
+  /**
+   * Query param: Alias for per_page. Defaults to 50 when neither per_page nor limit
+   * is provided. Takes precedence over per_page. Values above 1000 are capped
+   * at 1000.
+   */
+  limit?: number;
+
+  /**
+   * Query param: Number of results to skip. Defaults to 0. Takes precedence over
+   * page, including when offset is 0.
+   */
+  offset?: number;
 }
 
 export interface HostnameCertificateDeleteParams {
@@ -419,7 +433,7 @@ export declare namespace HostnameCertificates {
     type HostnameCertificateListResponse as HostnameCertificateListResponse,
     type HostnameCertificateDeleteResponse as HostnameCertificateDeleteResponse,
     type HostnameCertificateGetResponse as HostnameCertificateGetResponse,
-    type HostnameCertificateListResponsesSinglePage as HostnameCertificateListResponsesSinglePage,
+    type HostnameCertificateListResponsesV4PagePaginationArray as HostnameCertificateListResponsesV4PagePaginationArray,
     type HostnameCertificateCreateParams as HostnameCertificateCreateParams,
     type HostnameCertificateListParams as HostnameCertificateListParams,
     type HostnameCertificateDeleteParams as HostnameCertificateDeleteParams,

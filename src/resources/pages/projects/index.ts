@@ -24,7 +24,7 @@ export {
   type DomainDeleteParams,
   type DomainEditParams,
   type DomainGetParams,
-  type DomainListResponsesSinglePage,
+  type DomainListResponsesV4PagePaginationArray,
 } from './domains';
 export {
   Projects,
