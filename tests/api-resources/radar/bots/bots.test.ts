@@ -43,7 +43,7 @@ const runTests = (client: PartialCloudflare<{ radar: { bots: BaseBots } }>) => {
     await expect(
       client.radar.bots.list(
         {
-          botCategory: 'SEARCH_ENGINE_CRAWLER',
+          botCategory: 'ACADEMIC_RESEARCH',
           botOperator: 'botOperator',
           botVerificationStatus: 'VERIFIED',
           format: 'JSON',
@@ -93,7 +93,7 @@ const runTests = (client: PartialCloudflare<{ radar: { bots: BaseBots } }>) => {
         {
           asn: ['string'],
           bot: ['string'],
-          botCategory: ['SEARCH_ENGINE_CRAWLER'],
+          botCategory: ['ACADEMIC_RESEARCH'],
           botKind: ['AGENT'],
           botOperator: ['string'],
           botVerificationStatus: ['VERIFIED'],
@@ -130,7 +130,7 @@ const runTests = (client: PartialCloudflare<{ radar: { bots: BaseBots } }>) => {
           aggInterval: '1h',
           asn: ['string'],
           bot: ['string'],
-          botCategory: ['SEARCH_ENGINE_CRAWLER'],
+          botCategory: ['ACADEMIC_RESEARCH'],
           botKind: ['AGENT'],
           botOperator: ['string'],
           botVerificationStatus: ['VERIFIED'],
@@ -167,7 +167,7 @@ const runTests = (client: PartialCloudflare<{ radar: { bots: BaseBots } }>) => {
           aggInterval: '1h',
           asn: ['string'],
           bot: ['string'],
-          botCategory: ['SEARCH_ENGINE_CRAWLER'],
+          botCategory: ['ACADEMIC_RESEARCH'],
           botKind: ['AGENT'],
           botOperator: ['string'],
           botVerificationStatus: ['VERIFIED'],

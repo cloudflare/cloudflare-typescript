@@ -88,6 +88,18 @@ Methods:
 - <code title="post /accounts/{account_id}/analytics/query/data-security/findings/summary">client.analyticsQuery.dataSecurity.findings.<a href="./src/resources/analytics-query/data-security/findings.ts">summary</a>({ ...params }) -> FindingSummaryResponse</code>
 - <code title="post /accounts/{account_id}/analytics/query/data-security/findings/timeseries">client.analyticsQuery.dataSecurity.findings.<a href="./src/resources/analytics-query/data-security/findings.ts">timeseries</a>({ ...params }) -> FindingTimeseriesResponse</code>
 
+# AnalyticsEngine
+
+## Sql
+
+Types:
+
+- <code><a href="./src/resources/analytics-engine/sql.ts">SqlQueryResponse</a></code>
+
+Methods:
+
+- <code title="post /accounts/{account_id}/analytics_engine/sql">client.analyticsEngine.sql.<a href="./src/resources/analytics-engine/sql.ts">query</a>({ ...params }) -> SqlQueryResponse</code>
+
 # [Argo](src/resources/argo/api.md)
 
 # [CertificateAuthorities](src/resources/certificate-authorities/api.md)

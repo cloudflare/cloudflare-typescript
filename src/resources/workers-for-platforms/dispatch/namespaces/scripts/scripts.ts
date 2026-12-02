@@ -569,6 +569,11 @@ export namespace ScriptUpdateResponse {
     enabled: boolean;
 
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: Observability.Agents | null;
+
+    /**
      * The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%).
      * Default is 1.
      */
@@ -596,6 +601,27 @@ export namespace ScriptUpdateResponse {
   }
 
   export namespace Observability {
+    /**
+     * Agents observability settings for the Worker.
+     */
+    export interface Agents {
+      /**
+       * Whether Agents observability is enabled for the Worker.
+       */
+      enabled?: boolean;
+
+      /**
+       * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+       * Defaults to the root head_sampling_rate.
+       */
+      head_sampling_rate?: number | null;
+
+      /**
+       * Whether Agents observability data is persisted for the Worker.
+       */
+      persist?: boolean;
+    }
+
     /**
      * Real-time Issues settings for the Worker.
      */
@@ -963,6 +989,7 @@ export namespace ScriptUpdateParams {
       | Metadata.WorkersBindingKindWasmModule
       | Metadata.WorkersBindingKindVPCService
       | Metadata.WorkersBindingKindVPCNetwork
+      | Metadata.WorkersBindingKindWorkerLoader
     >;
 
     /**
@@ -1995,6 +2022,18 @@ export namespace ScriptUpdateParams {
       tunnel_id?: string;
     }
 
+    export interface WorkersBindingKindWorkerLoader {
+      /**
+       * A JavaScript variable name for the binding.
+       */
+      name: string;
+
+      /**
+       * The kind of resource that the binding provides.
+       */
+      type: 'worker_loader';
+    }
+
     /**
      * Global CacheW configuration for the Worker. When caching is on, the platform
      * provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the
@@ -2259,6 +2298,11 @@ export namespace ScriptUpdateParams {
       enabled: boolean;
 
       /**
+       * Agents observability settings for the Worker.
+       */
+      agents?: Observability.Agents | null;
+
+      /**
        * The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%).
        * Default is 1.
        */
@@ -2286,6 +2330,27 @@ export namespace ScriptUpdateParams {
     }
 
     export namespace Observability {
+      /**
+       * Agents observability settings for the Worker.
+       */
+      export interface Agents {
+        /**
+         * Whether Agents observability is enabled for the Worker.
+         */
+        enabled?: boolean;
+
+        /**
+         * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+         * Defaults to the root head_sampling_rate.
+         */
+        head_sampling_rate?: number | null;
+
+        /**
+         * Whether Agents observability data is persisted for the Worker.
+         */
+        persist?: boolean;
+      }
+
       /**
        * Real-time Issues settings for the Worker.
        */

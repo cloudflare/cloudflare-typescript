@@ -24,13 +24,15 @@ export {
   type PolicyCreateResponse,
   type PolicyUpdateResponse,
   type PolicyDeleteResponse,
+  type PolicyTestResponse,
   type PolicyCreateParams,
   type PolicyUpdateParams,
   type PolicyListParams,
   type PolicyDeleteParams,
   type PolicyGetParams,
+  type PolicyTestParams,
   type PoliciesSinglePage,
-} from './policies';
+} from './policies/index';
 export {
   Silences,
   BaseSilences,

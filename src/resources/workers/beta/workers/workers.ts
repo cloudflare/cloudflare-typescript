@@ -250,6 +250,11 @@ export namespace Worker {
    */
   export interface Observability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: Observability.Agents | null;
+
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: boolean;
@@ -281,6 +286,26 @@ export namespace Worker {
   }
 
   export namespace Observability {
+    /**
+     * Agents observability settings for the Worker.
+     */
+    export interface Agents {
+      /**
+       * Whether Agents observability is enabled for the Worker.
+       */
+      enabled?: boolean;
+
+      /**
+       * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+       */
+      head_sampling_rate?: number;
+
+      /**
+       * Whether Agents observability data is persisted for the Worker.
+       */
+      persist?: boolean;
+    }
+
     /**
      * Real-time Issues settings for the Worker.
      */
@@ -635,6 +660,11 @@ export namespace Worker {
      */
     export interface Observability {
       /**
+       * Agents observability settings for the Worker.
+       */
+      agents?: Observability.Agents | null;
+
+      /**
        * Whether observability is enabled for the Worker.
        */
       enabled?: boolean;
@@ -666,6 +696,26 @@ export namespace Worker {
     }
 
     export namespace Observability {
+      /**
+       * Agents observability settings for the Worker.
+       */
+      export interface Agents {
+        /**
+         * Whether Agents observability is enabled for the Worker.
+         */
+        enabled?: boolean;
+
+        /**
+         * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+         */
+        head_sampling_rate?: number;
+
+        /**
+         * Whether Agents observability data is persisted for the Worker.
+         */
+        persist?: boolean;
+      }
+
       /**
        * Real-time Issues settings for the Worker.
        */
@@ -946,6 +996,11 @@ export namespace WorkerCreateParams {
    */
   export interface Observability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: Observability.Agents | null;
+
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: boolean;
@@ -977,6 +1032,26 @@ export namespace WorkerCreateParams {
   }
 
   export namespace Observability {
+    /**
+     * Agents observability settings for the Worker.
+     */
+    export interface Agents {
+      /**
+       * Whether Agents observability is enabled for the Worker.
+       */
+      enabled?: boolean;
+
+      /**
+       * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+       */
+      head_sampling_rate?: number;
+
+      /**
+       * Whether Agents observability data is persisted for the Worker.
+       */
+      persist?: boolean;
+    }
+
     /**
      * Real-time Issues settings for the Worker.
      */
@@ -1154,6 +1229,11 @@ export namespace WorkerCreateParams {
      */
     export interface Observability {
       /**
+       * Agents observability settings for the Worker.
+       */
+      agents?: Observability.Agents | null;
+
+      /**
        * Whether observability is enabled for the Worker.
        */
       enabled?: boolean;
@@ -1185,6 +1265,26 @@ export namespace WorkerCreateParams {
     }
 
     export namespace Observability {
+      /**
+       * Agents observability settings for the Worker.
+       */
+      export interface Agents {
+        /**
+         * Whether Agents observability is enabled for the Worker.
+         */
+        enabled?: boolean;
+
+        /**
+         * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+         */
+        head_sampling_rate?: number;
+
+        /**
+         * Whether Agents observability data is persisted for the Worker.
+         */
+        persist?: boolean;
+      }
+
       /**
        * Real-time Issues settings for the Worker.
        */
@@ -1444,6 +1544,11 @@ export namespace WorkerUpdateParams {
    */
   export interface Observability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: Observability.Agents | null;
+
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: boolean;
@@ -1475,6 +1580,26 @@ export namespace WorkerUpdateParams {
   }
 
   export namespace Observability {
+    /**
+     * Agents observability settings for the Worker.
+     */
+    export interface Agents {
+      /**
+       * Whether Agents observability is enabled for the Worker.
+       */
+      enabled?: boolean;
+
+      /**
+       * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+       */
+      head_sampling_rate?: number;
+
+      /**
+       * Whether Agents observability data is persisted for the Worker.
+       */
+      persist?: boolean;
+    }
+
     /**
      * Real-time Issues settings for the Worker.
      */
@@ -1652,6 +1777,11 @@ export namespace WorkerUpdateParams {
      */
     export interface Observability {
       /**
+       * Agents observability settings for the Worker.
+       */
+      agents?: Observability.Agents | null;
+
+      /**
        * Whether observability is enabled for the Worker.
        */
       enabled?: boolean;
@@ -1683,6 +1813,26 @@ export namespace WorkerUpdateParams {
     }
 
     export namespace Observability {
+      /**
+       * Agents observability settings for the Worker.
+       */
+      export interface Agents {
+        /**
+         * Whether Agents observability is enabled for the Worker.
+         */
+        enabled?: boolean;
+
+        /**
+         * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+         */
+        head_sampling_rate?: number;
+
+        /**
+         * Whether Agents observability data is persisted for the Worker.
+         */
+        persist?: boolean;
+      }
+
       /**
        * Real-time Issues settings for the Worker.
        */
@@ -1974,6 +2124,11 @@ export namespace WorkerEditParams {
    */
   export interface Observability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: Observability.Agents | null;
+
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: boolean;
@@ -2005,6 +2160,26 @@ export namespace WorkerEditParams {
   }
 
   export namespace Observability {
+    /**
+     * Agents observability settings for the Worker.
+     */
+    export interface Agents {
+      /**
+       * Whether Agents observability is enabled for the Worker.
+       */
+      enabled?: boolean;
+
+      /**
+       * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+       */
+      head_sampling_rate?: number;
+
+      /**
+       * Whether Agents observability data is persisted for the Worker.
+       */
+      persist?: boolean;
+    }
+
     /**
      * Real-time Issues settings for the Worker.
      */
@@ -2206,6 +2381,11 @@ export namespace WorkerEditParams {
      */
     export interface Observability {
       /**
+       * Agents observability settings for the Worker.
+       */
+      agents?: Observability.Agents | null;
+
+      /**
        * Whether observability is enabled for the Worker.
        */
       enabled?: boolean;
@@ -2237,6 +2417,26 @@ export namespace WorkerEditParams {
     }
 
     export namespace Observability {
+      /**
+       * Agents observability settings for the Worker.
+       */
+      export interface Agents {
+        /**
+         * Whether Agents observability is enabled for the Worker.
+         */
+        enabled?: boolean;
+
+        /**
+         * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+         */
+        head_sampling_rate?: number;
+
+        /**
+         * Whether Agents observability data is persisted for the Worker.
+         */
+        persist?: boolean;
+      }
+
       /**
        * Real-time Issues settings for the Worker.
        */

@@ -45,6 +45,7 @@ const runTests = (client: PartialCloudflare<{ stream: { copy: BaseCopy } }>) => 
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       allowedOrigins: ['example.com'],
       creator: 'creator-id_abcde12345',
+      encodingMode: 'default',
       input: 'https://example.com/myvideo.mp4',
       meta: { name: 'video12345.mp4' },
       name: 'myvideo.mp4',

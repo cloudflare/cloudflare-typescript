@@ -125,11 +125,6 @@ export interface TURNCreateResponse {
   created: string;
 
   /**
-   * Bearer token
-   */
-  key: string;
-
-  /**
    * The date and time the item was last modified.
    */
   modified: string;
@@ -138,6 +133,11 @@ export interface TURNCreateResponse {
    * A short description of a TURN key, not shown to end users.
    */
   name: string;
+
+  /**
+   * Bearer token
+   */
+  secret: string;
 
   /**
    * A Cloudflare-generated unique identifier for a item.

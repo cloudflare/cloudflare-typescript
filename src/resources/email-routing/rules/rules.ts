@@ -226,7 +226,8 @@ export interface EmailRoutingRule {
   enabled?: true | false;
 
   /**
-   * Matching patterns to forward to your actions.
+   * Matching patterns to forward to your actions. Creating or updating a rule
+   * requires exactly one matcher.
    */
   matchers?: Array<Matcher>;
 
@@ -263,7 +264,7 @@ export interface Matcher {
   type: 'all' | 'literal';
 
   /**
-   * Field for type matcher.
+   * Field for type matcher. Required for `literal` matchers, and must be `to`.
    */
   field?: 'to';
 
@@ -283,7 +284,7 @@ export interface MatcherParam {
   type: 'all' | 'literal';
 
   /**
-   * Field for type matcher.
+   * Field for type matcher. Required for `literal` matchers, and must be `to`.
    */
   field?: 'to';
 
@@ -305,7 +306,8 @@ export interface RuleCreateParams {
   actions: Array<ActionParam>;
 
   /**
-   * Body param: Matching patterns to forward to your actions.
+   * Body param: Matching patterns to forward to your actions. Creating or updating a
+   * rule requires exactly one matcher.
    */
   matchers: Array<MatcherParam>;
 
@@ -350,7 +352,8 @@ export interface RuleUpdateParams {
   actions: Array<ActionParam>;
 
   /**
-   * Body param: Matching patterns to forward to your actions.
+   * Body param: Matching patterns to forward to your actions. Creating or updating a
+   * rule requires exactly one matcher.
    */
   matchers: Array<MatcherParam>;
 

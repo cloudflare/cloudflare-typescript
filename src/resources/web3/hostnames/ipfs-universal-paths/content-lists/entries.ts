@@ -15,7 +15,7 @@ export class BaseEntries extends APIResource {
   ] = Object.freeze(['web3', 'hostnames', 'ipfsUniversalPaths', 'contentLists', 'entries'] as const);
 
   /**
-   * Create IPFS Universal Path Gateway Content List Entry
+   * Creates a new entry in an IPFS Universal Path Gateway content list.
    *
    * @example
    * ```ts
@@ -46,7 +46,7 @@ export class BaseEntries extends APIResource {
   }
 
   /**
-   * Edit IPFS Universal Path Gateway Content List Entry
+   * Updates an IPFS Universal Path Gateway content list entry.
    *
    * @example
    * ```ts
@@ -78,7 +78,7 @@ export class BaseEntries extends APIResource {
   }
 
   /**
-   * List IPFS Universal Path Gateway Content List Entries
+   * Lists entries in an IPFS Universal Path Gateway content list.
    *
    * @example
    * ```ts
@@ -89,22 +89,18 @@ export class BaseEntries extends APIResource {
    *   );
    * ```
    */
-  list(
-    identifier: string,
-    params: EntryListParams,
-    options?: RequestOptions,
-  ): APIPromise<EntryListResponse | null> {
+  list(identifier: string, params: EntryListParams, options?: RequestOptions): APIPromise<EntryListResponse> {
     const { zone_id } = params;
     return (
       this._client.get(
         path`/zones/${zone_id}/web3/hostnames/${identifier}/ipfs_universal_path/content_list/entries`,
         options,
-      ) as APIPromise<{ result: EntryListResponse | null }>
+      ) as APIPromise<{ result: EntryListResponse }>
     )._thenUnwrap((obj) => obj.result);
   }
 
   /**
-   * Delete IPFS Universal Path Gateway Content List Entry
+   * Deletes an entry from an IPFS Universal Path Gateway content list.
    *
    * @example
    * ```ts
@@ -133,7 +129,7 @@ export class BaseEntries extends APIResource {
   }
 
   /**
-   * IPFS Universal Path Gateway Content List Entry Details
+   * Retrieves details for a specific IPFS Universal Path Gateway content list entry.
    *
    * @example
    * ```ts

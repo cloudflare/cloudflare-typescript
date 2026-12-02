@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessions } }>) => {
-  // requires completed session with participant data
-  test.skip('generateSummaryOfTranscripts: only required params', async () => {
+  test('generateSummaryOfTranscripts: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.generateSummaryOfTranscripts(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -42,16 +41,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('generateSummaryOfTranscripts: required and optional params', async () => {
+  test('generateSummaryOfTranscripts: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.generateSummaryOfTranscripts(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getParticipantDataFromPeerID: only required params', async () => {
+  test('getParticipantDataFromPeerID: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getParticipantDataFromPeerID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -65,8 +62,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getParticipantDataFromPeerID: required and optional params', async () => {
+  test('getParticipantDataFromPeerID: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getParticipantDataFromPeerID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -78,8 +74,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionChat: only required params', async () => {
+  test('getSessionChat: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionChat(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -93,16 +88,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionChat: required and optional params', async () => {
+  test('getSessionChat: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionChat(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionDetails: only required params', async () => {
+  test('getSessionDetails: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionDetails(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -116,8 +109,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionDetails: required and optional params', async () => {
+  test('getSessionDetails: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionDetails(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -128,8 +120,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionParticipantDetails: only required params', async () => {
+  test('getSessionParticipantDetails: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionParticipantDetails(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -147,8 +138,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionParticipantDetails: required and optional params', async () => {
+  test('getSessionParticipantDetails: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionParticipantDetails(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -160,8 +150,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionParticipants: only required params', async () => {
+  test('getSessionParticipants: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionParticipants(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -175,8 +164,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionParticipants: required and optional params', async () => {
+  test('getSessionParticipants: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionParticipants(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -193,8 +181,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionSummary: only required params', async () => {
+  test('getSessionSummary: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionSummary(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -208,16 +195,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionSummary: required and optional params', async () => {
+  test('getSessionSummary: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionSummary(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionTranscripts: only required params', async () => {
+  test('getSessionTranscripts: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessionTranscripts(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -231,8 +216,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessionTranscripts: required and optional params', async () => {
+  test('getSessionTranscripts: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessionTranscripts(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -243,8 +227,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     );
   });
 
-  // requires completed session with participant data
-  test.skip('getSessions: only required params', async () => {
+  test('getSessions: only required params', async () => {
     const responsePromise = client.realtimeKit.sessions.getSessions('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
     });
@@ -257,8 +240,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { sessions: BaseSessi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires completed session with participant data
-  test.skip('getSessions: required and optional params', async () => {
+  test('getSessions: required and optional params', async () => {
     const response = await client.realtimeKit.sessions.getSessions('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       associated_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',

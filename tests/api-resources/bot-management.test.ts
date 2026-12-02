@@ -53,6 +53,7 @@ const runTests = (client: PartialCloudflare<{ botManagement: BaseBotManagement }
       fight_mode: true,
       is_robots_txt_managed: false,
       jsd_api_results_enabled: true,
+      site_insights_sharing_enabled: true,
     });
   });
 

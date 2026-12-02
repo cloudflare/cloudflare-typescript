@@ -267,6 +267,11 @@ export interface LogpushJob {
   destination_conf?: string;
 
   /**
+   * Sanitized destination descriptor with credentials removed.
+   */
+  destination_name?: string;
+
+  /**
    * Flag that indicates if the job is enabled.
    */
   enabled?: boolean;

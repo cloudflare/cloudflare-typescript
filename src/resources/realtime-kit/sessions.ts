@@ -204,7 +204,8 @@ export class BaseSessions extends APIResource {
   }
 
   /**
-   * Returns a URL to download the transcript for the session ID in CSV format.
+   * Returns a URL to download the transcript for the session ID in the requested
+   * format.
    *
    * @example
    * ```ts
@@ -2097,7 +2098,7 @@ export namespace SessionGetSessionDetailsResponse {
     /**
      * timestamp when session ended
      */
-    ended_at?: string;
+    ended_at?: string | null;
   }
 }
 
@@ -2389,7 +2390,7 @@ export interface SessionGetSessionTranscriptsResponse {
 
 export namespace SessionGetSessionTranscriptsResponse {
   export interface Data {
-    sessionId: string;
+    session_id: string;
 
     /**
      * URL where the transcript can be downloaded
@@ -2485,7 +2486,7 @@ export namespace SessionGetSessionsResponse {
       /**
        * timestamp when session ended
        */
-      ended_at?: string;
+      ended_at?: string | null;
     }
   }
 

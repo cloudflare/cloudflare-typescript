@@ -58,7 +58,13 @@ const runTests = (client: PartialCloudflare<{ originTLSClientAuth: BaseOriginTLS
   });
 
   test('list: required and optional params', async () => {
-    const response = await client.originTLSClientAuth.list({ zone_id: '023e105f4ecef8ad9ca31a8372d0c353' });
+    const response = await client.originTLSClientAuth.list({
+      zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      limit: 0,
+      offset: 0,
+      page: 1,
+      per_page: 0,
+    });
   });
 
   test('delete: only required params', async () => {

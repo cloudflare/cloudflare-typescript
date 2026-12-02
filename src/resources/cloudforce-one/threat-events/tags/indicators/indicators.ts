@@ -46,6 +46,17 @@ export interface IndicatorListResponse {
   indicators: Array<IndicatorListResponse.Indicator>;
 
   pagination: IndicatorListResponse.Pagination;
+
+  /**
+   * Number of shards that failed or timed out. Present only with partialResults.
+   */
+  failedShardCount?: number;
+
+  /**
+   * Present and true when one or more shards failed or timed out. Indicators from
+   * those shards may be missing from this page and from totalCount.
+   */
+  partialResults?: boolean;
 }
 
 export namespace IndicatorListResponse {
@@ -147,12 +158,13 @@ export interface IndicatorListParams {
   indicatorType?: string;
 
   /**
-   * Query param
+   * Query param: Page number (default 1). page × pageSize may not exceed 10000.
    */
   page?: number;
 
   /**
-   * Query param
+   * Query param: Results per page (default 100, maximum 1000; larger values are
+   * clamped).
    */
   pageSize?: number;
 

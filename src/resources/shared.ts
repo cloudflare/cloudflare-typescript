@@ -550,7 +550,8 @@ export interface RatePlan {
     | 'partners_free'
     | 'partners_pro'
     | 'partners_business'
-    | 'partners_enterprise';
+    | 'partners_enterprise'
+    | (string & {});
 
   /**
    * The currency applied to the rate plan subscription.
@@ -600,7 +601,8 @@ export interface RatePlanParam {
     | 'partners_free'
     | 'partners_pro'
     | 'partners_business'
-    | 'partners_enterprise';
+    | 'partners_enterprise'
+    | (string & {});
 
   /**
    * The currency applied to the rate plan subscription.

@@ -45,8 +45,9 @@ export class BaseAccountTags extends APIResource {
    * Removes all tags from a specific account-level resource.
    */
   delete(params: AccountTagDeleteParams, options?: RequestOptions): APIPromise<void> {
-    const { account_id, 'If-Match': ifMatch } = params;
+    const { account_id, resource_id, resource_type, worker_id, 'If-Match': ifMatch } = params;
     return this._client.delete(path`/accounts/${account_id}/tags`, {
+      query: { resource_id, resource_type, worker_id },
       ...options,
       headers: buildHeaders([
         { Accept: '*/*', ...(ifMatch != null ? { 'If-Match': ifMatch } : undefined) },
@@ -85,6 +86,7 @@ export type AccountTagUpdateResponse =
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectAlertingPolicy
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectAlertingWebhook
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectAPIGatewayOperation
+  | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectAppLibraryApplication
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectCloudflaredTunnel
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectCustomCertificate
   | AccountTagUpdateResponse.ResourceTaggingTaggedResourceObjectCustomHostname
@@ -639,6 +641,49 @@ export namespace AccountTagUpdateResponse {
      * Zone ID is required only for zone-level resources
      */
     zone_id: string;
+
+    /**
+     * Monotonic version of the resource's tags: the timestamp assigned when the tags
+     * were last written. Returned by read endpoints, by 2PC prepare (the version that
+     * will be assigned on commit, unless a concurrent write lands first, in which case
+     * a newer version is assigned), and by 2PC commit (the authoritative committed
+     * version). Omitted for untagged resources and delete commits: a deleted resource
+     * has no current version, and deletions are ordered by event order rather than by
+     * version.
+     */
+    tags_updated_at?: string;
+  }
+
+  /**
+   * Response for app_library_application resources
+   */
+  export interface ResourceTaggingTaggedResourceObjectAppLibraryApplication {
+    /**
+     * Identifies the unique resource.
+     */
+    id: string;
+
+    /**
+     * ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>"
+     * where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the
+     * tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients
+     * should treat ETags as opaque strings and pass them back via the If-Match header
+     * on write operations.
+     */
+    etag: string;
+
+    /**
+     * Human-readable name of the resource.
+     */
+    name: string;
+
+    /**
+     * Contains key-value pairs of tags. Keys may contain at most 256 characters.
+     * Values may contain at most 1024 characters and may be empty for key-only tags.
+     */
+    tags: { [key: string]: string };
+
+    type: 'app_library_application';
 
     /**
      * Monotonic version of the resource's tags: the timestamp assigned when the tags
@@ -2205,6 +2250,7 @@ export type AccountTagGetResponse =
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectAlertingPolicy
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectAlertingWebhook
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectAPIGatewayOperation
+  | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectAppLibraryApplication
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectCloudflaredTunnel
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectCustomCertificate
   | AccountTagGetResponse.ResourceTaggingTaggedResourceObjectCustomHostname
@@ -2759,6 +2805,49 @@ export namespace AccountTagGetResponse {
      * Zone ID is required only for zone-level resources
      */
     zone_id: string;
+
+    /**
+     * Monotonic version of the resource's tags: the timestamp assigned when the tags
+     * were last written. Returned by read endpoints, by 2PC prepare (the version that
+     * will be assigned on commit, unless a concurrent write lands first, in which case
+     * a newer version is assigned), and by 2PC commit (the authoritative committed
+     * version). Omitted for untagged resources and delete commits: a deleted resource
+     * has no current version, and deletions are ordered by event order rather than by
+     * version.
+     */
+    tags_updated_at?: string;
+  }
+
+  /**
+   * Response for app_library_application resources
+   */
+  export interface ResourceTaggingTaggedResourceObjectAppLibraryApplication {
+    /**
+     * Identifies the unique resource.
+     */
+    id: string;
+
+    /**
+     * ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>"
+     * where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the
+     * tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients
+     * should treat ETags as opaque strings and pass them back via the If-Match header
+     * on write operations.
+     */
+    etag: string;
+
+    /**
+     * Human-readable name of the resource.
+     */
+    name: string;
+
+    /**
+     * Contains key-value pairs of tags. Keys may contain at most 256 characters.
+     * Values may contain at most 1024 characters and may be empty for key-only tags.
+     */
+    tags: { [key: string]: string };
+
+    type: 'app_library_application';
 
     /**
      * Monotonic version of the resource's tags: the timestamp assigned when the tags
@@ -4377,6 +4466,7 @@ export declare namespace AccountTagUpdateParams {
       | 'ai_search_namespace'
       | 'alerting_policy'
       | 'alerting_webhook'
+      | 'app_library_application'
       | 'cloudflared_tunnel'
       | 'cws_deployment'
       | 'cws_policy'
@@ -4426,6 +4516,57 @@ export interface AccountTagDeleteParams {
   account_id: string;
 
   /**
+   * Query param: The ID of the resource to remove tags from.
+   */
+  resource_id: string;
+
+  /**
+   * Query param: The type of the resource.
+   */
+  resource_type:
+    | 'access_application'
+    | 'access_group'
+    | 'access_service_token'
+    | 'account'
+    | 'account_ruleset'
+    | 'ai_gateway'
+    | 'ai_search_instance'
+    | 'ai_search_namespace'
+    | 'alerting_policy'
+    | 'alerting_webhook'
+    | 'app_library_application'
+    | 'cloudflared_tunnel'
+    | 'cws_deployment'
+    | 'cws_policy'
+    | 'cws_policy_set'
+    | 'cws_workload'
+    | 'd1_database'
+    | 'device'
+    | 'durable_object_namespace'
+    | 'gateway_list'
+    | 'gateway_rule'
+    | 'image'
+    | 'infrastructure_target'
+    | 'kv_namespace'
+    | 'load_balancer_monitor'
+    | 'load_balancer_pool'
+    | 'namespace_worker'
+    | 'pages_project'
+    | 'queue'
+    | 'r2_bucket'
+    | 'resource_share'
+    | 'stream_live_input'
+    | 'stream_video'
+    | 'vectorize_index'
+    | 'worker'
+    | 'worker_version';
+
+  /**
+   * Query param: Worker identifier. Required for worker_version resources.
+   */
+  worker_id?: string;
+
+  /**
    * Header param: ETag value for optimistic concurrency control. When provided, the
    * server will verify the current resource ETag matches before applying the write.
    * Returns 412 Precondition Failed if the resource has been modified since the ETag
@@ -4459,6 +4600,7 @@ export interface AccountTagGetParams {
     | 'ai_search_namespace'
     | 'alerting_policy'
     | 'alerting_webhook'
+    | 'app_library_application'
     | 'cloudflared_tunnel'
     | 'cws_deployment'
     | 'cws_policy'

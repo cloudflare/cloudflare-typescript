@@ -125,6 +125,7 @@ const runTests = (client: PartialCloudflare<{ dns: { records: BaseRecords } }>) 
         exact: '127.0.0.1',
         startswith: '127.0.',
       },
+      cursor: 'cursor',
       direction: 'asc',
       include_shadow_metadata: true,
       match: 'any',
@@ -137,6 +138,7 @@ const runTests = (client: PartialCloudflare<{ dns: { records: BaseRecords } }>) 
       order: 'type',
       page: 1,
       per_page: 5,
+      prev_cursor: 'x',
       proxied: true,
       search: 'www.cloudflare.com',
       shadowed_by_name: 'sub.example.com',
@@ -281,7 +283,46 @@ const runTests = (client: PartialCloudflare<{ dns: { records: BaseRecords } }>) 
   });
 
   test('export: required and optional params', async () => {
-    const response = await client.dns.records.export({ zone_id: '023e105f4ecef8ad9ca31a8372d0c353' });
+    const response = await client.dns.records.export({
+      zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      comment: {
+        absent: 'absent',
+        contains: 'ello, worl',
+        endswith: 'o, world',
+        exact: 'Hello, world',
+        present: 'present',
+        startswith: 'Hello, w',
+      },
+      content: {
+        contains: '7.0.0.',
+        endswith: '.0.1',
+        exact: '127.0.0.1',
+        startswith: '127.0.',
+      },
+      include_generated_records: false,
+      include_shadow_metadata: true,
+      match: 'any',
+      name: {
+        contains: 'w.example.',
+        endswith: '.example.com',
+        exact: 'www.example.com',
+        startswith: 'www.example',
+      },
+      proxied: true,
+      search: 'www.cloudflare.com',
+      shadowed_by_name: 'sub.example.com',
+      shadowing_name: 'www.sub.example.com',
+      tag: {
+        absent: 'important',
+        contains: 'greeting:ello, worl',
+        endswith: 'greeting:o, world',
+        exact: 'greeting:Hello, world',
+        present: 'important',
+        startswith: 'greeting:Hello, w',
+      },
+      tag_match: 'any',
+      type: 'A',
+    });
   });
 
   // mock server returns invalid data

@@ -69,6 +69,7 @@ TEST_PATHS=(
 	tests/api-resources/zones/subscriptions.test.ts
 	tests/api-resources/zones/plans.test.ts
 	tests/api-resources/zones/rate-plans.test.ts
+	tests/api-resources/zones/ohttp-gateway.test.ts
 	tests/api-resources/zones/entitlements.test.ts
 	tests/api-resources/zones/ct/ct.test.ts
 	tests/api-resources/zones/ct/alerting.test.ts
@@ -106,6 +107,8 @@ TEST_PATHS=(
 	tests/api-resources/analytics-query/data-security/data-security.test.ts
 	tests/api-resources/analytics-query/data-security/content-findings.test.ts
 	tests/api-resources/analytics-query/data-security/findings.test.ts
+	tests/api-resources/analytics-engine/analytics-engine.test.ts
+	tests/api-resources/analytics-engine/sql.test.ts
 	tests/api-resources/argo/argo.test.ts
 	tests/api-resources/argo/smart-routing.test.ts
 	tests/api-resources/argo/tiered-caching.test.ts
@@ -193,6 +196,7 @@ TEST_PATHS=(
 	tests/api-resources/firewall/rules.test.ts
 	tests/api-resources/firewall/access-rules.test.ts
 	tests/api-resources/firewall/ua-rules.test.ts
+	tests/api-resources/firewall/payload-logging.test.ts
 	tests/api-resources/firewall/waf/waf.test.ts
 	tests/api-resources/firewall/waf/overrides.test.ts
 	tests/api-resources/firewall/waf/packages/packages.test.ts
@@ -267,6 +271,10 @@ TEST_PATHS=(
 	tests/api-resources/workers/subdomains.test.ts
 	tests/api-resources/workers/observability/observability.test.ts
 	tests/api-resources/workers/observability/telemetry.test.ts
+	tests/api-resources/workers/observability/agents/agents.test.ts
+	tests/api-resources/workers/observability/agents/traces.test.ts
+	tests/api-resources/workers/observability/issues/issues.test.ts
+	tests/api-resources/workers/observability/issues/automations.test.ts
 	tests/api-resources/workers/observability/destinations.test.ts
 	tests/api-resources/workers/observability/queries.test.ts
 	tests/api-resources/workers/observability/shared-queries.test.ts
@@ -341,6 +349,7 @@ TEST_PATHS=(
 	tests/api-resources/addressing/address-maps/address-maps.test.ts
 	tests/api-resources/addressing/address-maps/accounts.test.ts
 	tests/api-resources/addressing/address-maps/ips.test.ts
+	tests/api-resources/addressing/address-maps/zones.test.ts
 	tests/api-resources/addressing/loa-documents.test.ts
 	tests/api-resources/addressing/prefixes/prefixes.test.ts
 	tests/api-resources/addressing/prefixes/service-bindings.test.ts
@@ -509,7 +518,8 @@ TEST_PATHS=(
 	tests/api-resources/alerting/destinations/pagerduty.test.ts
 	tests/api-resources/alerting/destinations/webhooks.test.ts
 	tests/api-resources/alerting/history.test.ts
-	tests/api-resources/alerting/policies.test.ts
+	tests/api-resources/alerting/policies/policies.test.ts
+	tests/api-resources/alerting/policies/email.test.ts
 	tests/api-resources/alerting/silences.test.ts
 	tests/api-resources/d1/d1.test.ts
 	tests/api-resources/d1/database/database.test.ts
@@ -600,6 +610,7 @@ TEST_PATHS=(
 	tests/api-resources/zero-trust/identity-providers/saml-certificate.test.ts
 	tests/api-resources/zero-trust/organizations/organizations.test.ts
 	tests/api-resources/zero-trust/organizations/doh.test.ts
+	tests/api-resources/zero-trust/organizations/trust-settings.test.ts
 	tests/api-resources/zero-trust/seats.test.ts
 	tests/api-resources/zero-trust/access/access.test.ts
 	tests/api-resources/zero-trust/access/ai-controls/ai-controls.test.ts
@@ -691,6 +702,7 @@ TEST_PATHS=(
 	tests/api-resources/zero-trust/tunnels/warp-connector/connectors.test.ts
 	tests/api-resources/zero-trust/tunnels/warp-connector/failover.test.ts
 	tests/api-resources/zero-trust/tunnels/warp-connector/configurations.test.ts
+	tests/api-resources/zero-trust/regions.test.ts
 	tests/api-resources/zero-trust/connectivity-settings.test.ts
 	tests/api-resources/zero-trust/dlp/dlp.test.ts
 	tests/api-resources/zero-trust/dlp/custom-prompt-topics.test.ts
@@ -1074,6 +1086,7 @@ TEST_PATHS=(
 	tests/api-resources/security-center/insights/audit-logs.test.ts
 	tests/api-resources/security-center/insights/classification.test.ts
 	tests/api-resources/security-center/insights/context.test.ts
+	tests/api-resources/security-center/state.test.ts
 	tests/api-resources/browser-rendering/browser-rendering.test.ts
 	tests/api-resources/browser-rendering/content.test.ts
 	tests/api-resources/browser-rendering/pdf.test.ts
@@ -1085,6 +1098,7 @@ TEST_PATHS=(
 	tests/api-resources/browser-rendering/markdown.test.ts
 	tests/api-resources/browser-rendering/accessibility-tree.test.ts
 	tests/api-resources/browser-rendering/crawl.test.ts
+	tests/api-resources/browser-rendering/script.test.ts
 	tests/api-resources/browser-rendering/devtools/devtools.test.ts
 	tests/api-resources/browser-rendering/devtools/session.test.ts
 	tests/api-resources/browser-rendering/devtools/browser/browser.test.ts
@@ -1092,6 +1106,7 @@ TEST_PATHS=(
 	tests/api-resources/browser-rendering/devtools/browser/targets.test.ts
 	tests/api-resources/custom-pages/custom-pages.test.ts
 	tests/api-resources/custom-pages/assets.test.ts
+	tests/api-resources/custom-pages/preview-tokens.test.ts
 	tests/api-resources/secrets-store/secrets-store.test.ts
 	tests/api-resources/secrets-store/stores/stores.test.ts
 	tests/api-resources/secrets-store/stores/secrets.test.ts

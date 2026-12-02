@@ -2,11 +2,6 @@
 
 import { APIResource } from '../../../core/resource';
 import { APIPromise } from '../../../core/api-promise';
-import {
-  PagePromise,
-  V4PagePaginationArray,
-  type V4PagePaginationArrayParams,
-} from '../../../core/pagination';
 import { RequestOptions } from '../../../internal/request-options';
 import { path } from '../../../internal/utils/path';
 
@@ -52,24 +47,20 @@ export class BaseDeploymentGroups extends APIResource {
    *
    * @example
    * ```ts
-   * // Automatically fetches more pages as needed.
-   * for await (const deploymentGroup of client.zeroTrust.devices.deploymentGroups.list(
-   *   { account_id: 'account_id' },
-   * )) {
-   *   // ...
-   * }
+   * const deploymentGroups =
+   *   await client.zeroTrust.devices.deploymentGroups.list({
+   *     account_id: 'account_id',
+   *   });
    * ```
    */
-  list(
-    params: DeploymentGroupListParams,
-    options?: RequestOptions,
-  ): PagePromise<DeploymentGroupsV4PagePaginationArray, DeploymentGroup> {
+  list(params: DeploymentGroupListParams, options?: RequestOptions): APIPromise<DeploymentGroupListResponse> {
     const { account_id, ...query } = params;
-    return this._client.getAPIList(
-      path`/accounts/${account_id}/devices/deployment-groups`,
-      V4PagePaginationArray<DeploymentGroup>,
-      { query, ...options },
-    );
+    return (
+      this._client.get(path`/accounts/${account_id}/devices/deployment-groups`, {
+        query,
+        ...options,
+      }) as APIPromise<{ result: DeploymentGroupListResponse }>
+    )._thenUnwrap((obj) => obj.result);
   }
 
   /**
@@ -154,8 +145,6 @@ export class BaseDeploymentGroups extends APIResource {
 }
 export class DeploymentGroups extends BaseDeploymentGroups {}
 
-export type DeploymentGroupsV4PagePaginationArray = V4PagePaginationArray<DeploymentGroup>;
-
 export interface DeploymentGroup {
   /**
    * The ID of the deployment group.
@@ -202,6 +191,8 @@ export namespace DeploymentGroup {
   }
 }
 
+export type DeploymentGroupListResponse = Array<DeploymentGroup>;
+
 export interface DeploymentGroupDeleteResponse {
   /**
    * The ID of a deleted deployment group.
@@ -245,11 +236,21 @@ export namespace DeploymentGroupCreateParams {
   }
 }
 
-export interface DeploymentGroupListParams extends V4PagePaginationArrayParams {
+export interface DeploymentGroupListParams {
   /**
    * Path param
    */
   account_id: string;
+
+  /**
+   * Query param: The page number to return.
+   */
+  page?: number;
+
+  /**
+   * Query param: The maximum number of deployment groups to return per page.
+   */
+  per_page?: number;
 }
 
 export interface DeploymentGroupDeleteParams {
@@ -299,8 +300,8 @@ export interface DeploymentGroupGetParams {
 export declare namespace DeploymentGroups {
   export {
     type DeploymentGroup as DeploymentGroup,
+    type DeploymentGroupListResponse as DeploymentGroupListResponse,
     type DeploymentGroupDeleteResponse as DeploymentGroupDeleteResponse,
-    type DeploymentGroupsV4PagePaginationArray as DeploymentGroupsV4PagePaginationArray,
     type DeploymentGroupCreateParams as DeploymentGroupCreateParams,
     type DeploymentGroupListParams as DeploymentGroupListParams,
     type DeploymentGroupDeleteParams as DeploymentGroupDeleteParams,

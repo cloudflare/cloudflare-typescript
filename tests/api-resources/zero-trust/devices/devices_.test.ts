@@ -28,6 +28,28 @@ const parentPartialClient = createClient({
 
 const runTests = (client: PartialCloudflare<{ zeroTrust: { devices: { devices: BaseDevices } } }>) => {
   // TODO: investigate prism error for invalid security scheme used
+  test.skip('update: only required params', async () => {
+    const responsePromise = client.zeroTrust.devices.devices.update('device_id', {
+      account_id: 'account_id',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // TODO: investigate prism error for invalid security scheme used
+  test.skip('update: required and optional params', async () => {
+    const response = await client.zeroTrust.devices.devices.update('device_id', {
+      account_id: 'account_id',
+      tags: { environment: 'production', fleet: 'warehouse' },
+    });
+  });
+
+  // TODO: investigate prism error for invalid security scheme used
   test.skip('list: only required params', async () => {
     const responsePromise = client.zeroTrust.devices.devices.list({ account_id: 'account_id' });
     const rawResponse = await responsePromise.asResponse();
@@ -50,7 +72,7 @@ const runTests = (client: PartialCloudflare<{ zeroTrust: { devices: { devices: B
       include: 'include',
       last_seen_registration: { policy: '11ffb86f-3f0c-4306-b4a2-e62f872b166a' },
       last_seen_user: { email: 'email' },
-      per_page: 0,
+      per_page: 1,
       search: 'search',
       seen_after: 'seen_after',
       seen_before: 'seen_before',

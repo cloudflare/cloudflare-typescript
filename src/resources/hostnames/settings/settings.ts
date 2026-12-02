@@ -12,7 +12,7 @@ import {
   TLSGetParams,
   TLSListParams,
   TLSListResponse,
-  TLSListResponsesSinglePage,
+  TLSListResponsesV4PagePaginationArray,
   TLSUpdateParams,
 } from './tls';
 
@@ -37,7 +37,7 @@ export declare namespace Settings {
     type SettingValue as SettingValue,
     type TLSListResponse as TLSListResponse,
     type TLSDeleteResponse as TLSDeleteResponse,
-    type TLSListResponsesSinglePage as TLSListResponsesSinglePage,
+    type TLSListResponsesV4PagePaginationArray as TLSListResponsesV4PagePaginationArray,
     type TLSUpdateParams as TLSUpdateParams,
     type TLSListParams as TLSListParams,
     type TLSDeleteParams as TLSDeleteParams,

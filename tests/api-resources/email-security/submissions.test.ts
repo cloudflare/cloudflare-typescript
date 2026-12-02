@@ -27,6 +27,35 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ emailSecurity: { submissions: BaseSubmissions } }>) => {
+  test('create: only required params', async () => {
+    const responsePromise = client.emailSecurity.submissions.create({
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      messages: [{ alert_id: 'alert_id', expected_disposition: 'MALICIOUS' }],
+      type: 'reclassification',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('create: required and optional params', async () => {
+    const response = await client.emailSecurity.submissions.create({
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      messages: [
+        {
+          alert_id: 'alert_id',
+          expected_disposition: 'MALICIOUS',
+          escalated_submission_id: 'escalated_submission_id',
+        },
+      ],
+      type: 'reclassification',
+    });
+  });
+
   test('list: only required params', async () => {
     const responsePromise = client.emailSecurity.submissions.list({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',

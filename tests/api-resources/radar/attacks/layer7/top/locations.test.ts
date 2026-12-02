@@ -45,6 +45,7 @@ const runTests = (
     await expect(
       client.radar.attacks.layer7.top.locations.origin(
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],

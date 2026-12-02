@@ -17,13 +17,13 @@ export {
   DeploymentGroups,
   BaseDeploymentGroups,
   type DeploymentGroup,
+  type DeploymentGroupListResponse,
   type DeploymentGroupDeleteResponse,
   type DeploymentGroupCreateParams,
   type DeploymentGroupListParams,
   type DeploymentGroupDeleteParams,
   type DeploymentGroupEditParams,
   type DeploymentGroupGetParams,
-  type DeploymentGroupsV4PagePaginationArray,
 } from './deployment-groups';
 export {
   Devices,
@@ -66,8 +66,10 @@ export {
 export {
   OverrideCodes,
   BaseOverrideCodes,
+  type OverrideCodeCreateResponse,
   type OverrideCodeListResponse,
   type OverrideCodeGetResponse,
+  type OverrideCodeCreateParams,
   type OverrideCodeListParams,
   type OverrideCodeGetParams,
 } from './override-codes';
@@ -143,9 +145,11 @@ export {
 } from './settings';
 export { Unrevoke, BaseUnrevoke, type UnrevokeCreateResponse, type UnrevokeCreateParams } from './unrevoke';
 export {
+  type DeviceUpdateResponse,
   type DeviceListResponse,
   type DeviceDeleteResponse,
   type DeviceRevokeResponse,
+  type DeviceUpdateParams,
   type DeviceDeleteParams,
   type DeviceRevokeParams,
   type DeviceListResponsesCursorPagination,

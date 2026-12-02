@@ -977,6 +977,43 @@
       ]
     },
     {
+      "base": "workers.observability.issues",
+      "name": "remove",
+      "params": [
+        {
+          "type": "param",
+          "key": "issueId",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "groupId",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "issueId",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
       "base": "kv.namespaces.metadata",
       "name": "get",
       "params": [
@@ -1594,6 +1631,80 @@
         {
           "type": "param",
           "key": "ip_address",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "addressing.addressMaps.zones",
+      "name": "update",
+      "params": [
+        {
+          "type": "param",
+          "key": "member_zone_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "address_map_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "member_zone_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "addressing.addressMaps.zones",
+      "name": "delete",
+      "params": [
+        {
+          "type": "param",
+          "key": "member_zone_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "address_map_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "member_zone_id",
           "location": "path"
         },
         {
@@ -6443,6 +6554,90 @@
     },
     {
       "base": "realtimeKit.meetings",
+      "name": "replaceParticipant",
+      "params": [
+        {
+          "type": "param",
+          "key": "participant_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "participant_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "realtimeKit.meetings",
+      "name": "revokeParticipantToken",
+      "params": [
+        {
+          "type": "param",
+          "key": "participant_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "participant_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "realtimeKit.meetings",
       "name": "updateMeetingByID",
       "params": [
         {
@@ -7335,6 +7530,80 @@
       ]
     },
     {
+      "base": "realtimeKit.activeSession",
+      "name": "muteAllParticipants",
+      "params": [
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "realtimeKit.activeSession",
+      "name": "muteParticipants",
+      "params": [
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
       "base": "realtimeKit.livestreams",
       "name": "getActiveLivestreamsForLivestreamID",
       "params": [
@@ -7360,6 +7629,43 @@
         {
           "type": "param",
           "key": "livestream_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "realtimeKit.livestreams",
+      "name": "getLivestreamSessionDetailsForMeeting",
+      "params": [
+        {
+          "type": "param",
+          "key": "meeting_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "meeting_id",
           "location": "path"
         },
         {
@@ -7434,6 +7740,43 @@
         {
           "type": "param",
           "key": "livestream_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "realtimeKit.livestreams",
+      "name": "getLivestreamSessionsForSession",
+      "params": [
+        {
+          "type": "param",
+          "key": "session_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "app_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "session_id",
           "location": "path"
         },
         {

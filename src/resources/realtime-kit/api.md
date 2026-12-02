@@ -5,12 +5,16 @@
 Types:
 
 - <code><a href="./src/resources/realtime-kit/apps.ts">AppGetResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/apps.ts">AppGetAppByIDResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/apps.ts">AppPostResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/apps.ts">AppUpdateAppByIDResponse</a></code>
 
 Methods:
 
 - <code title="get /accounts/{account_id}/realtime/kit/apps">client.realtimeKit.apps.<a href="./src/resources/realtime-kit/apps.ts">get</a>({ ...params }) -> AppGetResponse</code>
+- <code title="get /accounts/{account_id}/realtime/kit/apps/{app_id}">client.realtimeKit.apps.<a href="./src/resources/realtime-kit/apps.ts">getAppByID</a>(appID, { ...params }) -> AppGetAppByIDResponse</code>
 - <code title="post /accounts/{account_id}/realtime/kit/apps">client.realtimeKit.apps.<a href="./src/resources/realtime-kit/apps.ts">post</a>({ ...params }) -> AppPostResponse</code>
+- <code title="patch /accounts/{account_id}/realtime/kit/apps/{app_id}">client.realtimeKit.apps.<a href="./src/resources/realtime-kit/apps.ts">updateAppByID</a>(appID, { ...params }) -> AppUpdateAppByIDResponse</code>
 
 ## Meetings
 
@@ -26,6 +30,8 @@ Types:
 - <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingGetMeetingParticipantsResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingRefreshParticipantTokenResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingReplaceMeetingByIDResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingReplaceParticipantResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingRevokeParticipantTokenResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/meetings.ts">MeetingUpdateMeetingByIDResponse</a></code>
 
 Methods:
@@ -40,6 +46,8 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">getMeetingParticipants</a>(meetingID, { ...params }) -> MeetingGetMeetingParticipantsResponse</code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">refreshParticipantToken</a>(participantID, { ...params }) -> MeetingRefreshParticipantTokenResponse</code>
 - <code title="put /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">replaceMeetingByID</a>(meetingID, { ...params }) -> MeetingReplaceMeetingByIDResponse</code>
+- <code title="put /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">replaceParticipant</a>(participantID, { ...params }) -> MeetingReplaceParticipantResponse</code>
+- <code title="delete /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">revokeParticipantToken</a>(participantID, { ...params }) -> MeetingRevokeParticipantTokenResponse</code>
 - <code title="patch /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}">client.realtimeKit.meetings.<a href="./src/resources/realtime-kit/meetings.ts">updateMeetingByID</a>(meetingID, { ...params }) -> MeetingUpdateMeetingByIDResponse</code>
 
 ## Presets
@@ -115,6 +123,7 @@ Types:
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookCreateWebhookResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookDeleteWebhookResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookEditWebhookResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookGetAllWebhooksResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookGetWebhookByIDResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookGetWebhooksResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/webhooks.ts">WebhookReplaceWebhookResponse</a></code>
@@ -124,6 +133,7 @@ Methods:
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/webhooks">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">createWebhook</a>(appID, { ...params }) -> WebhookCreateWebhookResponse</code>
 - <code title="delete /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">deleteWebhook</a>(webhookID, { ...params }) -> WebhookDeleteWebhookResponse</code>
 - <code title="patch /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">editWebhook</a>(webhookID, { ...params }) -> WebhookEditWebhookResponse</code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks/all">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">getAllWebhooks</a>(appID, { ...params }) -> WebhookGetAllWebhooksResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">getWebhookByID</a>(webhookID, { ...params }) -> WebhookGetWebhookByIDResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">getWebhooks</a>(appID, { ...params }) -> WebhookGetWebhooksResponse</code>
 - <code title="put /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtimeKit.webhooks.<a href="./src/resources/realtime-kit/webhooks.ts">replaceWebhook</a>(webhookID, { ...params }) -> WebhookReplaceWebhookResponse</code>
@@ -136,6 +146,8 @@ Types:
 - <code><a href="./src/resources/realtime-kit/active-session.ts">ActiveSessionGetActiveSessionResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/active-session.ts">ActiveSessionKickAllParticipantsResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/active-session.ts">ActiveSessionKickParticipantsResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/active-session.ts">ActiveSessionMuteAllParticipantsResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/active-session.ts">ActiveSessionMuteParticipantsResponse</a></code>
 
 Methods:
 
@@ -143,6 +155,8 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session">client.realtimeKit.activeSession.<a href="./src/resources/realtime-kit/active-session.ts">getActiveSession</a>(meetingID, { ...params }) -> ActiveSessionGetActiveSessionResponse</code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick-all">client.realtimeKit.activeSession.<a href="./src/resources/realtime-kit/active-session.ts">kickAllParticipants</a>(meetingID, { ...params }) -> ActiveSessionKickAllParticipantsResponse</code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick">client.realtimeKit.activeSession.<a href="./src/resources/realtime-kit/active-session.ts">kickParticipants</a>(meetingID, { ...params }) -> ActiveSessionKickParticipantsResponse</code>
+- <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all">client.realtimeKit.activeSession.<a href="./src/resources/realtime-kit/active-session.ts">muteAllParticipants</a>(meetingID, { ...params }) -> ActiveSessionMuteAllParticipantsResponse</code>
+- <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute">client.realtimeKit.activeSession.<a href="./src/resources/realtime-kit/active-session.ts">muteParticipants</a>(meetingID, { ...params }) -> ActiveSessionMuteParticipantsResponse</code>
 
 ## Livestreams
 
@@ -152,8 +166,10 @@ Types:
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetAllLivestreamsResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamAnalyticsCompleteResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamAnalyticsDaywiseResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamSessionDetailsForMeetingResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamSessionDetailsForSessionIDResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamSessionForLivestreamIDResponse</a></code>
+- <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetLivestreamSessionsForSessionResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetMeetingActiveLivestreamsResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamGetOrgAnalyticsResponse</a></code>
 - <code><a href="./src/resources/realtime-kit/livestreams.ts">LivestreamStartLivestreamingAMeetingResponse</a></code>
@@ -165,8 +181,10 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getAllLivestreams</a>(appID, { ...params }) -> LivestreamGetAllLivestreamsResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/overall">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamAnalyticsComplete</a>(appID, { ...params }) -> LivestreamGetLivestreamAnalyticsCompleteResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/daywise">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamAnalyticsDaywise</a>(appID, { ...params }) -> LivestreamGetLivestreamAnalyticsDaywiseResponse</code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestream">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamSessionDetailsForMeeting</a>(meetingID, { ...params }) -> LivestreamGetLivestreamSessionDetailsForMeetingResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams/sessions/{livestream-session-id}">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamSessionDetailsForSessionID</a>(livestreamSessionID, { ...params }) -> LivestreamGetLivestreamSessionDetailsForSessionIDResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams/{livestream_id}">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamSessionForLivestreamID</a>(livestreamID, { ...params }) -> LivestreamGetLivestreamSessionForLivestreamIDResponse</code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/livestream-sessions">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getLivestreamSessionsForSession</a>(sessionID, { ...params }) -> LivestreamGetLivestreamSessionsForSessionResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-livestream">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getMeetingActiveLivestreams</a>(meetingID, { ...params }) -> LivestreamGetMeetingActiveLivestreamsResponse</code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/daywise">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">getOrgAnalytics</a>(appID, { ...params }) -> LivestreamGetOrgAnalyticsResponse</code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestreams">client.realtimeKit.livestreams.<a href="./src/resources/realtime-kit/livestreams.ts">startLivestreamingAMeeting</a>(meetingID, { ...params }) -> LivestreamStartLivestreamingAMeetingResponse</code>

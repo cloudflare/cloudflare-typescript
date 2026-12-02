@@ -1238,6 +1238,8 @@ export namespace TelemetryQueryResponse {
 
         executionModel?: 'durableObject' | 'stateless';
 
+        gateway?: UnionMember0.Gateway;
+
         outcome?: string;
 
         preview?: UnionMember0.Preview;
@@ -1254,6 +1256,12 @@ export namespace TelemetryQueryResponse {
       }
 
       export namespace UnionMember0 {
+        export interface Gateway {
+          requestId: string;
+
+          [k: string]: unknown;
+        }
+
         export interface Preview {
           id?: string;
 
@@ -1306,6 +1314,8 @@ export namespace TelemetryQueryResponse {
 
         executionModel?: 'durableObject' | 'stateless';
 
+        gateway?: UnionMember1.Gateway;
+
         preview?: UnionMember1.Preview;
 
         requestId?: string;
@@ -1326,6 +1336,12 @@ export namespace TelemetryQueryResponse {
           message: string;
 
           timestamp: number;
+        }
+
+        export interface Gateway {
+          requestId: string;
+
+          [k: string]: unknown;
         }
 
         export interface Preview {
@@ -1691,6 +1707,8 @@ export namespace TelemetryQueryResponse {
 
       executionModel?: 'durableObject' | 'stateless';
 
+      gateway?: UnionMember0.Gateway;
+
       outcome?: string;
 
       preview?: UnionMember0.Preview;
@@ -1707,6 +1725,12 @@ export namespace TelemetryQueryResponse {
     }
 
     export namespace UnionMember0 {
+      export interface Gateway {
+        requestId: string;
+
+        [k: string]: unknown;
+      }
+
       export interface Preview {
         id?: string;
 
@@ -1759,6 +1783,8 @@ export namespace TelemetryQueryResponse {
 
       executionModel?: 'durableObject' | 'stateless';
 
+      gateway?: UnionMember1.Gateway;
+
       preview?: UnionMember1.Preview;
 
       requestId?: string;
@@ -1779,6 +1805,12 @@ export namespace TelemetryQueryResponse {
         message: string;
 
         timestamp: number;
+      }
+
+      export interface Gateway {
+        requestId: string;
+
+        [k: string]: unknown;
       }
 
       export interface Preview {

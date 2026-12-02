@@ -15,7 +15,7 @@ export class BaseHostnames extends APIResource {
   ] as const);
 
   /**
-   * Create Web3 Hostname
+   * Creates a new Web3 hostname for serving decentralized web content.
    *
    * @example
    * ```ts
@@ -36,7 +36,7 @@ export class BaseHostnames extends APIResource {
   }
 
   /**
-   * List Web3 Hostnames
+   * Lists all Web3 hostnames configured for the zone.
    *
    * @example
    * ```ts
@@ -54,7 +54,7 @@ export class BaseHostnames extends APIResource {
   }
 
   /**
-   * Delete Web3 Hostname
+   * Deletes a Web3 hostname and its configuration from the zone.
    *
    * @example
    * ```ts
@@ -78,7 +78,7 @@ export class BaseHostnames extends APIResource {
   }
 
   /**
-   * Edit Web3 Hostname
+   * Updates a Web3 hostname configuration.
    *
    * @example
    * ```ts
@@ -99,7 +99,8 @@ export class BaseHostnames extends APIResource {
   }
 
   /**
-   * Web3 Hostname Details
+   * Retrieves details for a specific Web3 hostname, including its target gateway and
+   * DNSLink settings.
    *
    * @example
    * ```ts

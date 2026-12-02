@@ -49,7 +49,7 @@ export class BaseNetFlows extends APIResource {
    * ```
    */
   summaryV2(
-    dimension: 'ADM1' | 'AS' | 'LOCATION' | 'PRODUCT',
+    dimension: 'ADM1' | 'AS' | 'AS_CATEGORY' | 'LOCATION' | 'PRODUCT',
     query: NetFlowsSummaryV2Params | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<NetFlowsSummaryV2Response> {
@@ -90,7 +90,7 @@ export class BaseNetFlows extends APIResource {
    * ```
    */
   timeseriesGroups(
-    dimension: 'ADM1' | 'AS' | 'LOCATION' | 'PRODUCT',
+    dimension: 'ADM1' | 'AS' | 'AS_CATEGORY' | 'LOCATION' | 'PRODUCT',
     query: NetFlowsTimeseriesGroupsParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<NetFlowsTimeseriesGroupsResponse> {
@@ -741,6 +741,16 @@ export interface NetFlowsSummaryParams {
 
 export interface NetFlowsSummaryV2Params {
   /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
+  /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
    * results. For example, `-174, 3356` excludes results from AS174, but includes
@@ -839,6 +849,16 @@ export interface NetFlowsTimeseriesParams {
   aggInterval?: '15m' | '1h' | '1d' | '1w';
 
   /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
+  /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
    * results. For example, `-174, 3356` excludes results from AS174, but includes
@@ -935,6 +955,16 @@ export interface NetFlowsTimeseriesGroupsParams {
    * too granular for the date range, the request is rejected.
    */
   aggInterval?: '15m' | '1h' | '1d' | '1w';
+
+  /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
 
   /**
    * Filters results by Autonomous System. Specify one or more Autonomous System

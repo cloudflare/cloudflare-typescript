@@ -46,6 +46,7 @@ const runTests = (
       client.radar.http.ases.tlsVersion.get(
         'TLSv1_0',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

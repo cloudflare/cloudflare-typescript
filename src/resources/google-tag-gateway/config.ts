@@ -20,7 +20,6 @@ export class BaseConfigResource extends APIResource {
    *   zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
    *   enabled: true,
    *   endpoint: '/metrics',
-   *   hideOriginalIp: true,
    *   measurementId: 'GTM-P2F3N47Q',
    * });
    * ```
@@ -73,15 +72,17 @@ export interface Config {
   endpoint: string;
 
   /**
-   * Hides the original client IP address from Google when enabled.
-   */
-  hideOriginalIp: boolean;
-
-  /**
    * Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or
    * G-XXXXXXXXXX).
    */
   measurementId: string;
+
+  /**
+   * @deprecated Deprecated. This value is stored but has no effect on traffic.
+   * Optional in requests: if omitted, the previously stored value is kept. Responses
+   * always include it.
+   */
+  hideOriginalIp?: boolean;
 
   /**
    * Set up the associated Google Tag on the zone automatically when enabled.
@@ -108,15 +109,17 @@ export interface ConfigUpdateParams {
   endpoint: string;
 
   /**
-   * Body param: Hides the original client IP address from Google when enabled.
-   */
-  hideOriginalIp: boolean;
-
-  /**
    * Body param: Specify the Google Tag Manager container or measurement ID (e.g.
    * GTM-XXXXXXX or G-XXXXXXXXXX).
    */
   measurementId: string;
+
+  /**
+   * @deprecated Body param: Deprecated. This value is stored but has no effect on
+   * traffic. Optional in requests: if omitted, the previously stored value is kept.
+   * Responses always include it.
+   */
+  hideOriginalIp?: boolean;
 
   /**
    * Body param: Set up the associated Google Tag on the zone automatically when

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import { APIPromise } from '../../core/api-promise';
 import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
@@ -10,6 +11,34 @@ export class BaseSubmissions extends APIResource {
     'emailSecurity',
     'submissions',
   ] as const);
+
+  /**
+   * Submits messages for reclassification or to report missed detections.
+   *
+   * @example
+   * ```ts
+   * const submission =
+   *   await client.emailSecurity.submissions.create({
+   *     account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *     messages: [
+   *       {
+   *         alert_id: 'alert_id',
+   *         expected_disposition: 'MALICIOUS',
+   *       },
+   *     ],
+   *     type: 'reclassification',
+   *   });
+   * ```
+   */
+  create(params: SubmissionCreateParams, options?: RequestOptions): APIPromise<SubmissionCreateResponse> {
+    const { account_id, ...body } = params;
+    return (
+      this._client.post(path`/accounts/${account_id}/email-security/submissions`, {
+        body,
+        ...options,
+      }) as APIPromise<{ result: SubmissionCreateResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
 
   /**
    * Returns information for submissions made to reclassify emails. Shows the status,
@@ -41,6 +70,20 @@ export class BaseSubmissions extends APIResource {
 export class Submissions extends BaseSubmissions {}
 
 export type SubmissionListResponsesV4PagePaginationArray = V4PagePaginationArray<SubmissionListResponse>;
+
+export interface SubmissionCreateResponse {
+  results: Array<SubmissionCreateResponse.Result>;
+}
+
+export namespace SubmissionCreateResponse {
+  export interface Result {
+    id: string;
+
+    accepted: boolean;
+
+    error?: string | null;
+  }
+}
 
 export interface SubmissionListResponse {
   /**
@@ -129,6 +172,99 @@ export interface SubmissionListResponse {
   type?: 'Team' | 'User' | null;
 }
 
+export type SubmissionCreateParams = SubmissionCreateParams.Variant0 | SubmissionCreateParams.Variant1;
+
+export declare namespace SubmissionCreateParams {
+  export interface Variant0 {
+    /**
+     * Path param: Account identifier tag.
+     */
+    account_id: string;
+
+    /**
+     * Body param
+     */
+    messages: Array<Variant0.Message>;
+
+    /**
+     * Body param
+     */
+    type: 'reclassification';
+  }
+
+  export namespace Variant0 {
+    export interface Message {
+      /**
+       * Alert ID of the detection to reclassify.
+       */
+      alert_id: string;
+
+      /**
+       * The disposition a message is submitted to have.
+       */
+      expected_disposition: 'MALICIOUS' | 'SUSPICIOUS' | 'SPOOF' | 'SPAM' | 'BULK' | 'NONE';
+
+      /**
+       * Submission ID of the original user submission, when reclassifying an escalated
+       * user report.
+       */
+      escalated_submission_id?: string;
+    }
+  }
+
+  export interface Variant1 {
+    /**
+     * Path param: Account identifier tag.
+     */
+    account_id: string;
+
+    /**
+     * Body param
+     */
+    messages: Array<Variant1.Message>;
+
+    /**
+     * Body param
+     */
+    type: 'missed_detection';
+  }
+
+  export namespace Variant1 {
+    export interface Message {
+      /**
+       * The disposition a message is submitted to have.
+       */
+      expected_disposition: 'MALICIOUS' | 'SUSPICIOUS' | 'SPOOF' | 'SPAM' | 'BULK' | 'NONE';
+
+      /**
+       * Message-ID header value of the reported message.
+       */
+      message_id: string;
+
+      /**
+       * The identifier of the message.
+       */
+      postfix_id: string;
+
+      /**
+       * Recipient email addresses of the reported message.
+       */
+      recipient_emails: Array<string>;
+
+      /**
+       * Base64 encoded content of the EML file.
+       */
+      eml_content?: string;
+
+      /**
+       * Submission ID of the original user submission, when escalating an escalated user
+       * report.
+       */
+      escalated_submission_id?: string;
+    }
+  }
+}
+
 export interface SubmissionListParams extends V4PagePaginationArrayParams {
   /**
    * Path param: Account identifier tag.
@@ -208,8 +344,10 @@ export interface SubmissionListParams extends V4PagePaginationArrayParams {
 
 export declare namespace Submissions {
   export {
+    type SubmissionCreateResponse as SubmissionCreateResponse,
     type SubmissionListResponse as SubmissionListResponse,
     type SubmissionListResponsesV4PagePaginationArray as SubmissionListResponsesV4PagePaginationArray,
+    type SubmissionCreateParams as SubmissionCreateParams,
     type SubmissionListParams as SubmissionListParams,
   };
 }

@@ -184,6 +184,19 @@ export namespace ArticleListResponse {
     relevance: Article.Relevance | null;
 
     /**
+     * Beta. Whether relevance and severity reflect the account's current Priority
+     * Intelligence Requirements, organization profile, and the article's current
+     * content. current: they do. stale: they were scored before a change; articles
+     * fetched in the last 7 days are being rescored, older articles keep these scores.
+     * pending: not scored yet, fetched in the last 7 days. unavailable: not scored,
+     * and will not be scored automatically, because it was fetched more than 7 days
+     * ago or processing failed. Updates to managed topics can take up to a day to mark
+     * scores stale. Null when the account has no active PIRs or none of its articles
+     * has been scored yet.
+     */
+    relevance_coverage: 'current' | 'stale' | 'pending' | 'unavailable' | null;
+
+    /**
      * Beta. Intrinsic article severity band, from informational to critical,
      * independent of any organisation or Priority Intelligence Requirement. Null when
      * the account has no active Priority Intelligence Requirements, scoring has not
@@ -239,6 +252,14 @@ export namespace ArticleListResponse {
         band: 'low' | 'medium' | 'high';
 
         pir_id: string;
+
+        /**
+         * Beta. current: scored against the PIR's current requirement. saved: the PIR's
+         * structured definition no longer generates a valid requirement, for example
+         * because its topic was retired, so the requirement from its last save was scored
+         * instead.
+         */
+        requirement_basis: 'current' | 'saved';
       }
     }
 
@@ -371,6 +392,19 @@ export interface ArticleGetResponse {
   relevance: ArticleGetResponse.Relevance | null;
 
   /**
+   * Beta. Whether relevance and severity reflect the account's current Priority
+   * Intelligence Requirements, organization profile, and the article's current
+   * content. current: they do. stale: they were scored before a change; articles
+   * fetched in the last 7 days are being rescored, older articles keep these scores.
+   * pending: not scored yet, fetched in the last 7 days. unavailable: not scored,
+   * and will not be scored automatically, because it was fetched more than 7 days
+   * ago or processing failed. Updates to managed topics can take up to a day to mark
+   * scores stale. Null when the account has no active PIRs or none of its articles
+   * has been scored yet.
+   */
+  relevance_coverage: 'current' | 'stale' | 'pending' | 'unavailable' | null;
+
+  /**
    * Beta. Intrinsic article severity band, from informational to critical,
    * independent of any organisation or Priority Intelligence Requirement. Null when
    * the account has no active Priority Intelligence Requirements, scoring has not
@@ -442,6 +476,14 @@ export namespace ArticleGetResponse {
       band: 'low' | 'medium' | 'high';
 
       pir_id: string;
+
+      /**
+       * Beta. current: scored against the PIR's current requirement. saved: the PIR's
+       * structured definition no longer generates a valid requirement, for example
+       * because its topic was retired, so the requirement from its last save was scored
+       * instead.
+       */
+      requirement_basis: 'current' | 'saved';
     }
   }
 
@@ -478,15 +520,33 @@ export interface ArticleListParams {
   cursor?: string;
 
   /**
-   * Query param: Exact feed-category filter after trimming. Omit to include every
-   * category.
+   * Query param: Exact match on a feed's legacy free-form category after trimming.
+   * Omit to include every category; to filter by the categories shown on feeds, use
+   * feed_category_id.
    */
   feed_category?: string;
 
   /**
-   * Query param: Feed UUID filter. Omit to include articles from every account feed.
+   * Query param: Repeatable feed category UUID filter, using the ids from the feed
+   * categories list. An article matches when its feed has any selected category;
+   * feeds without a category never match.
    */
-  feed_id?: string;
+  feed_category_id?: Array<
+    | 'b12a0fd6-f7b9-5393-9ef3-f888d506c550'
+    | 'd5b70eaa-626f-5761-b55b-6d9590df49fb'
+    | '3b572d2b-890d-5286-9433-f18c85079030'
+    | '17f90d3b-37d3-5241-8ad4-7d6abbc2006c'
+    | 'c68f28e9-7e8f-5d4b-853b-f3076893a9ee'
+    | 'bb0e4a94-38ab-5c14-80a7-28cee9f4b139'
+    | 'b1ef66d9-a73c-58dc-b269-22d34dfd11f4'
+    | 'ab02a976-0a20-5c76-a553-7f6325afacfe'
+  >;
+
+  /**
+   * Query param: Repeatable feed UUID filter. An article matches any selected feed.
+   * Omit to include articles from every account feed.
+   */
+  feed_id?: Array<string>;
 
   /**
    * Query param: Include articles fetched at or after this ISO 8601 date-time with Z

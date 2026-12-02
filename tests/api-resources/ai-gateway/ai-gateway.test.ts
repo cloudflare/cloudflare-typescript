@@ -95,6 +95,7 @@ const runTests = (client: PartialCloudflare<{ aiGateway: BaseAIGateway }>) => {
       log_management_strategy: 'STOP_INSERTING',
       logpush: true,
       logpush_public_key: 'xxxxxxxxxxxxxxxx',
+      multiprovider_enabled: true,
       otel: [
         {
           headers: { foo: 'string' },
@@ -204,6 +205,7 @@ const runTests = (client: PartialCloudflare<{ aiGateway: BaseAIGateway }>) => {
       log_management_strategy: 'STOP_INSERTING',
       logpush: true,
       logpush_public_key: 'xxxxxxxxxxxxxxxx',
+      multiprovider_enabled: true,
       otel: [
         {
           headers: { foo: 'string' },

@@ -333,6 +333,16 @@ export namespace TopLocationsResponse {
 
 export interface TopAsesParams {
   /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
+  /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
    * results. For example, `-174, 3356` excludes results from AS174, but includes
@@ -578,6 +588,16 @@ export interface TopAsesParams {
 }
 
 export interface TopLocationsParams {
+  /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
   /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from

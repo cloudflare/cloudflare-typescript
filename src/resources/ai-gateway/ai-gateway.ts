@@ -159,7 +159,7 @@ export class BaseAIGateway extends APIResource {
 
   /**
    * Updates the configuration of an AI Gateway, such as its caching, rate limiting,
-   * logging, and authentication settings.
+   * spend limits, logging, and authentication settings.
    *
    * @example
    * ```ts
@@ -286,6 +286,12 @@ export interface AIGatewayCreateResponse {
 
   created_at: string;
 
+  /**
+   * Identifier of the AI Gateway that never changes and is never reused, even after
+   * the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+   */
+  internal_id: string;
+
   modified_at: string;
 
   rate_limiting_interval: number | null;
@@ -330,6 +336,15 @@ export interface AIGatewayCreateResponse {
   logpush?: boolean;
 
   logpush_public_key?: string | null;
+
+  /**
+   * Lets requests to a model use every provider that serves it. When off, a model
+   * uses only the providers it launched with, so a provider added later receives
+   * none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   otel?: Array<AIGatewayCreateResponse.Otel> | null;
 
@@ -561,6 +576,12 @@ export interface AIGatewayUpdateResponse {
 
   created_at: string;
 
+  /**
+   * Identifier of the AI Gateway that never changes and is never reused, even after
+   * the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+   */
+  internal_id: string;
+
   modified_at: string;
 
   rate_limiting_interval: number | null;
@@ -605,6 +626,15 @@ export interface AIGatewayUpdateResponse {
   logpush?: boolean;
 
   logpush_public_key?: string | null;
+
+  /**
+   * Lets requests to a model use every provider that serves it. When off, a model
+   * uses only the providers it launched with, so a provider added later receives
+   * none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   otel?: Array<AIGatewayUpdateResponse.Otel> | null;
 
@@ -836,6 +866,12 @@ export interface AIGatewayListResponse {
 
   created_at: string;
 
+  /**
+   * Identifier of the AI Gateway that never changes and is never reused, even after
+   * the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+   */
+  internal_id: string;
+
   modified_at: string;
 
   rate_limiting_interval: number | null;
@@ -880,6 +916,15 @@ export interface AIGatewayListResponse {
   logpush?: boolean;
 
   logpush_public_key?: string | null;
+
+  /**
+   * Lets requests to a model use every provider that serves it. When off, a model
+   * uses only the providers it launched with, so a provider added later receives
+   * none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   otel?: Array<AIGatewayListResponse.Otel> | null;
 
@@ -1111,6 +1156,12 @@ export interface AIGatewayDeleteResponse {
 
   created_at: string;
 
+  /**
+   * Identifier of the AI Gateway that never changes and is never reused, even after
+   * the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+   */
+  internal_id: string;
+
   modified_at: string;
 
   rate_limiting_interval: number | null;
@@ -1155,6 +1206,15 @@ export interface AIGatewayDeleteResponse {
   logpush?: boolean;
 
   logpush_public_key?: string | null;
+
+  /**
+   * Lets requests to a model use every provider that serves it. When off, a model
+   * uses only the providers it launched with, so a provider added later receives
+   * none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   otel?: Array<AIGatewayDeleteResponse.Otel> | null;
 
@@ -1386,6 +1446,12 @@ export interface AIGatewayGetResponse {
 
   created_at: string;
 
+  /**
+   * Identifier of the AI Gateway that never changes and is never reused, even after
+   * the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+   */
+  internal_id: string;
+
   modified_at: string;
 
   rate_limiting_interval: number | null;
@@ -1430,6 +1496,15 @@ export interface AIGatewayGetResponse {
   logpush?: boolean;
 
   logpush_public_key?: string | null;
+
+  /**
+   * Lets requests to a model use every provider that serves it. When off, a model
+   * uses only the providers it launched with, so a provider added later receives
+   * none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   otel?: Array<AIGatewayGetResponse.Otel> | null;
 
@@ -1729,6 +1804,15 @@ export interface AIGatewayCreateParams {
    * Body param
    */
   logpush_public_key?: string | null;
+
+  /**
+   * Body param: Lets requests to a model use every provider that serves it. When
+   * off, a model uses only the providers it launched with, so a provider added later
+   * receives none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   /**
    * Body param
@@ -2039,6 +2123,15 @@ export interface AIGatewayUpdateParams {
    * Body param
    */
   logpush_public_key?: string | null;
+
+  /**
+   * Body param: Lets requests to a model use every provider that serves it. When
+   * off, a model uses only the providers it launched with, so a provider added later
+   * receives none of its traffic. A request that names providers (the
+   * cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+   * of them. Model aliases (custom/) are not restricted.
+   */
+  multiprovider_enabled?: boolean;
 
   /**
    * Body param

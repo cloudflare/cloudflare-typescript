@@ -220,6 +220,8 @@ export namespace VersionGraphResponse {
         | Workflow.UnionMember11
         | Workflow.UnionMember12
         | Workflow.UnionMember13
+        | Workflow.UnionMember14
+        | Workflow.UnionMember15
       >;
 
       /**
@@ -370,7 +372,109 @@ export namespace VersionGraphResponse {
         starts?: number;
       }
 
+      /**
+       * A step.runner() call (managed CI): a shell command run in a container as one
+       * durable step.
+       */
       export interface UnionMember4 {
+        /**
+         * Configuration for a step (retries and timeout).
+         */
+        config: UnionMember4.Config;
+
+        name: string;
+
+        /**
+         * Statically known step.runner() options. A null field is not statically known (a
+         * non-literal value, an options object passed as a variable, or a field a spread
+         * may set).
+         */
+        options: UnionMember4.Options;
+
+        type: 'step_runner';
+
+        resolves?: number;
+
+        starts?: number;
+      }
+
+      export namespace UnionMember4 {
+        /**
+         * Configuration for a step (retries and timeout).
+         */
+        export interface Config {
+          /**
+           * Retry policy for a step.
+           */
+          retries: Config.Retries;
+
+          /**
+           * Duration as milliseconds (number) or human-readable string.
+           */
+          timeout: number | string;
+        }
+
+        export namespace Config {
+          /**
+           * Retry policy for a step.
+           */
+          export interface Retries {
+            /**
+             * Backoff strategy for step retries.
+             */
+            backoff: 'constant' | 'linear' | 'exponential';
+
+            /**
+             * Duration as milliseconds (number) or human-readable string.
+             */
+            delay: number | string;
+
+            limit: number;
+          }
+        }
+
+        /**
+         * Statically known step.runner() options. A null field is not statically known (a
+         * non-literal value, an options object passed as a variable, or a field a spread
+         * may set).
+         */
+        export interface Options {
+          allow_failure: boolean | null;
+
+          command: string | null;
+
+          image: string | null;
+
+          instance_size: string | null;
+
+          outputs: Array<string>;
+        }
+      }
+
+      /**
+       * A step.dynamic() call (managed CI): runs a workflow bundle in a dynamic Worker.
+       * The steps of the child workflow are not known statically, so nodes is empty.
+       */
+      export interface UnionMember5 {
+        entrypoint: string | null;
+
+        isolation_key: string | null;
+
+        name: string;
+
+        /**
+         * Child nodes (recursive).
+         */
+        nodes: Array<unknown>;
+
+        type: 'step_dynamic';
+
+        resolves?: number;
+
+        starts?: number;
+      }
+
+      export interface UnionMember6 {
         /**
          * Child nodes (recursive).
          */
@@ -379,7 +483,7 @@ export namespace VersionGraphResponse {
         type: 'loop';
       }
 
-      export interface UnionMember5 {
+      export interface UnionMember7 {
         /**
          * Parallel execution strategy.
          */
@@ -393,17 +497,17 @@ export namespace VersionGraphResponse {
         type: 'parallel';
       }
 
-      export interface UnionMember6 {
-        catch_block: UnionMember6.CatchBlock | null;
+      export interface UnionMember8 {
+        catch_block: UnionMember8.CatchBlock | null;
 
-        finally_block: UnionMember6.FinallyBlock | null;
+        finally_block: UnionMember8.FinallyBlock | null;
 
-        try_block: UnionMember6.TryBlock | null;
+        try_block: UnionMember8.TryBlock | null;
 
         type: 'try';
       }
 
-      export namespace UnionMember6 {
+      export namespace UnionMember8 {
         export interface CatchBlock {
           /**
            * Child nodes (recursive).
@@ -432,7 +536,7 @@ export namespace VersionGraphResponse {
         }
       }
 
-      export interface UnionMember7 {
+      export interface UnionMember9 {
         /**
          * Child nodes (recursive).
          */
@@ -441,13 +545,13 @@ export namespace VersionGraphResponse {
         type: 'block';
       }
 
-      export interface UnionMember8 {
-        branches: Array<UnionMember8.Branch>;
+      export interface UnionMember10 {
+        branches: Array<UnionMember10.Branch>;
 
         type: 'if';
       }
 
-      export namespace UnionMember8 {
+      export namespace UnionMember10 {
         export interface Branch {
           condition: string | null;
 
@@ -458,15 +562,15 @@ export namespace VersionGraphResponse {
         }
       }
 
-      export interface UnionMember9 {
-        branches: Array<UnionMember9.Branch>;
+      export interface UnionMember11 {
+        branches: Array<UnionMember11.Branch>;
 
         discriminant: string;
 
         type: 'switch';
       }
 
-      export namespace UnionMember9 {
+      export namespace UnionMember11 {
         export interface Branch {
           condition: string | null;
 
@@ -477,10 +581,10 @@ export namespace VersionGraphResponse {
         }
       }
 
-      export interface UnionMember10 {
+      export interface UnionMember12 {
         class_name: string;
 
-        functions: { [key: string]: UnionMember10.Functions };
+        functions: { [key: string]: UnionMember12.Functions };
 
         /**
          * Child nodes (recursive).
@@ -492,10 +596,10 @@ export namespace VersionGraphResponse {
         /**
          * Shape descriptor for JSON payloads.
          */
-        payload?: UnionMember10.Type | UnionMember10.UnionMember1;
+        payload?: UnionMember12.Type | UnionMember12.UnionMember1;
       }
 
-      export namespace UnionMember10 {
+      export namespace UnionMember12 {
         export interface Functions {
           name: string;
 
@@ -521,7 +625,7 @@ export namespace VersionGraphResponse {
         }
       }
 
-      export interface UnionMember11 {
+      export interface UnionMember13 {
         name: string;
 
         type: 'function_call';
@@ -531,7 +635,7 @@ export namespace VersionGraphResponse {
         starts?: number;
       }
 
-      export interface UnionMember12 {
+      export interface UnionMember14 {
         name: string;
 
         /**
@@ -542,7 +646,7 @@ export namespace VersionGraphResponse {
         type: 'function_def';
       }
 
-      export interface UnionMember13 {
+      export interface UnionMember15 {
         /**
          * Break or return from a loop.
          */

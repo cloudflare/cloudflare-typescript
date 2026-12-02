@@ -46,6 +46,7 @@ const runTests = (
       client.radar.http.locations.ipVersion.get(
         'IPv4',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

@@ -20,3 +20,15 @@ export {
   type OrganizationListParams,
   type OrganizationRevokeUsersParams,
 } from './organizations';
+export {
+  TrustSettings,
+  BaseTrustSettings,
+  type TrustSettingUpdateResponse,
+  type TrustSettingDeleteResponse,
+  type TrustSettingGetResponse,
+  type TrustSettingReplaceResponse,
+  type TrustSettingUpdateParams,
+  type TrustSettingDeleteParams,
+  type TrustSettingGetParams,
+  type TrustSettingReplaceParams,
+} from './trust-settings';

@@ -12,5 +12,5 @@ export {
   type TLSListParams,
   type TLSDeleteParams,
   type TLSGetParams,
-  type TLSListResponsesSinglePage,
+  type TLSListResponsesV4PagePaginationArray,
 } from './tls';

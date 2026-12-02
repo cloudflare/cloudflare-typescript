@@ -192,6 +192,12 @@ export namespace BasinCatalogListResponse {
     status: 'active' | 'inactive';
 
     /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the
+     * catalog.
+     */
+    catalog_uri?: string;
+
+    /**
      * Shows the credential configuration status.
      */
     credential_status?: 'present' | 'absent' | null;
@@ -284,6 +290,12 @@ export interface BasinCatalogEnableResponse {
    * Specifies the name of the activated catalog.
    */
   name: string;
+
+  /**
+   * Specifies the Iceberg REST catalog URI that clients use to connect to the
+   * catalog.
+   */
+  catalog_uri?: string;
 }
 
 /**
@@ -309,6 +321,12 @@ export interface BasinCatalogGetResponse {
    * Indicates the status of the catalog.
    */
   status: 'active' | 'inactive';
+
+  /**
+   * Specifies the Iceberg REST catalog URI that clients use to connect to the
+   * catalog.
+   */
+  catalog_uri?: string;
 
   /**
    * Shows the credential configuration status.

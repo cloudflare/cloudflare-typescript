@@ -44,6 +44,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: { ases: { ipVersion
       client.radar.http.ases.ipVersion.get(
         'IPv4',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

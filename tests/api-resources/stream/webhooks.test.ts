@@ -43,7 +43,6 @@ const runTests = (client: PartialCloudflare<{ stream: { webhooks: BaseWebhooks }
   test.skip('update: required and optional params', async () => {
     const response = await client.stream.webhooks.update({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
-      notification_url: 'https://example.com',
       notificationUrl: 'https://example.com',
     });
   });

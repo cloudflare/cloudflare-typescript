@@ -62,15 +62,10 @@ export class BaseConfig extends APIResource {
   }
 
   /**
-   * Retrieve the current auto top-up threshold, amount, and any error state.
+   * Deprecated: use `auto_topup` from GET /topup/eligibility. Retrieve the current
+   * auto top-up threshold, amount, and any error state.
    *
-   * @example
-   * ```ts
-   * const config =
-   *   await client.aiGateway.billing.topup.config.get({
-   *     account_id: 'account_id',
-   *   });
-   * ```
+   * @deprecated
    */
   get(params: ConfigGetParams, options?: RequestOptions): APIPromise<ConfigGetResponse> {
     const { account_id } = params;
@@ -90,28 +85,59 @@ export type ConfigCreateResponse =
 
 export namespace ConfigCreateResponse {
   export interface UnionMember0 {
+    /**
+     * Auto top-up amount in cents from the request.
+     */
     amount: number;
 
+    /**
+     * Balance threshold in cents from the request.
+     */
     threshold: number;
   }
 
   export interface UnionMember1 {
+    /**
+     * Auto top-up amount in cents from the request.
+     */
     amount: number;
 
+    /**
+     * Auto top-up is saved.
+     */
     status: 'configured';
 
+    /**
+     * Balance threshold in cents from the request.
+     */
     threshold: number;
   }
 
   export interface UnionMember2 {
+    /**
+     * Auto top-up amount in cents from the request.
+     */
     amount: number;
 
+    /**
+     * Client secret used to complete card authentication.
+     */
     client_secret: string;
 
+    /**
+     * Card setup identifier to send back as `setup_intent_id` once authenticated.
+     */
     setup_intent_id: string;
 
+    /**
+     * The card must be authenticated with `client_secret` before auto top-up is saved.
+     * Then send the request again with `setup_intent_id`.
+     */
     status: 'requires_action';
 
+    /**
+     * Balance threshold in cents from the request.
+     */
     threshold: number;
   }
 }
@@ -119,14 +145,31 @@ export namespace ConfigCreateResponse {
 export type ConfigDeleteResponse = unknown;
 
 export interface ConfigGetResponse {
+  /**
+   * Amount in cents that each auto top-up adds. 0 when auto top-up is off.
+   */
   amount: number | null;
 
+  /**
+   * Balance threshold in cents that triggers an auto top-up. 0 when auto top-up is
+   * off.
+   */
   threshold: number | null;
 
+  /**
+   * Why auto top-up was stopped. Present only once it stopped.
+   */
   disabledReason?: string | null;
 
+  /**
+   * Message from the failure that stopped auto top-up. Present only once it stopped.
+   */
   error?: string | null;
 
+  /**
+   * When auto top-up was stopped, as a Unix timestamp in milliseconds. Present only
+   * once it stopped.
+   */
   lastFailedAt?: number | null;
 }
 
@@ -180,6 +223,12 @@ export declare namespace ConfigCreateParams {
      * Body param: Balance threshold in cents that triggers auto top-up (min 500).
      */
     threshold: number;
+
+    /**
+     * Body param: Set to 2 to pin auto top-up to this card instead of the default.
+     * Read when card setup starts; completion follows the setup.
+     */
+    contract_version?: 2;
 
     /**
      * Body param: Successfully confirmed payment-method setup identifier.

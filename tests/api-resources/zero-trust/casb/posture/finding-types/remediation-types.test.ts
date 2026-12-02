@@ -53,7 +53,7 @@ const runTests = (
         cursor: 'cursor',
         integration_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
         page: 0,
-        per_page: 0,
+        per_page: 1,
       },
     );
   });

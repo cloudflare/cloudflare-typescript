@@ -33,7 +33,6 @@ const runTests = (client: PartialCloudflare<{ r2: { temporaryCredentials: BaseTe
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       bucket: 'example-bucket',
       parentAccessKeyId: 'example-access-key-id',
-      permission: 'object-read-write',
       ttlSeconds: 3600,
     });
     const rawResponse = await responsePromise.asResponse();
@@ -51,9 +50,10 @@ const runTests = (client: PartialCloudflare<{ r2: { temporaryCredentials: BaseTe
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       bucket: 'example-bucket',
       parentAccessKeyId: 'example-access-key-id',
-      permission: 'object-read-write',
       ttlSeconds: 3600,
-      objects: ['example-object'],
+      actions: ['HeadBucket'],
+      objects: ['string'],
+      permission: 'object-read-write',
       prefixes: ['example-prefix/'],
     });
   });

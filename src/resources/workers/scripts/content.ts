@@ -82,7 +82,7 @@ export class BaseContent extends APIResource {
     const { account_id } = params;
     return this._client.get(path`/accounts/${account_id}/workers/scripts/${scriptName}/content/v2`, {
       ...options,
-      headers: buildHeaders([{ Accept: 'string' }, options?.headers]),
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
       __binaryResponse: true,
     });
   }

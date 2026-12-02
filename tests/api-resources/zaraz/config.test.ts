@@ -91,6 +91,7 @@ const runTests = (client: PartialCloudflare<{ zaraz: { config: BaseConfig } }>) 
       debugKey: 'debugKey',
       settings: {
         autoInjectScript: true,
+        botScoreThreshold: 0,
         contextEnricher: { escapedWorkerName: 'escapedWorkerName', workerTag: 'workerTag' },
         cookieDomain: 'cookieDomain',
         ecommerce: true,

@@ -191,6 +191,13 @@ export interface BotFightModeConfiguration {
   jsd_api_results_enabled?: boolean;
 
   /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
+
+  /**
    * A read-only field that shows which unauthorized settings are currently active on
    * the zone. These settings typically result from upgrades or downgrades.
    */
@@ -351,6 +358,13 @@ export interface BotFightModeConfigurationParam {
    * zone.
    */
   jsd_api_results_enabled?: boolean;
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 }
 
 export namespace BotFightModeConfigurationParam {
@@ -471,6 +485,13 @@ export interface SubscriptionConfiguration {
    * zone.
    */
   jsd_api_results_enabled?: boolean;
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 
   /**
    * A read-only field that shows which unauthorized settings are currently active on
@@ -649,6 +670,13 @@ export interface SubscriptionConfigurationParam {
   jsd_api_results_enabled?: boolean;
 
   /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
+
+  /**
    * Whether to disable tracking the highest bot score for a session in the Bot
    * Management cookie.
    */
@@ -782,6 +810,13 @@ export interface SuperBotFightModeDefinitelyConfiguration {
    * Super Bot Fight Mode (SBFM) action to take on verified bots requests.
    */
   sbfm_verified_bots?: 'allow' | 'block';
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 
   /**
    * A read-only field that shows which unauthorized settings are currently active on
@@ -940,6 +975,13 @@ export interface SuperBotFightModeDefinitelyConfigurationParam {
    * Super Bot Fight Mode (SBFM) action to take on verified bots requests.
    */
   sbfm_verified_bots?: 'allow' | 'block';
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 }
 
 export namespace SuperBotFightModeDefinitelyConfigurationParam {
@@ -1074,6 +1116,13 @@ export interface SuperBotFightModeLikelyConfiguration {
    * Super Bot Fight Mode (SBFM) action to take on verified bots requests.
    */
   sbfm_verified_bots?: 'allow' | 'block';
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 
   /**
    * A read-only field that shows which unauthorized settings are currently active on
@@ -1231,6 +1280,13 @@ export interface SuperBotFightModeLikelyConfigurationParam {
    * Super Bot Fight Mode (SBFM) action to take on verified bots requests.
    */
   sbfm_verified_bots?: 'allow' | 'block';
+
+  /**
+   * Whether Cloudflare can collect and share site and page insights for this zone to
+   * help search and AI services discover your pages and keep up as they change.
+   * Omitted when no explicit choice is stored.
+   */
+  site_insights_sharing_enabled?: boolean;
 }
 
 export namespace SuperBotFightModeLikelyConfigurationParam {
@@ -1368,6 +1424,13 @@ export declare namespace BotManagementUpdateParams {
      * API for this zone.
      */
     jsd_api_results_enabled?: boolean;
+
+    /**
+     * Body param: Whether Cloudflare can collect and share site and page insights for
+     * this zone to help search and AI services discover your pages and keep up as they
+     * change. Omitted when no explicit choice is stored.
+     */
+    site_insights_sharing_enabled?: boolean;
   }
 
   export namespace BotFightModeConfiguration {
@@ -1505,6 +1568,13 @@ export declare namespace BotManagementUpdateParams {
      * requests.
      */
     sbfm_verified_bots?: 'allow' | 'block';
+
+    /**
+     * Body param: Whether Cloudflare can collect and share site and page insights for
+     * this zone to help search and AI services discover your pages and keep up as they
+     * change. Omitted when no explicit choice is stored.
+     */
+    site_insights_sharing_enabled?: boolean;
   }
 
   export namespace SuperBotFightModeDefinitelyConfiguration {
@@ -1648,6 +1718,13 @@ export declare namespace BotManagementUpdateParams {
      * requests.
      */
     sbfm_verified_bots?: 'allow' | 'block';
+
+    /**
+     * Body param: Whether Cloudflare can collect and share site and page insights for
+     * this zone to help search and AI services discover your pages and keep up as they
+     * change. Omitted when no explicit choice is stored.
+     */
+    site_insights_sharing_enabled?: boolean;
   }
 
   export namespace SuperBotFightModeLikelyConfiguration {
@@ -1774,6 +1851,13 @@ export declare namespace BotManagementUpdateParams {
      * API for this zone.
      */
     jsd_api_results_enabled?: boolean;
+
+    /**
+     * Body param: Whether Cloudflare can collect and share site and page insights for
+     * this zone to help search and AI services discover your pages and keep up as they
+     * change. Omitted when no explicit choice is stored.
+     */
+    site_insights_sharing_enabled?: boolean;
 
     /**
      * Body param: Whether to disable tracking the highest bot score for a session in

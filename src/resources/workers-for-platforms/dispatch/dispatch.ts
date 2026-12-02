@@ -8,11 +8,15 @@ import {
   NamespaceCreateResponse,
   NamespaceDeleteParams,
   NamespaceDeleteResponse,
+  NamespaceEditParams,
+  NamespaceEditResponse,
   NamespaceGetParams,
   NamespaceGetResponse,
   NamespaceListParams,
   NamespaceListResponse,
   NamespaceListResponsesSinglePage,
+  NamespaceUpdateParams,
+  NamespaceUpdateResponse,
   Namespaces,
 } from './namespaces/namespaces';
 
@@ -34,13 +38,17 @@ export declare namespace Dispatch {
     Namespaces as Namespaces,
     BaseNamespaces as BaseNamespaces,
     type NamespaceCreateResponse as NamespaceCreateResponse,
+    type NamespaceUpdateResponse as NamespaceUpdateResponse,
     type NamespaceListResponse as NamespaceListResponse,
     type NamespaceDeleteResponse as NamespaceDeleteResponse,
+    type NamespaceEditResponse as NamespaceEditResponse,
     type NamespaceGetResponse as NamespaceGetResponse,
     type NamespaceListResponsesSinglePage as NamespaceListResponsesSinglePage,
     type NamespaceCreateParams as NamespaceCreateParams,
+    type NamespaceUpdateParams as NamespaceUpdateParams,
     type NamespaceListParams as NamespaceListParams,
     type NamespaceDeleteParams as NamespaceDeleteParams,
+    type NamespaceEditParams as NamespaceEditParams,
     type NamespaceGetParams as NamespaceGetParams,
   };
 }

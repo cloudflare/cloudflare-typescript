@@ -58,7 +58,11 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
       fusion_method: 'max',
       hybrid_search_enabled: true,
       index_method: { keyword: true, vector: true },
-      indexing_options: { keyword_tokenizer: 'porter', use_ocr: true },
+      indexing_options: {
+        file_summary: true,
+        keyword_tokenizer: 'porter',
+        use_ocr: true,
+      },
       max_num_results: 1,
       metadata: {
         created_from_aisearch_wizard: true,
@@ -87,6 +91,7 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
       score_threshold: 0,
       source: 'source',
       source_params: {
+        d1: { query: 'x', template: 'labelled' },
         exclude_items: ['/admin/**', '/private/**', '**\\temp\\**'],
         include_items: ['/blog/**', '/docs/**/*.html', '**\\blog\\**.html'],
         prefix: 'prefix',
@@ -101,6 +106,7 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
             source: 'all',
           },
           parse_options: {
+            browser_rendering_wait_until: 'load',
             content_selector: [
               { path: '**/blog/**', selector: 'article div.post-body' },
               { path: '**/docs/**', selector: 'main' },
@@ -147,7 +153,11 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
       embedding_model: 'embedding_model',
       fusion_method: 'max',
       index_method: { keyword: true, vector: true },
-      indexing_options: { keyword_tokenizer: 'porter', use_ocr: true },
+      indexing_options: {
+        file_summary: true,
+        keyword_tokenizer: 'porter',
+        use_ocr: true,
+      },
       max_num_results: 1,
       metadata: {
         created_from_aisearch_wizard: true,
@@ -177,6 +187,7 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
       score_threshold: 0,
       source: 'source',
       source_params: {
+        d1: { query: 'x', template: 'labelled' },
         exclude_items: ['/admin/**', '/private/**', '**\\temp\\**'],
         include_items: ['/blog/**', '/docs/**/*.html', '**\\blog\\**.html'],
         prefix: 'prefix',
@@ -191,6 +202,7 @@ const runTests = (client: PartialCloudflare<{ aiSearch: { instances: BaseInstanc
             source: 'all',
           },
           parse_options: {
+            browser_rendering_wait_until: 'load',
             content_selector: [
               { path: '**/blog/**', selector: 'article div.post-body' },
               { path: '**/docs/**', selector: 'main' },

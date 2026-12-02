@@ -13,9 +13,9 @@ export class BaseVersions extends APIResource {
   ] as const);
 
   /**
-   * Returns all versions for a scheduler-backed application with
-   * `scheduling_policy: "default"`. Versions and rollouts do not apply to
-   * applications with `scheduling_policy: "durable_object"`.
+   * Returns configuration history for applications with
+   * `scheduling_policy: "default"` and for Durable Object applications with
+   * versioning enabled.
    *
    * @example
    * ```ts

@@ -618,7 +618,13 @@ export namespace UserUpdateParams {
 
     path?: string;
 
-    value?: string | null | number | boolean | Array<unknown> | { [key: string]: unknown };
+    value?:
+      | string
+      | null
+      | number
+      | boolean
+      | Array<string | boolean | number | unknown>
+      | { [key: string]: unknown };
   }
 }
 

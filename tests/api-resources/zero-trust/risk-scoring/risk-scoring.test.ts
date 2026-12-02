@@ -28,8 +28,8 @@ const parentPartialClient = createClient({
 
 const runTests = (client: PartialCloudflare<{ zeroTrust: { riskScoring: BaseRiskScoring } }>) => {
   test('get: only required params', async () => {
-    const responsePromise = client.zeroTrust.riskScoring.get('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
-      account_id: 'account_id',
+    const responsePromise = client.zeroTrust.riskScoring.get('f174e90a-fafe-4643-bbbc-4a0ed4fc8415', {
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -41,14 +41,20 @@ const runTests = (client: PartialCloudflare<{ zeroTrust: { riskScoring: BaseRisk
   });
 
   test('get: required and optional params', async () => {
-    const response = await client.zeroTrust.riskScoring.get('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
-      account_id: 'account_id',
+    const response = await client.zeroTrust.riskScoring.get('f174e90a-fafe-4643-bbbc-4a0ed4fc8415', {
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
+      direction: 'asc',
+      order_by: 'timestamp',
+      page: 1,
+      per_page: 1,
+      time_zone: 'America/Chicago',
+      timestamp: { between: '1790812800:1790899200' },
     });
   });
 
   test('reset: only required params', async () => {
-    const responsePromise = client.zeroTrust.riskScoring.reset('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
-      account_id: 'account_id',
+    const responsePromise = client.zeroTrust.riskScoring.reset('f174e90a-fafe-4643-bbbc-4a0ed4fc8415', {
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -60,8 +66,8 @@ const runTests = (client: PartialCloudflare<{ zeroTrust: { riskScoring: BaseRisk
   });
 
   test('reset: required and optional params', async () => {
-    const response = await client.zeroTrust.riskScoring.reset('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
-      account_id: 'account_id',
+    const response = await client.zeroTrust.riskScoring.reset('f174e90a-fafe-4643-bbbc-4a0ed4fc8415', {
+      account_id: '0ee7ea44703746e777422a5a11d797b9',
     });
   });
 };

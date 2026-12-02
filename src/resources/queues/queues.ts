@@ -51,7 +51,7 @@ import {
   Subscriptions,
 } from './subscriptions';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -112,9 +112,12 @@ export class BaseQueues extends APIResource {
    * }
    * ```
    */
-  list(params: QueueListParams, options?: RequestOptions): PagePromise<QueuesSinglePage, Queue> {
-    const { account_id } = params;
-    return this._client.getAPIList(path`/accounts/${account_id}/queues`, SinglePage<Queue>, options);
+  list(params: QueueListParams, options?: RequestOptions): PagePromise<QueuesV4PagePaginationArray, Queue> {
+    const { account_id, ...query } = params;
+    return this._client.getAPIList(path`/accounts/${account_id}/queues`, V4PagePaginationArray<Queue>, {
+      query,
+      ...options,
+    });
   }
 
   /**
@@ -210,7 +213,7 @@ export class Queues extends BaseQueues {
   subscriptions: SubscriptionsAPI.Subscriptions = new SubscriptionsAPI.Subscriptions(this._client);
 }
 
-export type QueuesSinglePage = SinglePage<Queue>;
+export type QueuesV4PagePaginationArray = V4PagePaginationArray<Queue>;
 
 export interface Queue {
   consumers?: Array<ConsumersAPI.Consumer>;
@@ -313,6 +316,29 @@ export interface QueueCreateParams {
    * Body param
    */
   jurisdiction?: 'eu' | 'us' | 'fedramp';
+
+  /**
+   * Body param: Optional delivery and message retention settings for the new queue.
+   */
+  settings?: QueueCreateParams.Settings;
+}
+
+export namespace QueueCreateParams {
+  /**
+   * Optional delivery and message retention settings for the new queue.
+   */
+  export interface Settings {
+    /**
+     * Number of seconds to delay delivery of all messages to consumers.
+     */
+    delivery_delay?: number;
+
+    /**
+     * Number of seconds to retain unconsumed messages before they expire. The maximum
+     * is 86400 seconds (24 hours) on the Workers Free plan.
+     */
+    message_retention_period?: number;
+  }
 }
 
 export interface QueueUpdateParams {
@@ -356,9 +382,9 @@ export namespace QueueUpdateParams {
   }
 }
 
-export interface QueueListParams {
+export interface QueueListParams extends V4PagePaginationArrayParams {
   /**
-   * A Resource identifier.
+   * Path param: A Resource identifier.
    */
   account_id: string;
 }
@@ -439,7 +465,7 @@ export declare namespace Queues {
     type Queue as Queue,
     type QueueDeleteResponse as QueueDeleteResponse,
     type QueueGetMetricsResponse as QueueGetMetricsResponse,
-    type QueuesSinglePage as QueuesSinglePage,
+    type QueuesV4PagePaginationArray as QueuesV4PagePaginationArray,
     type QueueCreateParams as QueueCreateParams,
     type QueueUpdateParams as QueueUpdateParams,
     type QueueListParams as QueueListParams,

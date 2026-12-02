@@ -43,6 +43,7 @@ const runTests = (client: PartialCloudflare<{ radar: { dns: { top: BaseTop } } }
     await expect(
       client.radar.dns.top.ases(
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           cacheHit: [true],
           continent: ['string'],
@@ -86,6 +87,7 @@ const runTests = (client: PartialCloudflare<{ radar: { dns: { top: BaseTop } } }
     await expect(
       client.radar.dns.top.locations(
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           cacheHit: [true],
           continent: ['string'],

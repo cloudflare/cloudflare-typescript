@@ -13,17 +13,17 @@ export class BaseBehaviours extends APIResource {
   ] as const);
 
   /**
-   * Updates risk score behavior configurations, defining weights and thresholds for
-   * risk calculation.
+   * Updates the configuration of one or more risk behaviors for an account. The
+   * server skips an unknown behavior, and a behavior that the account does not have
+   * the gates or entitlements for. The response contains all behaviors for the
+   * account.
    *
    * @example
    * ```ts
    * const behaviour =
    *   await client.zeroTrust.riskScoring.behaviours.update({
-   *     account_id: 'account_id',
-   *     behaviors: {
-   *       foo: { enabled: true, risk_level: 'info' },
-   *     },
+   *     account_id: '0ee7ea44703746e777422a5a11d797b9',
+   *     behaviors: { foo: { enabled: true } },
    *   });
    * ```
    */
@@ -38,14 +38,15 @@ export class BaseBehaviours extends APIResource {
   }
 
   /**
-   * Retrieves configured risk score behaviors that define how user actions affect
-   * their overall risk score.
+   * Gets all risk behaviors for an account and their configuration. The response
+   * omits a disabled behavior when the account does not have the gates or
+   * entitlements for that behavior.
    *
    * @example
    * ```ts
    * const behaviour =
    *   await client.zeroTrust.riskScoring.behaviours.get({
-   *     account_id: 'account_id',
+   *     account_id: '0ee7ea44703746e777422a5a11d797b9',
    *   });
    * ```
    */
@@ -60,55 +61,130 @@ export class BaseBehaviours extends APIResource {
 }
 export class Behaviours extends BaseBehaviours {}
 
+/**
+ * Risk behaviors, keyed by behavior ID.
+ */
 export interface BehaviourUpdateResponse {
+  /**
+   * Risk behaviors, keyed by behavior ID.
+   */
   behaviors: { [key: string]: BehaviourUpdateResponse.Behaviors };
 }
 
 export namespace BehaviourUpdateResponse {
+  /**
+   * A risk behavior and its configuration.
+   */
   export interface Behaviors {
+    /**
+     * Explains what the behavior detects.
+     */
+    description: string;
+
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
 
+    /**
+     * Display name of the behavior.
+     */
+    name: string;
+
+    /**
+     * Risk score points of a behavior.
+     */
+    points: number;
+
+    /**
+     * Risk level of a behavior or an event.
+     */
     risk_level: 'info' | 'low' | 'medium' | 'high';
   }
 }
 
+/**
+ * Risk behaviors, keyed by behavior ID.
+ */
 export interface BehaviourGetResponse {
+  /**
+   * Risk behaviors, keyed by behavior ID.
+   */
   behaviors: { [key: string]: BehaviourGetResponse.Behaviors };
 }
 
 export namespace BehaviourGetResponse {
+  /**
+   * A risk behavior and its configuration.
+   */
   export interface Behaviors {
+    /**
+     * Explains what the behavior detects.
+     */
     description: string;
 
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
 
+    /**
+     * Display name of the behavior.
+     */
     name: string;
 
+    /**
+     * Risk score points of a behavior.
+     */
+    points: number;
+
+    /**
+     * Risk level of a behavior or an event.
+     */
     risk_level: 'info' | 'low' | 'medium' | 'high';
   }
 }
 
 export interface BehaviourUpdateParams {
   /**
-   * Path param: Account ID.
+   * Path param: Cloudflare account tag.
    */
   account_id: string;
 
   /**
-   * Body param
+   * Body param: Settings for each behavior to update, keyed by behavior ID.
    */
   behaviors: { [key: string]: BehaviourUpdateParams.Behaviors };
 }
 
 export namespace BehaviourUpdateParams {
+  /**
+   * Settings for one risk behavior. Supply risk_level, points, or both. When you
+   * supply both, points must be in the range of risk_level. When you supply only
+   * one, the server derives the other.
+   */
   export interface Behaviors {
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
 
-    risk_level: 'info' | 'low' | 'medium' | 'high';
+    /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     */
+    points?: number | null;
+
+    /**
+     * Risk level of a behavior or an event.
+     */
+    risk_level?: 'info' | 'low' | 'medium' | 'high';
   }
 }
 
 export interface BehaviourGetParams {
+  /**
+   * Cloudflare account tag.
+   */
   account_id: string;
 }
 

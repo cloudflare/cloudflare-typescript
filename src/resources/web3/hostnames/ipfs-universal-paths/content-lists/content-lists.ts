@@ -25,7 +25,7 @@ export class BaseContentLists extends APIResource {
     Object.freeze(['web3', 'hostnames', 'ipfsUniversalPaths', 'contentLists'] as const);
 
   /**
-   * Update IPFS Universal Path Gateway Content List
+   * Updates the IPFS Universal Path Gateway content list for a Web3 hostname.
    *
    * @example
    * ```ts
@@ -55,7 +55,8 @@ export class BaseContentLists extends APIResource {
   }
 
   /**
-   * IPFS Universal Path Gateway Content List Details
+   * Retrieves the IPFS Universal Path Gateway content list configuration for a Web3
+   * hostname.
    *
    * @example
    * ```ts

@@ -45,6 +45,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: BaseHTTP } }>) => {
         'ADM1',
         {
           apiTraffic: ['API'],
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           contentType: ['HTML'],
@@ -87,6 +88,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: BaseHTTP } }>) => {
         {
           aggInterval: '1h',
           apiTraffic: ['API'],
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],
@@ -131,6 +133,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: BaseHTTP } }>) => {
         {
           aggInterval: '1h',
           apiTraffic: ['API'],
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           contentType: ['HTML'],

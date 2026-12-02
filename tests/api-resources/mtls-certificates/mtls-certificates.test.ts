@@ -61,6 +61,10 @@ const runTests = (client: PartialCloudflare<{ mtlsCertificates: BaseMTLSCertific
   test('list: required and optional params', async () => {
     const response = await client.mtlsCertificates.list({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      limit: 0,
+      offset: 0,
+      page: 1,
+      per_page: 0,
       type: ['custom'],
     });
   });

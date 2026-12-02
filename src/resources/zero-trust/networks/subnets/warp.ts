@@ -317,12 +317,6 @@ export interface WARPEditParams {
    * Body param: A user-friendly name for the subnet.
    */
   name?: string;
-
-  /**
-   * Body param: The private IPv4 or IPv6 range defining the subnet, in CIDR
-   * notation.
-   */
-  network?: string;
 }
 
 export interface WARPGetParams {

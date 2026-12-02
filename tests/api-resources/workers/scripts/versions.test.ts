@@ -123,8 +123,8 @@ const runTests = (client: PartialCloudflare<{ workers: { scripts: { versions: Ba
     const response = await client.workers.scripts.versions.list('this-is_my_script-01', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       deployable: true,
-      page: 0,
-      per_page: 0,
+      page: 1,
+      per_page: 1,
     });
   });
 

@@ -86,6 +86,7 @@ const runTests = (client: PartialCloudflare<{ d1: { database: BaseDatabase } }>)
   test('list: required and optional params', async () => {
     const response = await client.d1.database.list({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      fields: ['uuid'],
       name: 'name',
       page: 1,
       per_page: 10,

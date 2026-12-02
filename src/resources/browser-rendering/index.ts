@@ -30,4 +30,12 @@ export {
   type ScreenshotCreateResponse,
   type ScreenshotCreateParams,
 } from './screenshot';
+export {
+  Script,
+  BaseScript,
+  type ScriptCreateResponse,
+  type ScriptExecuteResponse,
+  type ScriptCreateParams,
+  type ScriptExecuteParams,
+} from './script';
 export { Snapshot, BaseSnapshot, type SnapshotCreateResponse, type SnapshotCreateParams } from './snapshot';

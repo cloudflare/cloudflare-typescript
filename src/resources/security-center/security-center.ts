@@ -1,6 +1,15 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
+import * as StateAPI from './state';
+import {
+  BaseState,
+  State,
+  StateGetParams,
+  StateGetResponse,
+  StateUpdateParams,
+  StateUpdateResponse,
+} from './state';
 import * as InsightsAPI from './insights/insights';
 import {
   BaseInsights,
@@ -17,10 +26,13 @@ export class BaseSecurityCenter extends APIResource {
 }
 export class SecurityCenter extends BaseSecurityCenter {
   insights: InsightsAPI.Insights = new InsightsAPI.Insights(this._client);
+  state: StateAPI.State = new StateAPI.State(this._client);
 }
 
 SecurityCenter.Insights = Insights;
 SecurityCenter.BaseInsights = BaseInsights;
+SecurityCenter.State = State;
+SecurityCenter.BaseState = BaseState;
 
 export declare namespace SecurityCenter {
   export {
@@ -31,5 +43,14 @@ export declare namespace SecurityCenter {
     type InsightListResponsesV4PagePagination as InsightListResponsesV4PagePagination,
     type InsightListParams as InsightListParams,
     type InsightDismissParams as InsightDismissParams,
+  };
+
+  export {
+    State as State,
+    BaseState as BaseState,
+    type StateUpdateResponse as StateUpdateResponse,
+    type StateGetResponse as StateGetResponse,
+    type StateUpdateParams as StateUpdateParams,
+    type StateGetParams as StateGetParams,
   };
 }

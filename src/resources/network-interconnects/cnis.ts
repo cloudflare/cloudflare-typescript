@@ -147,15 +147,20 @@ export interface CNICreateResponse {
    */
   p2p_ip: string;
 
-  bgp?: CNICreateResponse.BGP;
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
+  bgp?: CNICreateResponse.BGP | null;
 
   /**
-   * The BGP mode for a CNI. One of the following:
-   *
-   * - `dynamic_route_exchange`
-   * - `advertise_only`
+   * Controls the customer-facing route exchange behavior. Omitting this field during
+   * an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+   * an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+   * explicitly selected mode.
    */
-  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only';
+  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only' | null;
 }
 
 export namespace CNICreateResponse {
@@ -167,6 +172,11 @@ export namespace CNICreateResponse {
     mtu: number;
   }
 
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
   export interface BGP {
     /**
      * ASN used on the customer end of the BGP session
@@ -231,15 +241,20 @@ export interface CNIUpdateResponse {
    */
   p2p_ip: string;
 
-  bgp?: CNIUpdateResponse.BGP;
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
+  bgp?: CNIUpdateResponse.BGP | null;
 
   /**
-   * The BGP mode for a CNI. One of the following:
-   *
-   * - `dynamic_route_exchange`
-   * - `advertise_only`
+   * Controls the customer-facing route exchange behavior. Omitting this field during
+   * an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+   * an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+   * explicitly selected mode.
    */
-  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only';
+  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only' | null;
 }
 
 export namespace CNIUpdateResponse {
@@ -251,6 +266,11 @@ export namespace CNIUpdateResponse {
     mtu: number;
   }
 
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
   export interface BGP {
     /**
      * ASN used on the customer end of the BGP session
@@ -322,15 +342,20 @@ export namespace CNIListResponse {
      */
     p2p_ip: string;
 
-    bgp?: Item.BGP;
+    /**
+     * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+     * require BGP configuration, so explicit null is rejected; omission preserves
+     * stored settings or repairs missing settings with the Google defaults.
+     */
+    bgp?: Item.BGP | null;
 
     /**
-     * The BGP mode for a CNI. One of the following:
-     *
-     * - `dynamic_route_exchange`
-     * - `advertise_only`
+     * Controls the customer-facing route exchange behavior. Omitting this field during
+     * an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+     * an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+     * explicitly selected mode.
      */
-    bgp_mode?: 'dynamic_route_exchange' | 'advertise_only';
+    bgp_mode?: 'dynamic_route_exchange' | 'advertise_only' | null;
   }
 
   export namespace Item {
@@ -342,6 +367,11 @@ export namespace CNIListResponse {
       mtu: number;
     }
 
+    /**
+     * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+     * require BGP configuration, so explicit null is rejected; omission preserves
+     * stored settings or repairs missing settings with the Google defaults.
+     */
     export interface BGP {
       /**
        * ASN used on the customer end of the BGP session
@@ -407,15 +437,20 @@ export interface CNIGetResponse {
    */
   p2p_ip: string;
 
-  bgp?: CNIGetResponse.BGP;
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
+  bgp?: CNIGetResponse.BGP | null;
 
   /**
-   * The BGP mode for a CNI. One of the following:
-   *
-   * - `dynamic_route_exchange`
-   * - `advertise_only`
+   * Controls the customer-facing route exchange behavior. Omitting this field during
+   * an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+   * an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+   * explicitly selected mode.
    */
-  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only';
+  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only' | null;
 }
 
 export namespace CNIGetResponse {
@@ -427,6 +462,11 @@ export namespace CNIGetResponse {
     mtu: number;
   }
 
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
   export interface BGP {
     /**
      * ASN used on the customer end of the BGP session
@@ -486,9 +526,11 @@ export interface CNICreateParams {
   magic: CNICreateParams.Magic;
 
   /**
-   * Body param
+   * Body param: BGP Control settings. For GCP CNIs, omitting this field or setting
+   * it to null enables BGP with the Google ASN and AdvertiseOnly mode by default.
+   * For other CNI types, omission or null leaves BGP disabled.
    */
-  bgp?: CNICreateParams.BGP;
+  bgp?: CNICreateParams.BGP | null;
 }
 
 export namespace CNICreateParams {
@@ -500,6 +542,11 @@ export namespace CNICreateParams {
     mtu: number;
   }
 
+  /**
+   * BGP Control settings. For GCP CNIs, omitting this field or setting it to null
+   * enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI
+   * types, omission or null leaves BGP disabled.
+   */
   export interface BGP {
     /**
      * ASN used on the customer end of the BGP session
@@ -576,17 +623,19 @@ export interface CNIUpdateParams {
   p2p_ip: string;
 
   /**
-   * Body param
+   * Body param: BGP Control settings. For non-GCP CNIs, null disables BGP Control.
+   * GCP CNIs require BGP configuration, so explicit null is rejected; omission
+   * preserves stored settings or repairs missing settings with the Google defaults.
    */
-  bgp?: CNIUpdateParams.BGP;
+  bgp?: CNIUpdateParams.BGP | null;
 
   /**
-   * Body param: The BGP mode for a CNI. One of the following:
-   *
-   * - `dynamic_route_exchange`
-   * - `advertise_only`
+   * Body param: Controls the customer-facing route exchange behavior. Omitting this
+   * field during an update preserves the current mode. When enabling BGP on a
+   * BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise,
+   * null clears the explicitly selected mode.
    */
-  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only';
+  bgp_mode?: 'dynamic_route_exchange' | 'advertise_only' | null;
 }
 
 export namespace CNIUpdateParams {
@@ -598,6 +647,11 @@ export namespace CNIUpdateParams {
     mtu: number;
   }
 
+  /**
+   * BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+   * require BGP configuration, so explicit null is rejected; omission preserves
+   * stored settings or repairs missing settings with the Google defaults.
+   */
   export interface BGP {
     /**
      * ASN used on the customer end of the BGP session

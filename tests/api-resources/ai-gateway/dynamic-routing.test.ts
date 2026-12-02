@@ -247,6 +247,8 @@ const runTests = (client: PartialCloudflare<{ aiGateway: { dynamicRouting: BaseD
     const response = await client.aiGateway.dynamicRouting.listDeployments('54442216', {
       account_id: '0d37909e38d3e99c29fa2cd343ac421a',
       gateway_id: '54442216',
+      page: 1,
+      per_page: 20,
     });
   });
 
@@ -268,6 +270,8 @@ const runTests = (client: PartialCloudflare<{ aiGateway: { dynamicRouting: BaseD
     const response = await client.aiGateway.dynamicRouting.listVersions('54442216', {
       account_id: '0d37909e38d3e99c29fa2cd343ac421a',
       gateway_id: '54442216',
+      page: 1,
+      per_page: 20,
     });
   });
 };

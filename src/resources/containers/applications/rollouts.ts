@@ -274,7 +274,7 @@ export namespace RolloutCreateResponse {
   export namespace Health {
     export interface Error {
       /**
-       * An event within a Placement or a Job.
+       * An event within a Placement.
        */
       event: Error.Event;
 
@@ -287,7 +287,7 @@ export namespace RolloutCreateResponse {
 
     export namespace Error {
       /**
-       * An event within a Placement or a Job.
+       * An event within a Placement.
        */
       export interface Event {
         id: string;

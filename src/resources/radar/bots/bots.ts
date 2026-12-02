@@ -126,9 +126,25 @@ export interface BotListResponse {
 export namespace BotListResponse {
   export interface Bot {
     /**
-     * The category of the bot.
+     * Who can operate the bot: DIRECT bots reach origins under their own identity,
+     * while INTERMEDIARY bots forward requests on behalf of another agent or a person.
+     */
+    accessLevel: string | null;
+
+    /**
+     * The categories of the bot.
+     */
+    categories: Array<string>;
+
+    /**
+     * @deprecated The category of the bot. Deprecated: use `categories`.
      */
     category: string;
+
+    /**
+     * How the bot uses the content it fetches (e.g., immediate, reference or full).
+     */
+    contentUse: string | null;
 
     /**
      * A summary for the bot (e.g., purpose).
@@ -166,14 +182,35 @@ export interface BotGetResponse {
 export namespace BotGetResponse {
   export interface Bot {
     /**
-     * The category of the bot.
+     * Who can operate the bot: DIRECT bots reach origins under their own identity,
+     * while INTERMEDIARY bots forward requests on behalf of another agent or a person.
+     */
+    accessLevel: string | null;
+
+    /**
+     * The categories of the bot.
+     */
+    categories: Array<string>;
+
+    /**
+     * @deprecated The category of the bot. Deprecated: use `categories`.
      */
     category: string;
+
+    /**
+     * How the bot uses the content it fetches (e.g., immediate, reference or full).
+     */
+    contentUse: string | null;
 
     /**
      * A summary for the bot (e.g., purpose).
      */
     description: string;
+
+    /**
+     * The link to the bot documentation.
+     */
+    documentationUrl: string | null;
 
     /**
      * @deprecated The kind of the bot.
@@ -191,9 +228,15 @@ export namespace BotGetResponse {
     operator: string;
 
     /**
-     * The link to the bot documentation.
+     * @deprecated The link to the bot documentation. Deprecated: use
+     * `documentationUrl`.
      */
     operatorUrl: string;
+
+    /**
+     * The link to the operator's website.
+     */
+    operatorWebsiteUrl: string | null;
 
     /**
      * A kebab-case identifier derived from the bot name.
@@ -633,25 +676,29 @@ export namespace BotTimeseriesGroupsResponse {
 
 export interface BotListParams {
   /**
-   * Filters results by bot category.
+   * Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+   * `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+   * categories that match only that exact category.
    */
   botCategory?:
+    | 'ACADEMIC_RESEARCH'
+    | 'ADVERTISING_AND_MARKETING'
+    | 'AI_ASSISTANT'
+    | 'AI_CRAWLER'
+    | 'COMMERCE'
+    | 'FEED_FETCHER'
+    | 'MONITORING_AND_ANALYTICS'
+    | 'OTHER'
+    | 'PAGE_PREVIEW'
     | 'SEARCH_ENGINE_CRAWLER'
     | 'SEARCH_ENGINE_OPTIMIZATION'
-    | 'MONITORING_AND_ANALYTICS'
-    | 'ADVERTISING_AND_MARKETING'
-    | 'SOCIAL_MEDIA_MARKETING'
-    | 'PAGE_PREVIEW'
-    | 'ACADEMIC_RESEARCH'
     | 'SECURITY'
     | 'ACCESSIBILITY'
-    | 'WEBHOOKS'
-    | 'FEED_FETCHER'
-    | 'AI_CRAWLER'
     | 'AGGREGATOR'
-    | 'AI_ASSISTANT'
     | 'AI_SEARCH'
-    | 'ARCHIVER';
+    | 'ARCHIVER'
+    | 'SOCIAL_MEDIA_MARKETING'
+    | 'WEBHOOKS';
 
   /**
    * Filters results by bot operator.
@@ -707,25 +754,29 @@ export interface BotSummaryParams {
   bot?: Array<string>;
 
   /**
-   * Filters results by bot category.
+   * Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+   * `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+   * categories that match only that exact category.
    */
   botCategory?: Array<
+    | 'ACADEMIC_RESEARCH'
+    | 'ADVERTISING_AND_MARKETING'
+    | 'AI_ASSISTANT'
+    | 'AI_CRAWLER'
+    | 'COMMERCE'
+    | 'FEED_FETCHER'
+    | 'MONITORING_AND_ANALYTICS'
+    | 'OTHER'
+    | 'PAGE_PREVIEW'
     | 'SEARCH_ENGINE_CRAWLER'
     | 'SEARCH_ENGINE_OPTIMIZATION'
-    | 'MONITORING_AND_ANALYTICS'
-    | 'ADVERTISING_AND_MARKETING'
-    | 'SOCIAL_MEDIA_MARKETING'
-    | 'PAGE_PREVIEW'
-    | 'ACADEMIC_RESEARCH'
     | 'SECURITY'
     | 'ACCESSIBILITY'
-    | 'WEBHOOKS'
-    | 'FEED_FETCHER'
-    | 'AI_CRAWLER'
     | 'AGGREGATOR'
-    | 'AI_ASSISTANT'
     | 'AI_SEARCH'
     | 'ARCHIVER'
+    | 'SOCIAL_MEDIA_MARKETING'
+    | 'WEBHOOKS'
   >;
 
   /**
@@ -835,25 +886,29 @@ export interface BotTimeseriesParams {
   bot?: Array<string>;
 
   /**
-   * Filters results by bot category.
+   * Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+   * `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+   * categories that match only that exact category.
    */
   botCategory?: Array<
+    | 'ACADEMIC_RESEARCH'
+    | 'ADVERTISING_AND_MARKETING'
+    | 'AI_ASSISTANT'
+    | 'AI_CRAWLER'
+    | 'COMMERCE'
+    | 'FEED_FETCHER'
+    | 'MONITORING_AND_ANALYTICS'
+    | 'OTHER'
+    | 'PAGE_PREVIEW'
     | 'SEARCH_ENGINE_CRAWLER'
     | 'SEARCH_ENGINE_OPTIMIZATION'
-    | 'MONITORING_AND_ANALYTICS'
-    | 'ADVERTISING_AND_MARKETING'
-    | 'SOCIAL_MEDIA_MARKETING'
-    | 'PAGE_PREVIEW'
-    | 'ACADEMIC_RESEARCH'
     | 'SECURITY'
     | 'ACCESSIBILITY'
-    | 'WEBHOOKS'
-    | 'FEED_FETCHER'
-    | 'AI_CRAWLER'
     | 'AGGREGATOR'
-    | 'AI_ASSISTANT'
     | 'AI_SEARCH'
     | 'ARCHIVER'
+    | 'SOCIAL_MEDIA_MARKETING'
+    | 'WEBHOOKS'
   >;
 
   /**
@@ -955,25 +1010,29 @@ export interface BotTimeseriesGroupsParams {
   bot?: Array<string>;
 
   /**
-   * Filters results by bot category.
+   * Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+   * `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+   * categories that match only that exact category.
    */
   botCategory?: Array<
+    | 'ACADEMIC_RESEARCH'
+    | 'ADVERTISING_AND_MARKETING'
+    | 'AI_ASSISTANT'
+    | 'AI_CRAWLER'
+    | 'COMMERCE'
+    | 'FEED_FETCHER'
+    | 'MONITORING_AND_ANALYTICS'
+    | 'OTHER'
+    | 'PAGE_PREVIEW'
     | 'SEARCH_ENGINE_CRAWLER'
     | 'SEARCH_ENGINE_OPTIMIZATION'
-    | 'MONITORING_AND_ANALYTICS'
-    | 'ADVERTISING_AND_MARKETING'
-    | 'SOCIAL_MEDIA_MARKETING'
-    | 'PAGE_PREVIEW'
-    | 'ACADEMIC_RESEARCH'
     | 'SECURITY'
     | 'ACCESSIBILITY'
-    | 'WEBHOOKS'
-    | 'FEED_FETCHER'
-    | 'AI_CRAWLER'
     | 'AGGREGATOR'
-    | 'AI_ASSISTANT'
     | 'AI_SEARCH'
     | 'ARCHIVER'
+    | 'SOCIAL_MEDIA_MARKETING'
+    | 'WEBHOOKS'
   >;
 
   /**

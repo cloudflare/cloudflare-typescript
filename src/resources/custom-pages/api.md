@@ -28,3 +28,13 @@ Methods:
 - <code title="get /{accounts_or_zones}/{account_or_zone_id}/custom_pages/assets">client.customPages.assets.<a href="./src/resources/custom-pages/assets.ts">list</a>({ ...params }) -> AssetListResponsesV4PagePaginationArray</code>
 - <code title="delete /{accounts_or_zones}/{account_or_zone_id}/custom_pages/assets/{asset_name}">client.customPages.assets.<a href="./src/resources/custom-pages/assets.ts">delete</a>(assetName, { ...params }) -> void</code>
 - <code title="get /{accounts_or_zones}/{account_or_zone_id}/custom_pages/assets/{asset_name}">client.customPages.assets.<a href="./src/resources/custom-pages/assets.ts">get</a>(assetName, { ...params }) -> AssetGetResponse</code>
+
+## PreviewTokens
+
+Types:
+
+- <code><a href="./src/resources/custom-pages/preview-tokens.ts">PreviewTokenCreateResponse</a></code>
+
+Methods:
+
+- <code title="post /{accounts_or_zones}/{account_or_zone_id}/custom_pages/preview_tokens">client.customPages.previewTokens.<a href="./src/resources/custom-pages/preview-tokens.ts">create</a>({ ...params }) -> PreviewTokenCreateResponse</code>

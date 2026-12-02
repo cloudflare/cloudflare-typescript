@@ -417,6 +417,11 @@ export interface InstanceCreateResponse {
    */
   score_threshold?: number;
 
+  /**
+   * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+   * ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+   * Read permission. The d1 database cannot be changed after creation.
+   */
   source?: string | null;
 
   source_params?: InstanceCreateResponse.SourceParams | null;
@@ -435,9 +440,10 @@ export interface InstanceCreateResponse {
   /**
    * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
    * web-crawler and existing R2 bucket names infer r2. A missing or blank source
-   * without a type uses managed upload-only storage.
+   * without a type uses managed upload-only storage. d1 is never inferred; it
+   * indexes the rows returned by source_params.d1.query.
    */
-  type?: 'r2' | 'web-crawler' | null;
+  type?: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceCreateResponse {
@@ -464,6 +470,17 @@ export namespace InstanceCreateResponse {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -602,6 +619,14 @@ export namespace InstanceCreateResponse {
 
   export interface SourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -625,6 +650,33 @@ export namespace InstanceCreateResponse {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -682,6 +734,14 @@ export namespace InstanceCreateResponse {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -823,6 +883,11 @@ export interface InstanceUpdateResponse {
    */
   score_threshold?: number;
 
+  /**
+   * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+   * ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+   * Read permission. The d1 database cannot be changed after creation.
+   */
   source?: string | null;
 
   source_params?: InstanceUpdateResponse.SourceParams | null;
@@ -841,9 +906,10 @@ export interface InstanceUpdateResponse {
   /**
    * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
    * web-crawler and existing R2 bucket names infer r2. A missing or blank source
-   * without a type uses managed upload-only storage.
+   * without a type uses managed upload-only storage. d1 is never inferred; it
+   * indexes the rows returned by source_params.d1.query.
    */
-  type?: 'r2' | 'web-crawler' | null;
+  type?: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceUpdateResponse {
@@ -870,6 +936,17 @@ export namespace InstanceUpdateResponse {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -1008,6 +1085,14 @@ export namespace InstanceUpdateResponse {
 
   export interface SourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -1031,6 +1116,33 @@ export namespace InstanceUpdateResponse {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -1088,6 +1200,14 @@ export namespace InstanceUpdateResponse {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -1210,21 +1330,35 @@ export interface InstanceListResponse {
 
   status: string;
 
+  /**
+   * @deprecated Deprecated and ignored during indexing and search; changing it still
+   * re-indexes existing files on the next sync. Use indexing_options.file_summary
+   * instead.
+   */
   summarization: boolean;
 
+  /**
+   * @deprecated Deprecated and ignored during indexing and search; changing it still
+   * re-indexes existing files on the next sync. Use indexing_options.file_summary
+   * instead.
+   */
   summarization_model: string | null;
 
   sync_interval: 900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400;
 
   system_prompt_ai_search: string | null;
 
+  /**
+   * @deprecated Deprecated and has no effect. Use indexing_options.file_summary
+   * instead.
+   */
   system_prompt_index_summarization: string | null;
 
   system_prompt_rewrite_query: string | null;
 
   token_id: string | null;
 
-  type: 'r2' | 'web-crawler' | null;
+  type: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceListResponse {
@@ -1243,6 +1377,17 @@ export namespace InstanceListResponse {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     keyword_tokenizer?: 'porter' | 'trigram';
 
     use_ocr?: boolean;
@@ -1343,6 +1488,11 @@ export namespace InstanceListResponse {
   }
 
   export interface SourceParams {
+    /**
+     * D1 source configuration of a d1 instance.
+     */
+    d1?: SourceParams.D1;
+
     exclude_items?: Array<string>;
 
     include_items?: Array<string>;
@@ -1357,6 +1507,32 @@ export namespace InstanceListResponse {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration of a d1 instance.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query?: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: string;
+
+      [k: string]: unknown;
+    }
+
     export interface WebCrawler {
       discover_options?: WebCrawler.DiscoverOptions;
 
@@ -1390,6 +1566,8 @@ export namespace InstanceListResponse {
       }
 
       export interface ParseOptions {
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         content_selector?: Array<ParseOptions.ContentSelector>;
 
         include_headers?: { [key: string]: string };
@@ -1510,6 +1688,11 @@ export interface InstanceDeleteResponse {
    */
   score_threshold?: number;
 
+  /**
+   * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+   * ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+   * Read permission. The d1 database cannot be changed after creation.
+   */
   source?: string | null;
 
   source_params?: InstanceDeleteResponse.SourceParams | null;
@@ -1528,9 +1711,10 @@ export interface InstanceDeleteResponse {
   /**
    * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
    * web-crawler and existing R2 bucket names infer r2. A missing or blank source
-   * without a type uses managed upload-only storage.
+   * without a type uses managed upload-only storage. d1 is never inferred; it
+   * indexes the rows returned by source_params.d1.query.
    */
-  type?: 'r2' | 'web-crawler' | null;
+  type?: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceDeleteResponse {
@@ -1557,6 +1741,17 @@ export namespace InstanceDeleteResponse {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -1695,6 +1890,14 @@ export namespace InstanceDeleteResponse {
 
   export interface SourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -1718,6 +1921,33 @@ export namespace InstanceDeleteResponse {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -1775,6 +2005,14 @@ export namespace InstanceDeleteResponse {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -2050,6 +2288,11 @@ export interface InstanceReadResponse {
    */
   score_threshold?: number;
 
+  /**
+   * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+   * ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+   * Read permission. The d1 database cannot be changed after creation.
+   */
   source?: string | null;
 
   source_params?: InstanceReadResponse.SourceParams | null;
@@ -2068,9 +2311,10 @@ export interface InstanceReadResponse {
   /**
    * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
    * web-crawler and existing R2 bucket names infer r2. A missing or blank source
-   * without a type uses managed upload-only storage.
+   * without a type uses managed upload-only storage. d1 is never inferred; it
+   * indexes the rows returned by source_params.d1.query.
    */
-  type?: 'r2' | 'web-crawler' | null;
+  type?: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceReadResponse {
@@ -2097,6 +2341,17 @@ export namespace InstanceReadResponse {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -2235,6 +2490,14 @@ export namespace InstanceReadResponse {
 
   export interface SourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -2258,6 +2521,33 @@ export namespace InstanceReadResponse {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -2315,6 +2605,14 @@ export namespace InstanceReadResponse {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -2640,7 +2938,10 @@ export interface InstanceCreateParams {
   score_threshold?: number;
 
   /**
-   * Body param
+   * Body param: The R2 bucket name for r2, the website URL for web-crawler, or the
+   * D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the
+   * token needs D1 Read permission. The d1 database cannot be changed after
+   * creation.
    */
   source?: string | null;
 
@@ -2664,9 +2965,10 @@ export interface InstanceCreateParams {
   /**
    * Body param: Source type. When omitted or null with a non-blank source, HTTP(S)
    * URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank
-   * source without a type uses managed upload-only storage.
+   * source without a type uses managed upload-only storage. d1 is never inferred; it
+   * indexes the rows returned by source_params.d1.query.
    */
-  type?: 'r2' | 'web-crawler' | null;
+  type?: 'r2' | 'web-crawler' | 'd1' | null;
 }
 
 export namespace InstanceCreateParams {
@@ -2693,6 +2995,17 @@ export namespace InstanceCreateParams {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -2831,6 +3144,14 @@ export namespace InstanceCreateParams {
 
   export interface SourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -2854,6 +3175,33 @@ export namespace InstanceCreateParams {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for
+     * other types. For d1, include_items and exclude_items match each row's item key,
+     * `<id>.md`; a submitted source_params replaces both lists (an omitted list is
+     * cleared), so omit source_params to keep them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored.
+       */
+      query: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -2911,6 +3259,14 @@ export namespace InstanceCreateParams {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -3094,7 +3450,10 @@ export interface InstanceUpdateParams {
   score_threshold?: number;
 
   /**
-   * Body param
+   * Body param: The R2 bucket name for r2, the website URL for web-crawler, or the
+   * D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the
+   * token needs D1 Read permission. The d1 database cannot be changed after
+   * creation.
    */
   source?: string | null;
 
@@ -3104,12 +3463,16 @@ export interface InstanceUpdateParams {
   source_params?: InstanceUpdateParams.SourceParams | null;
 
   /**
-   * Body param
+   * @deprecated Body param: Deprecated and ignored during indexing and search;
+   * changing it still re-indexes existing files on the next sync. Use
+   * indexing_options.file_summary instead.
    */
   summarization?: boolean;
 
   /**
-   * Body param
+   * @deprecated Body param: Deprecated and ignored during indexing and search;
+   * changing it still re-indexes existing files on the next sync. Use
+   * indexing_options.file_summary instead.
    */
   summarization_model?: string | null;
 
@@ -3126,7 +3489,8 @@ export interface InstanceUpdateParams {
   system_prompt_ai_search?: string | null;
 
   /**
-   * Body param
+   * @deprecated Body param: Deprecated and has no effect. Use
+   * indexing_options.file_summary instead.
    */
   system_prompt_index_summarization?: string | null;
 
@@ -3165,6 +3529,17 @@ export namespace InstanceUpdateParams {
   }
 
   export interface IndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text
+     * files and media transcripts of at least three chunks. The summary and keywords
+     * are stored as the item's context metadata (a context you set is kept), and the
+     * topics are added to chunk context headers where they fit. Best effort: a file
+     * whose summary fails is indexed without one. The model calls are billed to your
+     * account through the instance's AI Gateway. Changing this triggers a full
+     * re-index. Defaults to false.
+     */
+    file_summary?: boolean;
+
     /**
      * Tokenizer used for keyword search indexing. porter provides word-level
      * tokenization with Porter stemming (good for natural language queries). trigram
@@ -3303,6 +3678,15 @@ export namespace InstanceUpdateParams {
 
   export interface SourceParams {
     /**
+     * D1 source configuration of a d1 instance; ignored for other types. An omitted
+     * d1, query, or template keeps its stored value. For d1, include_items and
+     * exclude_items match each row's item key, `<id>.md`; a submitted source_params
+     * replaces both lists (an omitted list is cleared), so omit source_params to keep
+     * them.
+     */
+    d1?: SourceParams.D1;
+
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: \* matches within
      * a path segment, ** matches across path segments (e.g., /admin/** matches
      * /admin/users and /admin/settings/advanced). Most accounts have a limit of 10
@@ -3326,6 +3710,35 @@ export namespace InstanceUpdateParams {
   }
 
   export namespace SourceParams {
+    /**
+     * D1 source configuration of a d1 instance; ignored for other types. An omitted
+     * d1, query, or template keeps its stored value. For d1, include_items and
+     * exclude_items match each row's item key, `<id>.md`; a submitted source_params
+     * replaces both lists (an omitted list is cleared), so omit source_params to keep
+     * them.
+     */
+    export interface D1 {
+      /**
+       * Read-only SELECT query run against the D1 database. It must return an `id`
+       * column that uniquely identifies each row. Columns named `title` and `content`
+       * set the document title and body, and up to 5 `meta_*` columns become filterable
+       * custom metadata; any other column is indexed as a labelled field. Every sync
+       * reads the full result, up to 100,000 rows, with the instance's token, and those
+       * reads count against your D1 usage. Leading and trailing whitespace is trimmed
+       * before the query is stored. Omit to keep the stored query.
+       */
+      query?: string;
+
+      /**
+       * How each row is rendered into the indexed document: labelled renders the title,
+       * the labelled fields, then the content; content_only renders the title and
+       * content (labelled fields only when there is no content); key_value renders every
+       * column as name: value; json renders every column as a JSON object. Omit to keep
+       * the stored template.
+       */
+      template?: 'labelled' | 'content_only' | 'key_value' | 'json';
+    }
+
     export interface WebCrawler {
       /**
        * Options for parse_type 'discover', where Browser Run discovers URLs through link
@@ -3383,6 +3796,14 @@ export namespace InstanceUpdateParams {
       }
 
       export interface ParseOptions {
+        /**
+         * Page load event Browser Rendering waits for before capturing content. Defaults
+         * to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that
+         * keep network connections open and never reach network idle. Ignored when
+         * `use_browser_rendering` is false.
+         */
+        browser_rendering_wait_until?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+
         /**
          * List of path-to-selector mappings for extracting specific content from crawled
          * pages. Each entry pairs a URL glob pattern with a CSS selector. The first
@@ -3591,6 +4012,10 @@ export namespace InstanceChatCompletionsParams {
     export interface Reranking {
       enabled?: boolean;
 
+      /**
+       * Minimum reranker relevance score a chunk must reach to be returned. When
+       * omitted, falls back to the instance-level score_threshold, then to 0.4.
+       */
       match_threshold?: number;
 
       model?: string;
@@ -3757,6 +4182,10 @@ export namespace InstanceSearchParams {
     export interface Reranking {
       enabled?: boolean;
 
+      /**
+       * Minimum reranker relevance score a chunk must reach to be returned. When
+       * omitted, falls back to the instance-level score_threshold, then to 0.4.
+       */
       match_threshold?: number;
 
       model?: string;

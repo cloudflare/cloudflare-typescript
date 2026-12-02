@@ -46,7 +46,7 @@ const runTests = (
     const response = await client.zeroTrust.access.logs.jitRequests.list({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       page: 0,
-      per_page: 1000,
+      per_page: 1,
       search: 'search',
       since: '2019-12-27T18:11:19.117Z',
       status: 'PENDING',

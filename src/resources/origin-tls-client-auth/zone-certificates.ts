@@ -2,7 +2,7 @@
 
 import { APIResource } from '../../core/resource';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -60,12 +60,12 @@ export class BaseZoneCertificates extends APIResource {
   list(
     params: ZoneCertificateListParams,
     options?: RequestOptions,
-  ): PagePromise<ZoneCertificateListResponsesSinglePage, ZoneCertificateListResponse> {
-    const { zone_id } = params;
+  ): PagePromise<ZoneCertificateListResponsesV4PagePaginationArray, ZoneCertificateListResponse> {
+    const { zone_id, ...query } = params;
     return this._client.getAPIList(
       path`/zones/${zone_id}/origin_tls_client_auth`,
-      SinglePage<ZoneCertificateListResponse>,
-      options,
+      V4PagePaginationArray<ZoneCertificateListResponse>,
+      { query, ...options },
     );
   }
 
@@ -124,7 +124,8 @@ export class BaseZoneCertificates extends APIResource {
 }
 export class ZoneCertificates extends BaseZoneCertificates {}
 
-export type ZoneCertificateListResponsesSinglePage = SinglePage<ZoneCertificateListResponse>;
+export type ZoneCertificateListResponsesV4PagePaginationArray =
+  V4PagePaginationArray<ZoneCertificateListResponse>;
 
 export interface ZoneAuthenticatedOriginPull {
   /**
@@ -275,11 +276,24 @@ export interface ZoneCertificateCreateParams {
   private_key: string;
 }
 
-export interface ZoneCertificateListParams {
+export interface ZoneCertificateListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
+
+  /**
+   * Query param: Alias for per_page. Defaults to 50 when neither per_page nor limit
+   * is provided. Takes precedence over per_page. Values above 1000 are capped
+   * at 1000.
+   */
+  limit?: number;
+
+  /**
+   * Query param: Number of results to skip. Defaults to 0. Takes precedence over
+   * page, including when offset is 0.
+   */
+  offset?: number;
 }
 
 export interface ZoneCertificateDeleteParams {
@@ -303,7 +317,7 @@ export declare namespace ZoneCertificates {
     type ZoneCertificateListResponse as ZoneCertificateListResponse,
     type ZoneCertificateDeleteResponse as ZoneCertificateDeleteResponse,
     type ZoneCertificateGetResponse as ZoneCertificateGetResponse,
-    type ZoneCertificateListResponsesSinglePage as ZoneCertificateListResponsesSinglePage,
+    type ZoneCertificateListResponsesV4PagePaginationArray as ZoneCertificateListResponsesV4PagePaginationArray,
     type ZoneCertificateCreateParams as ZoneCertificateCreateParams,
     type ZoneCertificateListParams as ZoneCertificateListParams,
     type ZoneCertificateDeleteParams as ZoneCertificateDeleteParams,
