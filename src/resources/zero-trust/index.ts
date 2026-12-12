@@ -67,6 +67,17 @@ export {
   type OrganizationListParams,
   type OrganizationRevokeUsersParams,
 } from './organizations/index';
+export {
+  Regions,
+  BaseRegions,
+  type AccountRegion,
+  type ActiveAccountRegion,
+  type RegionUpdateParams,
+  type RegionListParams,
+  type RegionDeleteParams,
+  type RegionGetParams,
+  type AccountRegionsSinglePage,
+} from './regions';
 export { ResourceLibrary, BaseResourceLibrary } from './resource-library/index';
 export {
   RiskScoring,

@@ -51,6 +51,34 @@ import {
   TelemetryValuesResponse,
   TelemetryValuesResponsesSinglePage,
 } from './telemetry';
+import * as AgentsAPI from './agents/agents';
+import { Agents, BaseAgents } from './agents/agents';
+import * as IssuesAPI from './issues/issues';
+import {
+  BaseIssues,
+  IssueAddParams,
+  IssueAddResponse,
+  IssueGetParams,
+  IssueGetResponse,
+  IssueGroupParams,
+  IssueGroupResponse,
+  IssueListParams,
+  IssueListResponse,
+  IssueListResponsesSinglePage,
+  IssueNotifyParams,
+  IssueNotifyResponse,
+  IssueOccurrencesParams,
+  IssueOccurrencesResponse,
+  IssueRemoveParams,
+  IssueRemoveResponse,
+  IssueSummaryParams,
+  IssueSummaryResponse,
+  IssueUngroupParams,
+  IssueUngroupResponse,
+  IssueUpdateParams,
+  IssueUpdateResponse,
+  Issues,
+} from './issues/issues';
 
 export class BaseObservability extends APIResource {
   static override readonly _key: readonly ['workers', 'observability'] = Object.freeze([
@@ -60,6 +88,8 @@ export class BaseObservability extends APIResource {
 }
 export class Observability extends BaseObservability {
   telemetry: TelemetryAPI.Telemetry = new TelemetryAPI.Telemetry(this._client);
+  agents: AgentsAPI.Agents = new AgentsAPI.Agents(this._client);
+  issues: IssuesAPI.Issues = new IssuesAPI.Issues(this._client);
   destinations: DestinationsAPI.Destinations = new DestinationsAPI.Destinations(this._client);
   queries: QueriesAPI.Queries = new QueriesAPI.Queries(this._client);
   sharedQueries: SharedQueriesAPI.SharedQueries = new SharedQueriesAPI.SharedQueries(this._client);
@@ -67,6 +97,10 @@ export class Observability extends BaseObservability {
 
 Observability.Telemetry = Telemetry;
 Observability.BaseTelemetry = BaseTelemetry;
+Observability.Agents = Agents;
+Observability.BaseAgents = BaseAgents;
+Observability.Issues = Issues;
+Observability.BaseIssues = BaseIssues;
 Observability.Destinations = Destinations;
 Observability.BaseDestinations = BaseDestinations;
 Observability.Queries = Queries;
@@ -90,6 +124,34 @@ export declare namespace Observability {
     type TelemetryLiveTailHeartbeatParams as TelemetryLiveTailHeartbeatParams,
     type TelemetryQueryParams as TelemetryQueryParams,
     type TelemetryValuesParams as TelemetryValuesParams,
+  };
+
+  export { Agents as Agents, BaseAgents as BaseAgents };
+
+  export {
+    Issues as Issues,
+    BaseIssues as BaseIssues,
+    type IssueUpdateResponse as IssueUpdateResponse,
+    type IssueListResponse as IssueListResponse,
+    type IssueAddResponse as IssueAddResponse,
+    type IssueGetResponse as IssueGetResponse,
+    type IssueGroupResponse as IssueGroupResponse,
+    type IssueNotifyResponse as IssueNotifyResponse,
+    type IssueOccurrencesResponse as IssueOccurrencesResponse,
+    type IssueRemoveResponse as IssueRemoveResponse,
+    type IssueSummaryResponse as IssueSummaryResponse,
+    type IssueUngroupResponse as IssueUngroupResponse,
+    type IssueListResponsesSinglePage as IssueListResponsesSinglePage,
+    type IssueUpdateParams as IssueUpdateParams,
+    type IssueListParams as IssueListParams,
+    type IssueAddParams as IssueAddParams,
+    type IssueGetParams as IssueGetParams,
+    type IssueGroupParams as IssueGroupParams,
+    type IssueNotifyParams as IssueNotifyParams,
+    type IssueOccurrencesParams as IssueOccurrencesParams,
+    type IssueRemoveParams as IssueRemoveParams,
+    type IssueSummaryParams as IssueSummaryParams,
+    type IssueUngroupParams as IssueUngroupParams,
   };
 
   export {

@@ -100,6 +100,18 @@ Methods:
 - <code title="delete /accounts/{account_id}/browser-rendering/crawl/{job_id}">client.browserRendering.crawl.<a href="./src/resources/browser-rendering/crawl.ts">delete</a>(jobID, { ...params }) -> CrawlDeleteResponse</code>
 - <code title="get /accounts/{account_id}/browser-rendering/crawl/{job_id}">client.browserRendering.crawl.<a href="./src/resources/browser-rendering/crawl.ts">get</a>(jobID, { ...params }) -> CrawlGetResponse</code>
 
+## Script
+
+Types:
+
+- <code><a href="./src/resources/browser-rendering/script.ts">ScriptCreateResponse</a></code>
+- <code><a href="./src/resources/browser-rendering/script.ts">ScriptExecuteResponse</a></code>
+
+Methods:
+
+- <code title="post /accounts/{account_id}/browser-rendering/script">client.browserRendering.script.<a href="./src/resources/browser-rendering/script.ts">create</a>({ ...params }) -> ScriptCreateResponse</code>
+- <code title="post /accounts/{account_id}/browser-rendering/script/{session_id}">client.browserRendering.script.<a href="./src/resources/browser-rendering/script.ts">execute</a>(sessionID, { ...params }) -> ScriptExecuteResponse</code>
+
 ## Devtools
 
 ### Session

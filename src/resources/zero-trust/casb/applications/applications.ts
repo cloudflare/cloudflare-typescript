@@ -80,12 +80,12 @@ export class BaseApplications extends APIResource {
     params: ApplicationGetParams,
     options?: RequestOptions,
   ): APIPromise<ApplicationGetResponse> {
-    const { account_id } = params;
+    const { account_id, ...query } = params;
     return (
-      this._client.get(
-        path`/accounts/${account_id}/one/applications/${applicationID}`,
-        options,
-      ) as APIPromise<{ result: ApplicationGetResponse }>
+      this._client.get(path`/accounts/${account_id}/one/applications/${applicationID}`, {
+        query,
+        ...options,
+      }) as APIPromise<{ result: ApplicationGetResponse }>
     )._thenUnwrap((obj) => obj.result);
   }
 }
@@ -466,9 +466,12 @@ export interface ApplicationListParams {
   account_id: string;
 
   /**
-   * Query param: Filter by supported environment (standard, fedramp).
+   * Query param: Environment to request (standard, fedramp). The result follows the
+   * account's FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP
+   * applications and other accounts receive standard applications. Any other
+   * non-empty value returns 400.
    */
-  environment?: string;
+  environment?: 'fedramp' | 'standard';
 
   /**
    * Query param: A page number within the paginated result set.
@@ -483,9 +486,17 @@ export interface ApplicationListParams {
 
 export interface ApplicationGetParams {
   /**
-   * Cloudflare account identifier.
+   * Path param: Cloudflare account identifier.
    */
   account_id: string;
+
+  /**
+   * Query param: Environment to request (standard, fedramp). The result follows the
+   * account's FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP
+   * applications and other accounts receive standard applications. Any other
+   * non-empty value returns 400.
+   */
+  environment?: 'fedramp' | 'standard';
 }
 
 Applications.AuthMethods = AuthMethods;

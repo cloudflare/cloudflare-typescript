@@ -55,6 +55,8 @@ const runTests = (client: PartialCloudflare<{ resourceTagging: { zoneTags: BaseZ
   test('delete: only required params', async () => {
     const responsePromise = client.resourceTagging.zoneTags.delete({
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_type: 'zone',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -68,6 +70,9 @@ const runTests = (client: PartialCloudflare<{ resourceTagging: { zoneTags: BaseZ
   test('delete: required and optional params', async () => {
     const response = await client.resourceTagging.zoneTags.delete({
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_type: 'zone',
+      access_application_id: 'f174e90a-fafe-4643-bbbc-4a0ed4fc8415',
       'If-Match': '"v1:RBNvo1WzZ4oRRq0W9-hkng"',
     });
   });

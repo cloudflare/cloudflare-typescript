@@ -68,7 +68,8 @@ export class BaseActiveSession extends APIResource {
   }
 
   /**
-   * Kicks all participants from an active session for the given meeting ID.
+   * Kicks all participants from an active session for the given meeting ID and ends
+   * the session. Participants in connected breakout rooms are kicked as well.
    *
    * @example
    * ```ts
@@ -95,8 +96,8 @@ export class BaseActiveSession extends APIResource {
   }
 
   /**
-   * Kicks one or more participants from an active session using user ID or custom
-   * participant ID.
+   * Kicks one or more participants from an active session using their participant
+   * IDs. Every connection of each participant is removed from the session.
    *
    * @example
    * ```ts
@@ -106,6 +107,9 @@ export class BaseActiveSession extends APIResource {
    *     {
    *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
    *       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+   *       participant_ids: [
+   *         '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *       ],
    *     },
    *   );
    * ```
@@ -118,6 +122,63 @@ export class BaseActiveSession extends APIResource {
     const { account_id, app_id, ...body } = params;
     return this._client.post(
       path`/accounts/${account_id}/realtime/kit/${app_id}/meetings/${meetingID}/active-session/kick`,
+      { body, ...options },
+    );
+  }
+
+  /**
+   * Mutes the microphone of all participants of an active session for the given
+   * meeting ID.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.activeSession.muteAllParticipants(
+   *     'meeting_id',
+   *     {
+   *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+   *     },
+   *   );
+   * ```
+   */
+  muteAllParticipants(
+    meetingID: string,
+    params: ActiveSessionMuteAllParticipantsParams,
+    options?: RequestOptions,
+  ): APIPromise<ActiveSessionMuteAllParticipantsResponse> {
+    const { account_id, app_id, ...body } = params;
+    return this._client.post(
+      path`/accounts/${account_id}/realtime/kit/${app_id}/meetings/${meetingID}/active-session/mute-all`,
+      { body, ...options },
+    );
+  }
+
+  /**
+   * Mutes the microphone of one or more participants of an active session using
+   * their participant IDs.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.activeSession.muteParticipants(
+   *     'meeting_id',
+   *     {
+   *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+   *       participant_ids: ['string'],
+   *     },
+   *   );
+   * ```
+   */
+  muteParticipants(
+    meetingID: string,
+    params: ActiveSessionMuteParticipantsParams,
+    options?: RequestOptions,
+  ): APIPromise<ActiveSessionMuteParticipantsResponse> {
+    const { account_id, app_id, ...body } = params;
+    return this._client.post(
+      path`/accounts/${account_id}/realtime/kit/${app_id}/meetings/${meetingID}/active-session/mute`,
       { body, ...options },
     );
   }
@@ -261,7 +322,7 @@ export namespace ActiveSessionGetActiveSessionResponse {
     /**
      * timestamp when session ended
      */
-    ended_at?: string;
+    ended_at?: string | null;
   }
 }
 
@@ -273,8 +334,11 @@ export interface ActiveSessionKickAllParticipantsResponse {
 
 export namespace ActiveSessionKickAllParticipantsResponse {
   export interface Data {
-    action?: string;
+    action?: 'kick-all';
 
+    /**
+     * Number of connections (peers) that were in the session when it was ended.
+     */
     kicked_participants_count?: number;
   }
 }
@@ -287,36 +351,64 @@ export interface ActiveSessionKickParticipantsResponse {
 
 export namespace ActiveSessionKickParticipantsResponse {
   export interface Data {
-    action?: string;
+    action?: 'kick';
 
+    /**
+     * Participants the kick was requested for.
+     */
     participants?: Array<Data.Participant>;
   }
 
   export namespace Data {
     export interface Participant {
       /**
-       * ID of the session participant
+       * ID of the participant
        */
       id: string;
+    }
+  }
+}
 
-      created_at: string;
+export interface ActiveSessionMuteAllParticipantsResponse {
+  data?: ActiveSessionMuteAllParticipantsResponse.Data;
 
-      updated_at: string;
+  success?: boolean;
+}
 
+export namespace ActiveSessionMuteAllParticipantsResponse {
+  export interface Data {
+    action?: 'mute-all';
+
+    /**
+     * Number of connections (peers) whose microphone was unmuted and has been muted by
+     * this request.
+     */
+    muted_participants_count?: number;
+  }
+}
+
+export interface ActiveSessionMuteParticipantsResponse {
+  data?: ActiveSessionMuteParticipantsResponse.Data;
+
+  success?: boolean;
+}
+
+export namespace ActiveSessionMuteParticipantsResponse {
+  export interface Data {
+    action?: 'mute';
+
+    /**
+     * Participants the mute was requested for.
+     */
+    participants?: Array<Data.Participant>;
+  }
+
+  export namespace Data {
+    export interface Participant {
       /**
-       * Email of the session participant.
+       * ID of the participant
        */
-      email?: string;
-
-      /**
-       * Name of the session participant.
-       */
-      name?: string;
-
-      /**
-       * A URL pointing to a picture of the participant.
-       */
-      picture?: string;
+      id: string;
     }
   }
 }
@@ -389,14 +481,46 @@ export interface ActiveSessionKickParticipantsParams {
   app_id: string;
 
   /**
-   * Body param
+   * Body param: IDs of the participants to kick, as returned when the participants
+   * were added to the meeting.
    */
-  custom_participant_ids?: Array<string>;
+  participant_ids: Array<string>;
+}
+
+export interface ActiveSessionMuteAllParticipantsParams {
+  /**
+   * Path param: The account identifier tag.
+   */
+  account_id: string;
 
   /**
-   * Body param
+   * Path param: The app identifier tag.
    */
-  participant_ids?: Array<string>;
+  app_id: string;
+
+  /**
+   * @deprecated Body param: This field is ignored. Muted participants can unmute
+   * themselves if their preset allows them to produce audio.
+   */
+  allow_unmute?: boolean;
+}
+
+export interface ActiveSessionMuteParticipantsParams {
+  /**
+   * Path param: The account identifier tag.
+   */
+  account_id: string;
+
+  /**
+   * Path param: The app identifier tag.
+   */
+  app_id: string;
+
+  /**
+   * Body param: IDs of the participants to mute, as returned when the participants
+   * were added to the meeting.
+   */
+  participant_ids: Array<string>;
 }
 
 export declare namespace ActiveSession {
@@ -405,9 +529,13 @@ export declare namespace ActiveSession {
     type ActiveSessionGetActiveSessionResponse as ActiveSessionGetActiveSessionResponse,
     type ActiveSessionKickAllParticipantsResponse as ActiveSessionKickAllParticipantsResponse,
     type ActiveSessionKickParticipantsResponse as ActiveSessionKickParticipantsResponse,
+    type ActiveSessionMuteAllParticipantsResponse as ActiveSessionMuteAllParticipantsResponse,
+    type ActiveSessionMuteParticipantsResponse as ActiveSessionMuteParticipantsResponse,
     type ActiveSessionCreatePollParams as ActiveSessionCreatePollParams,
     type ActiveSessionGetActiveSessionParams as ActiveSessionGetActiveSessionParams,
     type ActiveSessionKickAllParticipantsParams as ActiveSessionKickAllParticipantsParams,
     type ActiveSessionKickParticipantsParams as ActiveSessionKickParticipantsParams,
+    type ActiveSessionMuteAllParticipantsParams as ActiveSessionMuteAllParticipantsParams,
+    type ActiveSessionMuteParticipantsParams as ActiveSessionMuteParticipantsParams,
   };
 }

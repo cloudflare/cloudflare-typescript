@@ -16,7 +16,8 @@ export class BaseDirectUpload extends APIResource {
 
   /**
    * Creates a direct upload endpoint that allows an end-user to upload a video
-   * without an API key.
+   * without an API key. `encodingMode` is fixed when the upload URL is created and
+   * cannot be changed when the generated URL is used.
    *
    * @example
    * ```ts
@@ -90,6 +91,13 @@ export interface DirectUploadCreateParams {
    * Body param: A user-defined identifier for the media creator.
    */
   creator?: string;
+
+  /**
+   * Body param: Specifies whether to generate a preview rendition before the
+   * standard encoding ladder. `default` generates only the standard encoding ladder.
+   * `previewFirst` generates a preview rendition first.
+   */
+  encodingMode?: 'default' | 'previewFirst';
 
   /**
    * Body param: The date and time after upload when videos will not be accepted.

@@ -30,7 +30,7 @@ const runTests = (client: PartialCloudflare<{ registrar: { registrations: BaseRe
   test('create: only required params', async () => {
     const responsePromise = client.registrar.registrations.create({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
-      domain_name: 'my-brand-example.io',
+      domain_name: 'my-brand-example.ca',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -44,45 +44,13 @@ const runTests = (client: PartialCloudflare<{ registrar: { registrations: BaseRe
   test('create: required and optional params', async () => {
     const response = await client.registrar.registrations.create({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
-      domain_name: 'my-brand-example.io',
+      domain_name: 'my-brand-example.ca',
       acknowledgements: { fees: 'bar' },
       auto_renew: false,
-      contact_extensions: { application_purpose: 'bar', nexus_category: 'bar' },
+      contact_extensions: { ca_legal_type: 'bar' },
       contacts: {
         administrator: {
-          email: 'katherine@example.io',
-          phone: '+1.5555550102',
-          postal_info: {
-            address: {
-              city: 'San Francisco',
-              country_code: 'US',
-              postal_code: '94103',
-              state: 'CA',
-              street: '789 Mission St',
-            },
-            name: 'Katherine Johnson',
-            organization: 'Example Admin Inc',
-          },
-          fax: '+1.5555555555',
-        },
-        billing: {
-          email: 'dorothy@example.io',
-          phone: '+1.5555550103',
-          postal_info: {
-            address: {
-              city: 'San Francisco',
-              country_code: 'US',
-              postal_code: '94105',
-              state: 'CA',
-              street: '101 Howard St',
-            },
-            name: 'Dorothy Vaughan',
-            organization: 'Example Billing Inc',
-          },
-          fax: '+1.5555555555',
-        },
-        registrant: {
-          email: 'ada@example.io',
+          email: 'ada@example.com',
           phone: '+1.5555555555',
           postal_info: {
             address: {
@@ -97,19 +65,51 @@ const runTests = (client: PartialCloudflare<{ registrar: { registrations: BaseRe
           },
           fax: '+1.5555555555',
         },
-        technical: {
-          email: 'grace@example.io',
-          phone: '+1.5555550101',
+        billing: {
+          email: 'ada@example.com',
+          phone: '+1.5555555555',
           postal_info: {
             address: {
-              city: 'San Francisco',
+              city: 'Austin',
               country_code: 'US',
-              postal_code: '94105',
-              state: 'CA',
-              street: '456 Market St',
+              postal_code: '78701',
+              state: 'TX',
+              street: '123 Main St',
             },
-            name: 'Grace Hopper',
-            organization: 'Example Technical Inc',
+            name: 'Ada Lovelace',
+            organization: 'Example Inc',
+          },
+          fax: '+1.5555555555',
+        },
+        registrant: {
+          email: 'ada@example.ca',
+          phone: '+1.6135550100',
+          postal_info: {
+            address: {
+              city: 'Ottawa',
+              country_code: 'CA',
+              postal_code: 'K1A 0B1',
+              state: 'ON',
+              street: '123 Queen St',
+            },
+            name: 'Ada Lovelace',
+            organization: 'Example Canada Inc',
+          },
+          fax: '+1.5555555555',
+        },
+        technical: {
+          email: 'ada@example.com',
+          phone: '+1.5555555555',
+          postal_info: {
+            address: {
+              city: 'Austin',
+              country_code: 'US',
+              postal_code: '78701',
+              state: 'TX',
+              street: '123 Main St',
+            },
+            name: 'Ada Lovelace',
+            organization: 'Example Inc',
           },
           fax: '+1.5555555555',
         },

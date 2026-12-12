@@ -186,6 +186,12 @@ export interface FeedCreateResponse {
 
   subscribed_at: string | null;
 
+  /**
+   * When enabled, new articles from this feed are tagged automatically by AI.
+   * Changes apply to articles processed afterwards.
+   */
+  tagging_enabled: boolean;
+
   title: string | null;
 
   updated_at: string;
@@ -259,6 +265,12 @@ export namespace FeedListResponse {
 
     subscribed_at: string | null;
 
+    /**
+     * When enabled, new articles from this feed are tagged automatically by AI.
+     * Changes apply to articles processed afterwards.
+     */
+    tagging_enabled: boolean;
+
     title: string | null;
 
     updated_at: string;
@@ -307,6 +319,12 @@ export interface FeedDeleteResponse {
 
   subscribed_at: string | null;
 
+  /**
+   * When enabled, new articles from this feed are tagged automatically by AI.
+   * Changes apply to articles processed afterwards.
+   */
+  tagging_enabled: boolean;
+
   title: string | null;
 
   updated_at: string;
@@ -353,6 +371,12 @@ export interface FeedEditResponse {
   status: string;
 
   subscribed_at: string | null;
+
+  /**
+   * When enabled, new articles from this feed are tagged automatically by AI.
+   * Changes apply to articles processed afterwards.
+   */
+  tagging_enabled: boolean;
 
   title: string | null;
 
@@ -424,6 +448,12 @@ export interface FeedCreateParams {
    * Body param: Polling interval in seconds (60-86400). Default 300s (5 minutes).
    */
   poll_interval_s?: number;
+
+  /**
+   * Body param: When enabled, new articles from this feed are tagged automatically
+   * by AI. Changes apply to articles processed afterwards. Default false.
+   */
+  tagging_enabled?: boolean;
 
   /**
    * Body param: Override the feed's title. Null clears it; omit to keep existing or
@@ -522,6 +552,13 @@ export interface FeedEditParams {
    * value.
    */
   poll_interval_s?: number;
+
+  /**
+   * Body param: When enabled, new articles from this feed are tagged automatically
+   * by AI. Changes apply to articles processed afterwards. Omit to keep current
+   * value.
+   */
+  tagging_enabled?: boolean;
 
   /**
    * Body param: Override the feed's title. Null clears it; omit to keep existing or

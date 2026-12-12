@@ -117,6 +117,11 @@ const runTests = (client: PartialCloudflare<{ workers: { scripts: BaseScripts } 
         },
         observability: {
           enabled: true,
+          agents: {
+            enabled: true,
+            head_sampling_rate: 0.1,
+            persist: true,
+          },
           head_sampling_rate: 0.1,
           issues: { enabled: true },
           logs: {

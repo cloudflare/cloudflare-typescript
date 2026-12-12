@@ -54,7 +54,7 @@ const runTests = (
       min_affliction_date: '2019-12-27T18:11:19.117Z',
       order: 'affliction_date',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       remediation_statuses: ['none'],
       search: 'search',
     });

@@ -149,6 +149,12 @@ export interface SettingsPolicy {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+   * interface. (Windows only). NetBT is disabled by default for security reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Whether the policy will be applied to matching devices.
    */
   enabled?: boolean;

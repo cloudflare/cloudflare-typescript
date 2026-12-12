@@ -47,7 +47,7 @@ const runTests = (
     const response = await client.cloudforceOne.threatSignals.search.search({
       account_id: 'account_id',
       query: 'x',
-      feed_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      feed_id: ['550e8400-e29b-41d4-a716-446655440000'],
       max_results: '',
     });
   });

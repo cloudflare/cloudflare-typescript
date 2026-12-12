@@ -98,7 +98,7 @@ const runTests = (client: PartialCloudflare<{ abuseReports: BaseAbuseReports }>)
       mitigation_status: 'pending',
       page: 0,
       pending_notice: true,
-      per_page: 0,
+      per_page: 1,
       search: 'search',
       sort: 'sort',
       status: 'accepted',

@@ -28,7 +28,7 @@ const parentPartialClient = createClient({
 
 const runTests = (client: PartialCloudflare<{ radar: { attacks: { layer7: BaseLayer7 } } }>) => {
   test('summaryV2', async () => {
-    const responsePromise = client.radar.attacks.layer7.summaryV2('HTTP_METHOD');
+    const responsePromise = client.radar.attacks.layer7.summaryV2('AS_CATEGORY');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -42,8 +42,9 @@ const runTests = (client: PartialCloudflare<{ radar: { attacks: { layer7: BaseLa
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.radar.attacks.layer7.summaryV2(
-        'HTTP_METHOD',
+        'AS_CATEGORY',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],
@@ -80,6 +81,7 @@ const runTests = (client: PartialCloudflare<{ radar: { attacks: { layer7: BaseLa
       client.radar.attacks.layer7.timeseries(
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],
@@ -100,7 +102,7 @@ const runTests = (client: PartialCloudflare<{ radar: { attacks: { layer7: BaseLa
   });
 
   test('timeseriesGroupsV2', async () => {
-    const responsePromise = client.radar.attacks.layer7.timeseriesGroupsV2('HTTP_METHOD');
+    const responsePromise = client.radar.attacks.layer7.timeseriesGroupsV2('AS_CATEGORY');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -114,9 +116,10 @@ const runTests = (client: PartialCloudflare<{ radar: { attacks: { layer7: BaseLa
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.radar.attacks.layer7.timeseriesGroupsV2(
-        'HTTP_METHOD',
+        'AS_CATEGORY',
         {
           aggInterval: '1h',
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           continent: ['string'],
           dateEnd: ['2019-12-27T18:11:19.117Z'],

@@ -24,6 +24,7 @@ Types:
 - <code><a href="./src/resources/network-interconnects/interconnects.ts">InterconnectCreateResponse</a></code>
 - <code><a href="./src/resources/network-interconnects/interconnects.ts">InterconnectListResponse</a></code>
 - <code><a href="./src/resources/network-interconnects/interconnects.ts">InterconnectGetResponse</a></code>
+- <code><a href="./src/resources/network-interconnects/interconnects.ts">InterconnectLOADefaultNameResponse</a></code>
 - <code><a href="./src/resources/network-interconnects/interconnects.ts">InterconnectStatusResponse</a></code>
 
 Methods:
@@ -33,6 +34,7 @@ Methods:
 - <code title="delete /accounts/{account_id}/cni/interconnects/{icon}">client.networkInterconnects.interconnects.<a href="./src/resources/network-interconnects/interconnects.ts">delete</a>(icon, { ...params }) -> void</code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}">client.networkInterconnects.interconnects.<a href="./src/resources/network-interconnects/interconnects.ts">get</a>(icon, { ...params }) -> InterconnectGetResponse</code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}/loa">client.networkInterconnects.interconnects.<a href="./src/resources/network-interconnects/interconnects.ts">loa</a>(icon, { ...params }) -> void</code>
+- <code title="get /accounts/{account_id}/cni/interconnects/{icon}/loa/default">client.networkInterconnects.interconnects.<a href="./src/resources/network-interconnects/interconnects.ts">loaDefaultName</a>(icon, { ...params }) -> InterconnectLOADefaultNameResponse</code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}/status">client.networkInterconnects.interconnects.<a href="./src/resources/network-interconnects/interconnects.ts">status</a>(icon, { ...params }) -> InterconnectStatusResponse</code>
 
 ## Settings

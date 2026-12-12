@@ -86,8 +86,8 @@ export class BasePolicies extends APIResource {
   }
 
   /**
-   * Deletes the policy and cascades its policy-set membership rows. The policy sets
-   * remain.
+   * Deletes the policy when no policy set references it. If referenced, the request
+   * is rejected with the policy set IDs and names; detach the policy first.
    *
    * @example
    * ```ts

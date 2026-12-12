@@ -12,9 +12,15 @@ export class BaseSnapshot extends APIResource {
   ] as const);
 
   /**
-   * Returns the page's HTML content and screenshot. Control page loading with
-   * `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`,
-   * `fullPage`, `clip` and others.
+   * Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
+   * accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and
+   * screenshot. Format-specific options use the same fields as standalone actions.
+   * Scrape requires elements. An origin 304 returns HTTP 200 with an empty result
+   * and meta.status 304, without captures or AI work, and is not cached. JSON
+   * snapshots share one actionTimeout budget across navigation, captures, retries,
+   * and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain
+   * existing timeout behavior. Formats use a fixed capture order, not array order; a
+   * live page may change between captures. Any format failure fails the request.
    *
    * @example
    * ```ts
@@ -51,10 +57,30 @@ export interface SnapshotCreateResponse {
   content?: string;
 
   /**
+   * Data extracted from the page HTML by the requested prompt.
+   */
+  json?: { [key: string]: unknown } | null | Array<unknown> | null;
+
+  /**
+   * Links found on the page.
+   */
+  links?: Array<string>;
+
+  /**
    * Markdown content. Prefixed with YAML frontmatter (e.g. `title`) when the page
    * provides that metadata.
    */
   markdown?: string;
+
+  /**
+   * Base64 encoded PDF.
+   */
+  pdf?: string;
+
+  /**
+   * Elements matched by the requested selectors.
+   */
+  scrape?: Array<SnapshotCreateResponse.Scrape>;
 
   /**
    * Base64 encoded image.
@@ -118,6 +144,38 @@ export namespace SnapshotCreateResponse {
     valuemin?: number;
 
     valuetext?: string;
+  }
+
+  export interface Scrape {
+    results: Array<Scrape.Result>;
+
+    selector: string;
+  }
+
+  export namespace Scrape {
+    export interface Result {
+      attributes: Array<Result.Attribute>;
+
+      html: string;
+
+      left: number;
+
+      top: number;
+
+      height?: number;
+
+      text?: string;
+
+      width?: number;
+    }
+
+    export namespace Result {
+      export interface Attribute {
+        name: string;
+
+        value: string;
+      }
+    }
   }
 }
 
@@ -211,6 +269,18 @@ export declare namespace SnapshotCreateParams {
     cookies?: Array<Variant0.Cookie>;
 
     /**
+     * Body param: Optional list of custom AI models to use for the request. The models
+     * will be tried in the order provided, and in case a model returns an error, the
+     * next one will be used as fallback.
+     */
+    custom_ai?: Array<Variant0.CustomAI>;
+
+    /**
+     * Body param
+     */
+    elements?: Array<Variant0.Element>;
+
+    /**
      * Body param
      */
     emulateMediaType?: string;
@@ -218,7 +288,14 @@ export declare namespace SnapshotCreateParams {
     /**
      * Body param
      */
-    formats?: Array<'content' | 'screenshot' | 'markdown' | 'accessibilityTree'>;
+    excludeExternalLinks?: boolean;
+
+    /**
+     * Body param
+     */
+    formats?: Array<
+      'content' | 'screenshot' | 'markdown' | 'accessibilityTree' | 'pdf' | 'links' | 'scrape' | 'json'
+    >;
 
     /**
      * Body param: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
@@ -229,6 +306,21 @@ export declare namespace SnapshotCreateParams {
      * Body param
      */
     html?: string;
+
+    /**
+     * Body param
+     */
+    interestingOnly?: boolean;
+
+    /**
+     * Body param: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+     */
+    pdfOptions?: Variant0.PDFOptions;
+
+    /**
+     * Body param
+     */
+    prompt?: string;
 
     /**
      * Body param: Block undesired requests that match the provided regex patterns, eg.
@@ -264,7 +356,27 @@ export declare namespace SnapshotCreateParams {
     /**
      * Body param
      */
+    response_format?: Variant0.ResponseFormat;
+
+    /**
+     * Body param
+     */
+    root?: string;
+
+    /**
+     * Body param
+     */
     screenshotOptions?: Variant0.ScreenshotOptions;
+
+    /**
+     * Body param
+     */
+    scrollPage?: boolean;
+
+    /**
+     * Body param
+     */
+    selector?: string;
 
     /**
      * Body param
@@ -285,6 +397,11 @@ export declare namespace SnapshotCreateParams {
      * Body param: Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
      */
     viewport?: Variant0.Viewport;
+
+    /**
+     * Body param
+     */
+    visibleLinksOnly?: boolean;
 
     /**
      * Body param: Wait for the selector to appear in page. Check
@@ -357,6 +474,24 @@ export declare namespace SnapshotCreateParams {
       url?: string;
     }
 
+    export interface CustomAI {
+      /**
+       * AI model to use for the request. Must be formed as `<provider>/<model_name>`,
+       * e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+       */
+      model: string;
+
+      /**
+       * Authorization token for the AI model: `Bearer <token>`. Not needed for
+       * workers-ai models.
+       */
+      authorization?: string;
+    }
+
+    export interface Element {
+      selector: string;
+    }
+
     /**
      * Check [options](https://pptr.dev/api/puppeteer.gotooptions).
      */
@@ -373,6 +508,116 @@ export declare namespace SnapshotCreateParams {
         | 'networkidle0'
         | 'networkidle2'
         | Array<'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2'>;
+    }
+
+    /**
+     * Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+     */
+    export interface PDFOptions {
+      /**
+       * Whether to show the header and footer.
+       */
+      displayHeaderFooter?: boolean;
+
+      /**
+       * HTML template for the print footer.
+       */
+      footerTemplate?: string;
+
+      /**
+       * Paper format. Takes priority over width and height if set.
+       */
+      format?: 'letter' | 'legal' | 'tabloid' | 'ledger' | 'a0' | 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
+
+      /**
+       * HTML template for the print header.
+       */
+      headerTemplate?: string;
+
+      /**
+       * Sets the height of paper. Can be a number or string with unit.
+       */
+      height?: string | number;
+
+      /**
+       * Whether to print in landscape orientation.
+       */
+      landscape?: boolean;
+
+      /**
+       * Set the PDF margins. Useful when setting header and footer.
+       */
+      margin?: PDFOptions.Margin;
+
+      /**
+       * Hides default white background and allows generating pdfs with transparency.
+       */
+      omitBackground?: boolean;
+
+      /**
+       * Generate document outline.
+       */
+      outline?: boolean;
+
+      /**
+       * Paper ranges to print, e.g. '1-5, 8, 11-13'.
+       */
+      pageRanges?: string;
+
+      /**
+       * Give CSS @page size priority over other size declarations.
+       */
+      preferCSSPageSize?: boolean;
+
+      /**
+       * Set to true to print background graphics.
+       */
+      printBackground?: boolean;
+
+      /**
+       * Scales the rendering of the web page. Amount must be between 0.1 and 2.
+       */
+      scale?: number;
+
+      /**
+       * Generate tagged (accessible) PDF.
+       */
+      tagged?: boolean;
+
+      /**
+       * Timeout in milliseconds.
+       */
+      timeout?: number;
+
+      /**
+       * Sets the width of paper. Can be a number or string with unit.
+       */
+      width?: string | number;
+    }
+
+    export namespace PDFOptions {
+      /**
+       * Set the PDF margins. Useful when setting header and footer.
+       */
+      export interface Margin {
+        bottom?: string | number;
+
+        left?: string | number;
+
+        right?: string | number;
+
+        top?: string | number;
+      }
+    }
+
+    export interface ResponseFormat {
+      type: string;
+
+      /**
+       * Schema for the response format. More information here:
+       * https://developers.cloudflare.com/workers-ai/json-mode/
+       */
+      json_schema?: { [key: string]: unknown } | null;
     }
 
     export interface ScreenshotOptions {
@@ -526,6 +771,18 @@ export declare namespace SnapshotCreateParams {
     cookies?: Array<Variant1.Cookie>;
 
     /**
+     * Body param: Optional list of custom AI models to use for the request. The models
+     * will be tried in the order provided, and in case a model returns an error, the
+     * next one will be used as fallback.
+     */
+    custom_ai?: Array<Variant1.CustomAI>;
+
+    /**
+     * Body param
+     */
+    elements?: Array<Variant1.Element>;
+
+    /**
      * Body param
      */
     emulateMediaType?: string;
@@ -533,12 +790,34 @@ export declare namespace SnapshotCreateParams {
     /**
      * Body param
      */
-    formats?: Array<'content' | 'screenshot' | 'markdown' | 'accessibilityTree'>;
+    excludeExternalLinks?: boolean;
+
+    /**
+     * Body param
+     */
+    formats?: Array<
+      'content' | 'screenshot' | 'markdown' | 'accessibilityTree' | 'pdf' | 'links' | 'scrape' | 'json'
+    >;
 
     /**
      * Body param: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
      */
     gotoOptions?: Variant1.GotoOptions;
+
+    /**
+     * Body param
+     */
+    interestingOnly?: boolean;
+
+    /**
+     * Body param: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+     */
+    pdfOptions?: Variant1.PDFOptions;
+
+    /**
+     * Body param
+     */
+    prompt?: string;
 
     /**
      * Body param: Block undesired requests that match the provided regex patterns, eg.
@@ -574,7 +853,27 @@ export declare namespace SnapshotCreateParams {
     /**
      * Body param
      */
+    response_format?: Variant1.ResponseFormat;
+
+    /**
+     * Body param
+     */
+    root?: string;
+
+    /**
+     * Body param
+     */
     screenshotOptions?: Variant1.ScreenshotOptions;
+
+    /**
+     * Body param
+     */
+    scrollPage?: boolean;
+
+    /**
+     * Body param
+     */
+    selector?: string;
 
     /**
      * Body param
@@ -600,6 +899,11 @@ export declare namespace SnapshotCreateParams {
      * Body param: Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
      */
     viewport?: Variant1.Viewport;
+
+    /**
+     * Body param
+     */
+    visibleLinksOnly?: boolean;
 
     /**
      * Body param: Wait for the selector to appear in page. Check
@@ -672,6 +976,24 @@ export declare namespace SnapshotCreateParams {
       url?: string;
     }
 
+    export interface CustomAI {
+      /**
+       * AI model to use for the request. Must be formed as `<provider>/<model_name>`,
+       * e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+       */
+      model: string;
+
+      /**
+       * Authorization token for the AI model: `Bearer <token>`. Not needed for
+       * workers-ai models.
+       */
+      authorization?: string;
+    }
+
+    export interface Element {
+      selector: string;
+    }
+
     /**
      * Check [options](https://pptr.dev/api/puppeteer.gotooptions).
      */
@@ -688,6 +1010,116 @@ export declare namespace SnapshotCreateParams {
         | 'networkidle0'
         | 'networkidle2'
         | Array<'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2'>;
+    }
+
+    /**
+     * Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+     */
+    export interface PDFOptions {
+      /**
+       * Whether to show the header and footer.
+       */
+      displayHeaderFooter?: boolean;
+
+      /**
+       * HTML template for the print footer.
+       */
+      footerTemplate?: string;
+
+      /**
+       * Paper format. Takes priority over width and height if set.
+       */
+      format?: 'letter' | 'legal' | 'tabloid' | 'ledger' | 'a0' | 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
+
+      /**
+       * HTML template for the print header.
+       */
+      headerTemplate?: string;
+
+      /**
+       * Sets the height of paper. Can be a number or string with unit.
+       */
+      height?: string | number;
+
+      /**
+       * Whether to print in landscape orientation.
+       */
+      landscape?: boolean;
+
+      /**
+       * Set the PDF margins. Useful when setting header and footer.
+       */
+      margin?: PDFOptions.Margin;
+
+      /**
+       * Hides default white background and allows generating pdfs with transparency.
+       */
+      omitBackground?: boolean;
+
+      /**
+       * Generate document outline.
+       */
+      outline?: boolean;
+
+      /**
+       * Paper ranges to print, e.g. '1-5, 8, 11-13'.
+       */
+      pageRanges?: string;
+
+      /**
+       * Give CSS @page size priority over other size declarations.
+       */
+      preferCSSPageSize?: boolean;
+
+      /**
+       * Set to true to print background graphics.
+       */
+      printBackground?: boolean;
+
+      /**
+       * Scales the rendering of the web page. Amount must be between 0.1 and 2.
+       */
+      scale?: number;
+
+      /**
+       * Generate tagged (accessible) PDF.
+       */
+      tagged?: boolean;
+
+      /**
+       * Timeout in milliseconds.
+       */
+      timeout?: number;
+
+      /**
+       * Sets the width of paper. Can be a number or string with unit.
+       */
+      width?: string | number;
+    }
+
+    export namespace PDFOptions {
+      /**
+       * Set the PDF margins. Useful when setting header and footer.
+       */
+      export interface Margin {
+        bottom?: string | number;
+
+        left?: string | number;
+
+        right?: string | number;
+
+        top?: string | number;
+      }
+    }
+
+    export interface ResponseFormat {
+      type: string;
+
+      /**
+       * Schema for the response format. More information here:
+       * https://developers.cloudflare.com/workers-ai/json-mode/
+       */
+      json_schema?: { [key: string]: unknown } | null;
     }
 
     export interface ScreenshotOptions {

@@ -208,18 +208,14 @@ export type Status =
 export type ValidationMethod = 'http' | 'cname' | 'txt';
 
 /**
- * A certificate pack with all its properties.
+ * A newly ordered certificate pack. Certificates are not included until they are
+ * issued; get the certificate pack to retrieve them.
  */
 export interface CertificatePackCreateResponse {
   /**
    * The unique identifier for a certificate_pack.
    */
   id: string;
-
-  /**
-   * Array of certificates in this pack.
-   */
-  certificates: Array<CertificatePackCreateResponse.Certificate>;
 
   /**
    * Comma separated list of valid host names for the certificate packs. Must contain
@@ -253,222 +249,14 @@ export interface CertificatePackCreateResponse {
   certificate_authority?: 'google' | 'lets_encrypt' | 'ssl_com';
 
   /**
-   * Whether or not to add Cloudflare Branding for the order. This will add a
-   * subdomain of sni.cloudflaressl.com as the Common Name if set to true.
-   */
-  cloudflare_branding?: boolean;
-
-  /**
-   * DCV Delegation records for domain validation.
-   */
-  dcv_delegation_records?: Array<CertificatePackCreateResponse.DCVDelegationRecord>;
-
-  /**
-   * Identifier of the primary certificate in a pack.
-   */
-  primary_certificate?: string;
-
-  /**
-   * Domain validation errors that have been received by the certificate authority
-   * (CA).
-   */
-  validation_errors?: Array<CertificatePackCreateResponse.ValidationError>;
-
-  /**
    * Validation Method selected for the order.
    */
   validation_method?: 'txt' | 'http' | 'email';
 
   /**
-   * Certificates' validation records.
-   */
-  validation_records?: Array<CertificatePackCreateResponse.ValidationRecord>;
-
-  /**
    * Validity Days selected for the order.
    */
   validity_days?: 14 | 30 | 90 | 365;
-}
-
-export namespace CertificatePackCreateResponse {
-  /**
-   * An individual certificate within a certificate pack.
-   */
-  export interface Certificate {
-    /**
-     * Certificate identifier.
-     */
-    id: string;
-
-    /**
-     * Hostnames covered by this certificate.
-     */
-    hosts: Array<string>;
-
-    /**
-     * Certificate status.
-     */
-    status: string;
-
-    /**
-     * Certificate bundle method.
-     */
-    bundle_method?: string;
-
-    /**
-     * When the certificate from the authority expires.
-     */
-    expires_on?: string;
-
-    /**
-     * Specify the region where your private key can be held locally.
-     */
-    geo_restrictions?: Certificate.GeoRestrictions;
-
-    /**
-     * The certificate authority that issued the certificate.
-     */
-    issuer?: string;
-
-    /**
-     * When the certificate was last modified.
-     */
-    modified_on?: string;
-
-    /**
-     * The order/priority in which the certificate will be used.
-     */
-    priority?: number;
-
-    /**
-     * The type of hash used for the certificate.
-     */
-    signature?: string;
-
-    /**
-     * When the certificate was uploaded to Cloudflare.
-     */
-    uploaded_on?: string;
-
-    /**
-     * Identifier.
-     */
-    zone_id?: string;
-  }
-
-  export namespace Certificate {
-    /**
-     * Specify the region where your private key can be held locally.
-     */
-    export interface GeoRestrictions {
-      label?: 'us' | 'eu' | 'highest_security';
-    }
-  }
-
-  /**
-   * Certificate's required validation record.
-   */
-  export interface DCVDelegationRecord {
-    /**
-     * The CNAME record hostname for DCV delegation.
-     */
-    cname?: string;
-
-    /**
-     * The CNAME record target value for DCV delegation.
-     */
-    cname_target?: string;
-
-    /**
-     * The set of email addresses that the certificate authority (CA) will use to
-     * complete domain validation.
-     */
-    emails?: Array<string>;
-
-    /**
-     * The content that the certificate authority (CA) will expect to find at the
-     * http_url during the domain validation.
-     */
-    http_body?: string;
-
-    /**
-     * The url that will be checked during domain validation.
-     */
-    http_url?: string;
-
-    /**
-     * Status of the validation record.
-     */
-    status?: string;
-
-    /**
-     * The hostname that the certificate authority (CA) will check for a TXT record
-     * during domain validation .
-     */
-    txt_name?: string;
-
-    /**
-     * The TXT record that the certificate authority (CA) will check during domain
-     * validation.
-     */
-    txt_value?: string;
-  }
-
-  export interface ValidationError {
-    /**
-     * A domain validation error.
-     */
-    message?: string;
-  }
-
-  /**
-   * Certificate's required validation record.
-   */
-  export interface ValidationRecord {
-    /**
-     * The CNAME record hostname for DCV delegation.
-     */
-    cname?: string;
-
-    /**
-     * The CNAME record target value for DCV delegation.
-     */
-    cname_target?: string;
-
-    /**
-     * The set of email addresses that the certificate authority (CA) will use to
-     * complete domain validation.
-     */
-    emails?: Array<string>;
-
-    /**
-     * The content that the certificate authority (CA) will expect to find at the
-     * http_url during the domain validation.
-     */
-    http_body?: string;
-
-    /**
-     * The url that will be checked during domain validation.
-     */
-    http_url?: string;
-
-    /**
-     * Status of the validation record.
-     */
-    status?: string;
-
-    /**
-     * The hostname that the certificate authority (CA) will check for a TXT record
-     * during domain validation .
-     */
-    txt_name?: string;
-
-    /**
-     * The TXT record that the certificate authority (CA) will check during domain
-     * validation.
-     */
-    txt_value?: string;
-  }
 }
 
 /**

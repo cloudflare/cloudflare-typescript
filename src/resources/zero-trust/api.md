@@ -183,6 +183,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/zero-trust/devices/devices_.ts">DeviceUpdateResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/devices_.ts">DeviceListResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/devices_.ts">DeviceDeleteResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/devices_.ts">DeviceGetResponse</a></code>
@@ -190,6 +191,7 @@ Types:
 
 Methods:
 
+- <code title="patch /accounts/{account_id}/devices/physical-devices/{device_id}">client.zeroTrust.devices.devices.<a href="./src/resources/zero-trust/devices/devices_.ts">update</a>(deviceID, { ...params }) -> DeviceUpdateResponse</code>
 - <code title="get /accounts/{account_id}/devices/physical-devices">client.zeroTrust.devices.devices.<a href="./src/resources/zero-trust/devices/devices_.ts">list</a>({ ...params }) -> DeviceListResponsesCursorPagination</code>
 - <code title="delete /accounts/{account_id}/devices/physical-devices/{device_id}">client.zeroTrust.devices.devices.<a href="./src/resources/zero-trust/devices/devices_.ts">delete</a>(deviceID, { ...params }) -> DeviceDeleteResponse | null</code>
 - <code title="get /accounts/{account_id}/devices/physical-devices/{device_id}">client.zeroTrust.devices.devices.<a href="./src/resources/zero-trust/devices/devices_.ts">get</a>(deviceID, { ...params }) -> DeviceGetResponse</code>
@@ -265,12 +267,13 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/zero-trust/devices/deployment-groups.ts">DeploymentGroup</a></code>
+- <code><a href="./src/resources/zero-trust/devices/deployment-groups.ts">DeploymentGroupListResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/deployment-groups.ts">DeploymentGroupDeleteResponse</a></code>
 
 Methods:
 
 - <code title="post /accounts/{account_id}/devices/deployment-groups">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">create</a>({ ...params }) -> DeploymentGroup</code>
-- <code title="get /accounts/{account_id}/devices/deployment-groups">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">list</a>({ ...params }) -> DeploymentGroupsV4PagePaginationArray</code>
+- <code title="get /accounts/{account_id}/devices/deployment-groups">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">list</a>({ ...params }) -> DeploymentGroupListResponse</code>
 - <code title="delete /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">delete</a>(groupID, { ...params }) -> DeploymentGroupDeleteResponse</code>
 - <code title="patch /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">edit</a>(groupID, { ...params }) -> DeploymentGroup</code>
 - <code title="get /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zeroTrust.devices.deploymentGroups.<a href="./src/resources/zero-trust/devices/deployment-groups.ts">get</a>(groupID, { ...params }) -> DeploymentGroup</code>
@@ -464,11 +467,13 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/zero-trust/devices/override-codes.ts">OverrideCodeCreateResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/override-codes.ts">OverrideCodeListResponse</a></code>
 - <code><a href="./src/resources/zero-trust/devices/override-codes.ts">OverrideCodeGetResponse</a></code>
 
 Methods:
 
+- <code title="post /accounts/{account_id}/devices/override_codes">client.zeroTrust.devices.overrideCodes.<a href="./src/resources/zero-trust/devices/override-codes.ts">create</a>({ ...params }) -> OverrideCodeCreateResponse</code>
 - <code title="get /accounts/{account_id}/devices/{device_id}/override_codes">client.zeroTrust.devices.overrideCodes.<a href="./src/resources/zero-trust/devices/override-codes.ts">list</a>(deviceID, { ...params }) -> OverrideCodeListResponse | null</code>
 - <code title="get /accounts/{account_id}/devices/registrations/{registration_id}/override_codes">client.zeroTrust.devices.overrideCodes.<a href="./src/resources/zero-trust/devices/override-codes.ts">get</a>(registrationID, { ...params }) -> OverrideCodeGetResponse</code>
 
@@ -551,6 +556,22 @@ Methods:
 
 - <code title="put /accounts/{account_id}/access/organizations/doh">client.zeroTrust.organizations.doh.<a href="./src/resources/zero-trust/organizations/doh.ts">update</a>({ ...params }) -> DOHUpdateResponse</code>
 - <code title="get /accounts/{account_id}/access/organizations/doh">client.zeroTrust.organizations.doh.<a href="./src/resources/zero-trust/organizations/doh.ts">get</a>({ ...params }) -> DOHGetResponse</code>
+
+### TrustSettings
+
+Types:
+
+- <code><a href="./src/resources/zero-trust/organizations/trust-settings.ts">TrustSettingUpdateResponse</a></code>
+- <code><a href="./src/resources/zero-trust/organizations/trust-settings.ts">TrustSettingDeleteResponse</a></code>
+- <code><a href="./src/resources/zero-trust/organizations/trust-settings.ts">TrustSettingGetResponse</a></code>
+- <code><a href="./src/resources/zero-trust/organizations/trust-settings.ts">TrustSettingReplaceResponse</a></code>
+
+Methods:
+
+- <code title="patch /accounts/{account_id}/access/organizations/trust_settings">client.zeroTrust.organizations.trustSettings.<a href="./src/resources/zero-trust/organizations/trust-settings.ts">update</a>({ ...params }) -> TrustSettingUpdateResponse</code>
+- <code title="delete /accounts/{account_id}/access/organizations/trust_settings">client.zeroTrust.organizations.trustSettings.<a href="./src/resources/zero-trust/organizations/trust-settings.ts">delete</a>({ ...params }) -> TrustSettingDeleteResponse</code>
+- <code title="get /accounts/{account_id}/access/organizations/trust_settings">client.zeroTrust.organizations.trustSettings.<a href="./src/resources/zero-trust/organizations/trust-settings.ts">get</a>({ ...params }) -> TrustSettingGetResponse</code>
+- <code title="put /accounts/{account_id}/access/organizations/trust_settings">client.zeroTrust.organizations.trustSettings.<a href="./src/resources/zero-trust/organizations/trust-settings.ts">replace</a>({ ...params }) -> TrustSettingReplaceResponse</code>
 
 ## Seats
 
@@ -1545,11 +1566,13 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">ConfigurationUpdateResponse</a></code>
+- <code><a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">ConfigurationDeleteResponse</a></code>
 - <code><a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">ConfigurationGetResponse</a></code>
 
 Methods:
 
 - <code title="put /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zeroTrust.tunnels.cloudflared.configurations.<a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">update</a>(tunnelID, { ...params }) -> ConfigurationUpdateResponse</code>
+- <code title="delete /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zeroTrust.tunnels.cloudflared.configurations.<a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">delete</a>(tunnelID, { ...params }) -> ConfigurationDeleteResponse</code>
 - <code title="get /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zeroTrust.tunnels.cloudflared.configurations.<a href="./src/resources/zero-trust/tunnels/cloudflared/configurations.ts">get</a>(tunnelID, { ...params }) -> ConfigurationGetResponse</code>
 
 #### Connections
@@ -1659,6 +1682,20 @@ Methods:
 
 - <code title="put /accounts/{account_id}/warp_connector/{tunnel_id}/configurations">client.zeroTrust.tunnels.warpConnector.configurations.<a href="./src/resources/zero-trust/tunnels/warp-connector/configurations.ts">update</a>(tunnelID, { ...params }) -> ConfigurationUpdateResponse</code>
 - <code title="get /accounts/{account_id}/warp_connector/{tunnel_id}/configurations">client.zeroTrust.tunnels.warpConnector.configurations.<a href="./src/resources/zero-trust/tunnels/warp-connector/configurations.ts">get</a>(tunnelID, { ...params }) -> ConfigurationGetResponse</code>
+
+## Regions
+
+Types:
+
+- <code><a href="./src/resources/zero-trust/regions.ts">AccountRegion</a></code>
+- <code><a href="./src/resources/zero-trust/regions.ts">ActiveAccountRegion</a></code>
+
+Methods:
+
+- <code title="put /accounts/{account_id}/zerotrust/region">client.zeroTrust.regions.<a href="./src/resources/zero-trust/regions.ts">update</a>({ ...params }) -> ActiveAccountRegion</code>
+- <code title="get /accounts/{account_id}/zerotrust/regions">client.zeroTrust.regions.<a href="./src/resources/zero-trust/regions.ts">list</a>({ ...params }) -> AccountRegionsSinglePage</code>
+- <code title="delete /accounts/{account_id}/zerotrust/region">client.zeroTrust.regions.<a href="./src/resources/zero-trust/regions.ts">delete</a>({ ...params }) -> ActiveAccountRegion</code>
+- <code title="get /accounts/{account_id}/zerotrust/region">client.zeroTrust.regions.<a href="./src/resources/zero-trust/regions.ts">get</a>({ ...params }) -> ActiveAccountRegion</code>
 
 ## ConnectivitySettings
 
@@ -2323,7 +2360,7 @@ Types:
 Methods:
 
 - <code title="post /accounts/{account_id}/teamnet/virtual_networks">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">create</a>({ ...params }) -> VirtualNetwork</code>
-- <code title="get /accounts/{account_id}/teamnet/virtual_networks">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">list</a>({ ...params }) -> VirtualNetworksSinglePage</code>
+- <code title="get /accounts/{account_id}/teamnet/virtual_networks">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">list</a>({ ...params }) -> VirtualNetworksV4PagePaginationArray</code>
 - <code title="delete /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">delete</a>(virtualNetworkID, { ...params }) -> VirtualNetwork</code>
 - <code title="patch /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">edit</a>(virtualNetworkID, { ...params }) -> VirtualNetwork</code>
 - <code title="get /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zeroTrust.networks.virtualNetworks.<a href="./src/resources/zero-trust/networks/virtual-networks.ts">get</a>(virtualNetworkID, { ...params }) -> VirtualNetwork</code>

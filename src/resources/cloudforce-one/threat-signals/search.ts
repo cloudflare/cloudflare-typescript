@@ -76,10 +76,10 @@ export interface SearchSearchParams {
   query: string;
 
   /**
-   * Query param: Optional feed UUID that restricts results to articles from that
-   * feed.
+   * Query param: Optional repeatable feed UUID filter, up to 40 feeds. Results come
+   * only from articles in the selected feeds.
    */
-  feed_id?: string;
+  feed_id?: Array<string>;
 
   /**
    * Query param: Maximum search matches to request, an integer from 1 to 50.

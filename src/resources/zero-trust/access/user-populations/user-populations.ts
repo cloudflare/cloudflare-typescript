@@ -34,7 +34,8 @@ export class BaseUserPopulations extends APIResource {
   ] as const);
 
   /**
-   * Creates a user population in an account.
+   * Creates a user population in an account. Requires permission to update the
+   * account's Access organization.
    *
    * @example
    * ```ts

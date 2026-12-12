@@ -115,11 +115,6 @@ export interface WebhookUpdateParams {
   /**
    * Body param: The URL where webhooks will be sent.
    */
-  notification_url?: string;
-
-  /**
-   * Body param: The URL where webhooks will be sent.
-   */
   notificationUrl?: string;
 }
 

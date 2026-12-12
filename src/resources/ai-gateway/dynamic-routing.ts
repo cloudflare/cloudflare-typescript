@@ -265,10 +265,10 @@ export class BaseDynamicRouting extends APIResource {
     params: DynamicRoutingListDeploymentsParams,
     options?: RequestOptions,
   ): APIPromise<DynamicRoutingListDeploymentsResponse> {
-    const { account_id, gateway_id } = params;
+    const { account_id, gateway_id, ...query } = params;
     return this._client.get(
       path`/accounts/${account_id}/ai-gateway/gateways/${gateway_id}/routes/${id}/deployments`,
-      options,
+      { query, ...options },
     );
   }
 
@@ -292,10 +292,10 @@ export class BaseDynamicRouting extends APIResource {
     params: DynamicRoutingListVersionsParams,
     options?: RequestOptions,
   ): APIPromise<DynamicRoutingListVersionsResponse> {
-    const { account_id, gateway_id } = params;
+    const { account_id, gateway_id, ...query } = params;
     return this._client.get(
       path`/accounts/${account_id}/ai-gateway/gateways/${gateway_id}/routes/${id}/versions`,
-      options,
+      { query, ...options },
     );
   }
 }
@@ -2371,15 +2371,47 @@ export interface DynamicRoutingGetVersionParams {
 }
 
 export interface DynamicRoutingListDeploymentsParams {
+  /**
+   * Path param
+   */
   account_id: string;
 
+  /**
+   * Path param
+   */
   gateway_id: string;
+
+  /**
+   * Query param: Page number
+   */
+  page?: number;
+
+  /**
+   * Query param: Number of deployments per page
+   */
+  per_page?: number;
 }
 
 export interface DynamicRoutingListVersionsParams {
+  /**
+   * Path param
+   */
   account_id: string;
 
+  /**
+   * Path param
+   */
   gateway_id: string;
+
+  /**
+   * Query param: Page number
+   */
+  page?: number;
+
+  /**
+   * Query param: Number of versions per page
+   */
+  per_page?: number;
 }
 
 export declare namespace DynamicRouting {

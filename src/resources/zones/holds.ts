@@ -100,7 +100,7 @@ export interface ZoneHold {
 
   hold_after?: string;
 
-  include_subdomains?: string;
+  include_subdomains?: boolean;
 }
 
 export interface HoldCreateParams {

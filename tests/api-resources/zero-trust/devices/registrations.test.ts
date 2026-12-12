@@ -49,7 +49,7 @@ const runTests = (
       cursor: 'cursor',
       device: { id: 'id' },
       include: 'include',
-      per_page: 0,
+      per_page: 1,
       policy: { id: '11ffb86f-3f0c-4306-b4a2-e62f872b166a' },
       registration_type: 'warp',
       search: 'search',

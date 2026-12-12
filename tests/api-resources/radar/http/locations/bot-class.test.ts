@@ -46,6 +46,7 @@ const runTests = (
       client.radar.http.locations.botClass.get(
         'LIKELY_AUTOMATED',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           browserFamily: ['CHROME'],
           continent: ['string'],

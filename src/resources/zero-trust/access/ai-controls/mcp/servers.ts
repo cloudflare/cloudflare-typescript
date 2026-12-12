@@ -1427,14 +1427,16 @@ export interface ServerUpdateParams {
   secure_web_gateway?: boolean;
 
   /**
-   * Body param: Server-wide prompt capability overrides.
+   * Body param: Prompt overrides. Omit to preserve, send [] to clear, or null to
+   * reset the field to absence.
    */
-  updated_prompts?: Array<ServerUpdateParams.UpdatedPrompt>;
+  updated_prompts?: Array<ServerUpdateParams.UpdatedPrompt> | null;
 
   /**
-   * Body param: Server-wide tool capability overrides.
+   * Body param: Tool overrides. Omit to preserve, send [] to clear, or null to reset
+   * the field to absence.
    */
-  updated_tools?: Array<ServerUpdateParams.UpdatedTool>;
+  updated_tools?: Array<ServerUpdateParams.UpdatedTool> | null;
 }
 
 export namespace ServerUpdateParams {

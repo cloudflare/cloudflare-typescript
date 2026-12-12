@@ -46,6 +46,7 @@ const runTests = (
       client.radar.http.ases.browserFamily.get(
         'CHROME',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           continent: ['string'],

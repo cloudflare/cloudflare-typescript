@@ -13,7 +13,7 @@ import {
   HostnameCertificateGetResponse,
   HostnameCertificateListParams,
   HostnameCertificateListResponse,
-  HostnameCertificateListResponsesSinglePage,
+  HostnameCertificateListResponsesV4PagePaginationArray,
   HostnameCertificates,
 } from './hostname-certificates';
 import * as HostnamesAPI from './hostnames';
@@ -47,11 +47,11 @@ import {
   ZoneCertificateGetResponse,
   ZoneCertificateListParams,
   ZoneCertificateListResponse,
-  ZoneCertificateListResponsesSinglePage,
+  ZoneCertificateListResponsesV4PagePaginationArray,
   ZoneCertificates,
 } from './zone-certificates';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -90,12 +90,12 @@ export class BaseOriginTLSClientAuth extends APIResource {
   list(
     params: OriginTLSClientAuthListParams,
     options?: RequestOptions,
-  ): PagePromise<OriginTLSClientAuthListResponsesSinglePage, OriginTLSClientAuthListResponse> {
-    const { zone_id } = params;
+  ): PagePromise<OriginTLSClientAuthListResponsesV4PagePaginationArray, OriginTLSClientAuthListResponse> {
+    const { zone_id, ...query } = params;
     return this._client.getAPIList(
       path`/zones/${zone_id}/origin_tls_client_auth`,
-      SinglePage<OriginTLSClientAuthListResponse>,
-      options,
+      V4PagePaginationArray<OriginTLSClientAuthListResponse>,
+      { query, ...options },
     );
   }
 
@@ -148,7 +148,8 @@ export class OriginTLSClientAuth extends BaseOriginTLSClientAuth {
   settings: SettingsAPI.Settings = new SettingsAPI.Settings(this._client);
 }
 
-export type OriginTLSClientAuthListResponsesSinglePage = SinglePage<OriginTLSClientAuthListResponse>;
+export type OriginTLSClientAuthListResponsesV4PagePaginationArray =
+  V4PagePaginationArray<OriginTLSClientAuthListResponse>;
 
 export interface OriginTLSClientAuthCreateResponse extends ZoneCertificatesAPI.ZoneAuthenticatedOriginPull {
   /**
@@ -255,11 +256,24 @@ export interface OriginTLSClientAuthCreateParams {
   private_key: string;
 }
 
-export interface OriginTLSClientAuthListParams {
+export interface OriginTLSClientAuthListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
+
+  /**
+   * Query param: Alias for per_page. Defaults to 50 when neither per_page nor limit
+   * is provided. Takes precedence over per_page. Values above 1000 are capped
+   * at 1000.
+   */
+  limit?: number;
+
+  /**
+   * Query param: Number of results to skip. Defaults to 0. Takes precedence over
+   * page, including when offset is 0.
+   */
+  offset?: number;
 }
 
 export interface OriginTLSClientAuthDeleteParams {
@@ -291,7 +305,7 @@ export declare namespace OriginTLSClientAuth {
     type OriginTLSClientAuthListResponse as OriginTLSClientAuthListResponse,
     type OriginTLSClientAuthDeleteResponse as OriginTLSClientAuthDeleteResponse,
     type OriginTLSClientAuthGetResponse as OriginTLSClientAuthGetResponse,
-    type OriginTLSClientAuthListResponsesSinglePage as OriginTLSClientAuthListResponsesSinglePage,
+    type OriginTLSClientAuthListResponsesV4PagePaginationArray as OriginTLSClientAuthListResponsesV4PagePaginationArray,
     type OriginTLSClientAuthCreateParams as OriginTLSClientAuthCreateParams,
     type OriginTLSClientAuthListParams as OriginTLSClientAuthListParams,
     type OriginTLSClientAuthDeleteParams as OriginTLSClientAuthDeleteParams,
@@ -306,7 +320,7 @@ export declare namespace OriginTLSClientAuth {
     type ZoneCertificateListResponse as ZoneCertificateListResponse,
     type ZoneCertificateDeleteResponse as ZoneCertificateDeleteResponse,
     type ZoneCertificateGetResponse as ZoneCertificateGetResponse,
-    type ZoneCertificateListResponsesSinglePage as ZoneCertificateListResponsesSinglePage,
+    type ZoneCertificateListResponsesV4PagePaginationArray as ZoneCertificateListResponsesV4PagePaginationArray,
     type ZoneCertificateCreateParams as ZoneCertificateCreateParams,
     type ZoneCertificateListParams as ZoneCertificateListParams,
     type ZoneCertificateDeleteParams as ZoneCertificateDeleteParams,
@@ -331,7 +345,7 @@ export declare namespace OriginTLSClientAuth {
     type HostnameCertificateListResponse as HostnameCertificateListResponse,
     type HostnameCertificateDeleteResponse as HostnameCertificateDeleteResponse,
     type HostnameCertificateGetResponse as HostnameCertificateGetResponse,
-    type HostnameCertificateListResponsesSinglePage as HostnameCertificateListResponsesSinglePage,
+    type HostnameCertificateListResponsesV4PagePaginationArray as HostnameCertificateListResponsesV4PagePaginationArray,
     type HostnameCertificateCreateParams as HostnameCertificateCreateParams,
     type HostnameCertificateListParams as HostnameCertificateListParams,
     type HostnameCertificateDeleteParams as HostnameCertificateDeleteParams,

@@ -44,7 +44,7 @@ const runTests = (client: PartialCloudflare<{ stream: BaseStream }>) => {
       direct_user: true,
       'Upload-Creator': 'creator-id_abcde12345',
       'Upload-Metadata':
-        'name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=',
+        'name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=, encodingmode cHJldmlld0ZpcnN0',
     });
   });
 

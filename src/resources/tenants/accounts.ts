@@ -1,7 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
-import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
+import { PagePromise, SinglePage } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -16,24 +16,22 @@ export class BaseAccounts extends APIResource {
    * Account response shape. Use `GET /organizations/{organization_id}/accounts` to
    * list only accounts immediately attached to a specific Organization using the
    * modern Account response shape. Use `page_token` and `page_size` for cursor
-   * pagination, or provide `page` and `per_page` together for legacy offset
-   * pagination. Cursor pagination takes precedence when requested.
+   * pagination.
    */
   list(
     tenantID: string,
     query: AccountListParams | null | undefined = {},
     options?: RequestOptions,
-  ): PagePromise<AccountListResponsesV4PagePaginationArray, AccountListResponse> {
-    return this._client.getAPIList(
-      path`/tenants/${tenantID}/accounts`,
-      V4PagePaginationArray<AccountListResponse>,
-      { query, ...options },
-    );
+  ): PagePromise<AccountListResponsesSinglePage, AccountListResponse> {
+    return this._client.getAPIList(path`/tenants/${tenantID}/accounts`, SinglePage<AccountListResponse>, {
+      query,
+      ...options,
+    });
   }
 }
 export class Accounts extends BaseAccounts {}
 
-export type AccountListResponsesV4PagePaginationArray = V4PagePaginationArray<AccountListResponse>;
+export type AccountListResponsesSinglePage = SinglePage<AccountListResponse>;
 
 export interface TenantAccount {
   id: string;
@@ -45,6 +43,10 @@ export interface TenantAccount {
   settings: TenantAccount.Settings;
 
   type: 'standard' | 'enterprise';
+
+  enterprise_provisioning_status?: 'pending' | 'completed' | 'rejected' | 'cancelled';
+
+  provisioning_mode?: 'assisted';
 
   /**
    * Account tags, present only when `include_tags=true` is requested.
@@ -102,7 +104,7 @@ export namespace AccountListResponse {
   }
 }
 
-export interface AccountListParams extends V4PagePaginationArrayParams {
+export interface AccountListParams {
   account_pubname?: AccountListParams.AccountPubname;
 
   /**
@@ -113,8 +115,7 @@ export interface AccountListParams extends V4PagePaginationArrayParams {
 
   /**
    * Whether to calculate and return the exact `result_info.total_size` for cursor
-   * pagination. Defaults to true. When false, `total_size` is omitted. Legacy
-   * `page`/`per_page` requests always calculate `total_count`.
+   * pagination. Defaults to true. When false, `total_size` is omitted.
    */
   include_total?: boolean;
 
@@ -191,7 +192,7 @@ export declare namespace Accounts {
   export {
     type TenantAccount as TenantAccount,
     type AccountListResponse as AccountListResponse,
-    type AccountListResponsesV4PagePaginationArray as AccountListResponsesV4PagePaginationArray,
+    type AccountListResponsesSinglePage as AccountListResponsesSinglePage,
     type AccountListParams as AccountListParams,
   };
 }

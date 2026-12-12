@@ -171,6 +171,14 @@ export interface LogListResponse {
 
   tokens_out: number | null;
 
+  /**
+   * Whether the request and response bodies were eligible to be stored. False when
+   * the request sent `cf-aig-collect-log-payload: false`, logging was off, or the
+   * gateway does not store bodies for the request. Null for logs written before this
+   * field existed.
+   */
+  collect_log_payload?: boolean | null;
+
   cost?: number;
 
   custom_cost?: boolean;
@@ -216,6 +224,14 @@ export interface LogGetResponse {
   tokens_in: number | null;
 
   tokens_out: number | null;
+
+  /**
+   * Whether the request and response bodies were eligible to be stored. False when
+   * the request sent `cf-aig-collect-log-payload: false`, logging was off, or the
+   * gateway does not store bodies for the request. Null for logs written before this
+   * field existed.
+   */
+  collect_log_payload?: boolean | null;
 
   cost?: number;
 

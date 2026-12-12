@@ -88,7 +88,13 @@ export class BaseRecords extends APIResource {
   }
 
   /**
-   * List, search, sort, and filter a zones' DNS records.
+   * List, search, sort, and filter a zone's DNS records. Requests with `cursor` or
+   * `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset
+   * pagination. To start cursor pagination, set `cursor` to an empty value, then
+   * pass `result_info.cursor` from the previous response to request the next page.
+   * Cursor-paginated responses do not include `page`, `total_count`, or
+   * `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back
+   * unchanged and do not assume a fixed length.
    *
    * @example
    * ```ts
@@ -208,9 +214,26 @@ export class BaseRecords extends APIResource {
   }
 
   /**
-   * You can export your
-   * [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
-   * endpoint.
+   * Export your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file")
+   * through this endpoint. Use the same record filters as the List DNS Records
+   * endpoint to export only matching stored records.
+   *
+   * By default, the SOA record (stored or generated) and assigned apex NS records,
+   * where applicable, are included regardless of filters. Secondary zones must have
+   * a stored SOA record to export in this mode. Set
+   * `include_generated_records=false` to export only matching stored records,
+   * without adding the SOA/nameserver section or requiring secondary zones to have
+   * an SOA record. Matching stored SOA and NS records are still exported. This may
+   * produce a partial zone rather than a complete zone. Workers-managed records are
+   * never exported.
+   *
+   * The export returns at most 5,000,000 matching stored records, in addition to any
+   * automatically included SOA and assigned apex NS records. It is not paginated and
+   * does not support `page`, `per_page`, `order`, `direction`, `cursor`, or
+   * `prev_cursor`.
+   *
+   * `include_shadow_metadata=true` is required when using `shadowed_by_name`; it
+   * does not add shadow metadata to the BIND output.
    *
    * See
    * [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")
@@ -224,8 +247,9 @@ export class BaseRecords extends APIResource {
    * ```
    */
   export(params: RecordExportParams, options?: RequestOptions): APIPromise<string> {
-    const { zone_id } = params;
+    const { zone_id, ...query } = params;
     return this._client.get(path`/zones/${zone_id}/dns_records/export`, {
+      query,
       ...options,
       headers: buildHeaders([{ Accept: 'text/plain' }, options?.headers]),
     });
@@ -257,6 +281,12 @@ export class BaseRecords extends APIResource {
    * [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
    * endpoint. It assumes that cURL is called from a location with bind_config.txt
    * (valid BIND config) present.
+   *
+   * Each import accepts zone files up to 32 MiB and parses at most the zone or
+   * account record quota plus a small buffer for skipped records, including records
+   * expanded by `$GENERATE` directives, which may expand to at most 1,000,000
+   * records in total. Up to 1,000 warning or error messages are returned per import,
+   * followed by a warning with the number of messages left out, if any.
    *
    * See
    * [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")
@@ -10983,6 +11013,13 @@ export interface RecordListParams extends V4PagePaginationArrayParams {
   content?: RecordListParams.Content;
 
   /**
+   * Query param: Opaque token for cursor pagination, obtained from
+   * `result_info.cursor` of the previous response. An empty value starts cursor
+   * pagination. Mutually exclusive with `page` and `prev_cursor`.
+   */
+  cursor?: string;
+
+  /**
    * Query param: Direction to order DNS records in.
    */
   direction?: Shared.SortDirectionParam;
@@ -11010,7 +11047,14 @@ export interface RecordListParams extends V4PagePaginationArrayParams {
   /**
    * Query param: Field to order DNS records by.
    */
-  order?: 'type' | 'name' | 'content' | 'ttl' | 'proxied';
+  order?: 'type' | 'name' | 'content' | 'ttl' | 'proxied' | 'created_on' | 'modified_on';
+
+  /**
+   * Query param: Opaque token for requesting the previous page in cursor pagination,
+   * obtained from `result_info.prev_cursor` of the previous response. Mutually
+   * exclusive with `page` and `cursor`.
+   */
+  prev_cursor?: string;
 
   /**
    * Query param: Whether the record is receiving the performance and security
@@ -11056,7 +11100,7 @@ export interface RecordListParams extends V4PagePaginationArrayParams {
    * If set to `all`, acts like a logical AND between tag filters. If set to `any`,
    * acts like a logical OR instead. Note that the regular `match` parameter is still
    * used to combine the resulting condition with other filters that aren't related
-   * to tags.
+   * to tags. The legacy `tag-match` parameter is an alias for this parameter.
    */
   tag_match?: 'any' | 'all';
 
@@ -13484,9 +13528,239 @@ export declare namespace RecordEditParams {
 
 export interface RecordExportParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
+
+  /**
+   * Query param
+   */
+  comment?: RecordExportParams.Comment;
+
+  /**
+   * Query param
+   */
+  content?: RecordExportParams.Content;
+
+  /**
+   * Query param: Whether to add the SOA and assigned apex NS records independently
+   * of the record filters. Set to `false` to export only matching stored records.
+   * Matching stored SOA and NS records are still exported.
+   */
+  include_generated_records?: boolean;
+
+  /**
+   * Query param: Set to `true` to enable the `shadowed_by_name` filter. This does
+   * not add shadow metadata to the BIND output.
+   */
+  include_shadow_metadata?: boolean;
+
+  /**
+   * Query param: Whether to match all search requirements or at least one (any). If
+   * set to `all`, acts like a logical AND between filters. If set to `any`, acts
+   * like a logical OR instead. Note that the interaction between tag filters is
+   * controlled by the `tag-match` parameter instead.
+   */
+  match?: 'any' | 'all';
+
+  /**
+   * Query param
+   */
+  name?: RecordExportParams.Name;
+
+  /**
+   * Query param: Whether the record is receiving the performance and security
+   * benefits of Cloudflare.
+   */
+  proxied?: boolean;
+
+  /**
+   * Query param: Allows searching in multiple properties of a DNS record
+   * simultaneously. This parameter is intended for human users, not automation. Its
+   * exact behavior is intentionally left unspecified and is subject to change in the
+   * future. This parameter works independently of the `match` setting. For automated
+   * searches, please use the other available parameters.
+   */
+  search?: string;
+
+  /**
+   * Query param: Filters the response to records at or below the specified NS
+   * delegation name. NS, DS, and NSEC records at the delegation name are excluded
+   * because they are not shadowed by that delegation. Those record types are
+   * included only when they exist below the delegation. The value must be a non-apex
+   * subdomain of the zone. Requires `include_shadow_metadata=true`. See
+   * [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+   */
+  shadowed_by_name?: string;
+
+  /**
+   * Query param: Returns NS records that shadow the given name, searching at the
+   * name itself and each of its ancestor names within the zone, excluding the zone
+   * apex. The value must be a subdomain of the zone; the zone apex is not accepted.
+   * See
+   * [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+   */
+  shadowing_name?: string;
+
+  /**
+   * Query param
+   */
+  tag?: RecordExportParams.Tag;
+
+  /**
+   * Query param: Whether to match all tag search requirements or at least one (any).
+   * If set to `all`, acts like a logical AND between tag filters. If set to `any`,
+   * acts like a logical OR instead. Note that the regular `match` parameter is still
+   * used to combine the resulting condition with other filters that aren't related
+   * to tags. The legacy `tag-match` parameter is an alias for this parameter.
+   */
+  tag_match?: 'any' | 'all';
+
+  /**
+   * Query param: Record type.
+   */
+  type?:
+    | 'A'
+    | 'AAAA'
+    | 'CAA'
+    | 'CERT'
+    | 'CNAME'
+    | 'DNSKEY'
+    | 'DS'
+    | 'HTTPS'
+    | 'LOC'
+    | 'MX'
+    | 'NAPTR'
+    | 'NS'
+    | 'OPENPGPKEY'
+    | 'PTR'
+    | 'SMIMEA'
+    | 'SRV'
+    | 'SSHFP'
+    | 'SVCB'
+    | 'TLSA'
+    | 'TXT'
+    | 'URI';
+}
+
+export namespace RecordExportParams {
+  export interface Comment {
+    /**
+     * If this parameter is present, only records _without_ a comment are returned.
+     */
+    absent?: string;
+
+    /**
+     * Substring of the DNS record comment. Comment filters are case-insensitive.
+     */
+    contains?: string;
+
+    /**
+     * Suffix of the DNS record comment. Comment filters are case-insensitive.
+     */
+    endswith?: string;
+
+    /**
+     * Exact value of the DNS record comment. Comment filters are case-insensitive.
+     */
+    exact?: string;
+
+    /**
+     * If this parameter is present, only records _with_ a comment are returned.
+     */
+    present?: string;
+
+    /**
+     * Prefix of the DNS record comment. Comment filters are case-insensitive.
+     */
+    startswith?: string;
+  }
+
+  export interface Content {
+    /**
+     * Substring of the DNS record content. Content filters are case-insensitive.
+     */
+    contains?: string;
+
+    /**
+     * Suffix of the DNS record content. Content filters are case-insensitive.
+     */
+    endswith?: string;
+
+    /**
+     * Exact value of the DNS record content. Content filters are case-insensitive.
+     */
+    exact?: string;
+
+    /**
+     * Prefix of the DNS record content. Content filters are case-insensitive.
+     */
+    startswith?: string;
+  }
+
+  export interface Name {
+    /**
+     * Substring of the DNS record name. Name filters are case-insensitive.
+     */
+    contains?: string;
+
+    /**
+     * Suffix of the DNS record name. Name filters are case-insensitive.
+     */
+    endswith?: string;
+
+    /**
+     * Exact value of the DNS record name. Name filters are case-insensitive.
+     */
+    exact?: string;
+
+    /**
+     * Prefix of the DNS record name. Name filters are case-insensitive.
+     */
+    startswith?: string;
+  }
+
+  export interface Tag {
+    /**
+     * Name of a tag which must _not_ be present on the DNS record. Tag filters are
+     * case-insensitive.
+     */
+    absent?: string;
+
+    /**
+     * A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return
+     * DNS records that have a tag named `<tag-name>` whose value contains
+     * `<tag-value>`. Tag filters are case-insensitive.
+     */
+    contains?: string;
+
+    /**
+     * A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return
+     * DNS records that have a tag named `<tag-name>` whose value ends with
+     * `<tag-value>`. Tag filters are case-insensitive.
+     */
+    endswith?: string;
+
+    /**
+     * A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return
+     * DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag
+     * filters are case-insensitive.
+     */
+    exact?: string;
+
+    /**
+     * Name of a tag which must be present on the DNS record. Tag filters are
+     * case-insensitive.
+     */
+    present?: string;
+
+    /**
+     * A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return
+     * DNS records that have a tag named `<tag-name>` whose value starts with
+     * `<tag-value>`. Tag filters are case-insensitive.
+     */
+    startswith?: string;
+  }
 }
 
 export interface RecordGetParams {

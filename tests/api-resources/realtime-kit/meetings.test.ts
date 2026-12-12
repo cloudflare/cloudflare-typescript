@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeetings } }>) => {
-  // TODO: auth not handled well
-  test.skip('create: only required params', async () => {
+  test('create: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.create('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
     });
@@ -41,8 +40,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('create: required and optional params', async () => {
+  test('create: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.create('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       ai_config: {
@@ -57,6 +55,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
           profanity_filter: true,
         },
       },
+      enable_sip: true,
       live_stream_on_start: true,
       persist_chat: true,
       record_on_start: true,
@@ -72,6 +71,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
         realtimekit_bucket_config: { enabled: true },
         storage_config: {
           access_key: 'access_key',
+          account_id: 'account_id',
           auth_method: 'KEY',
           bucket: 'bucket',
           host: 'host',
@@ -103,8 +103,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('addParticipant: only required params', async () => {
+  test('addParticipant: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.addParticipant(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -123,8 +122,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('addParticipant: required and optional params', async () => {
+  test('addParticipant: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.addParticipant(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -139,8 +137,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     );
   });
 
-  // TODO: auth not handled well
-  test.skip('deleteMeetingParticipant: only required params', async () => {
+  test('deleteMeetingParticipant: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.deleteMeetingParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -155,8 +152,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('deleteMeetingParticipant: required and optional params', async () => {
+  test('deleteMeetingParticipant: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.deleteMeetingParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -164,8 +160,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('editParticipant: only required params', async () => {
+  test('editParticipant: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.editParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -180,8 +175,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('editParticipant: required and optional params', async () => {
+  test('editParticipant: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.editParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -192,8 +186,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('get: only required params', async () => {
+  test('get: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.get('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
     });
@@ -206,8 +199,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('get: required and optional params', async () => {
+  test('get: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.get('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       end_time: '2019-12-27T18:11:19.117Z',
@@ -219,8 +211,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingByID: only required params', async () => {
+  test('getMeetingByID: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.getMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -234,8 +225,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingByID: required and optional params', async () => {
+  test('getMeetingByID: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.getMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -246,8 +236,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     );
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingParticipant: only required params', async () => {
+  test('getMeetingParticipant: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.getMeetingParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -262,8 +251,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingParticipant: required and optional params', async () => {
+  test('getMeetingParticipant: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.getMeetingParticipant('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -271,8 +259,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingParticipants: only required params', async () => {
+  test('getMeetingParticipants: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.getMeetingParticipants(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -286,8 +273,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('getMeetingParticipants: required and optional params', async () => {
+  test('getMeetingParticipants: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.getMeetingParticipants(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -299,8 +285,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     );
   });
 
-  // TODO: auth not handled well
-  test.skip('refreshParticipantToken: only required params', async () => {
+  test('refreshParticipantToken: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.refreshParticipantToken('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -315,8 +300,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('refreshParticipantToken: required and optional params', async () => {
+  test('refreshParticipantToken: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.refreshParticipantToken('participant_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -326,8 +310,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('replaceMeetingByID: only required params', async () => {
+  test('replaceMeetingByID: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.replaceMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -341,8 +324,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('replaceMeetingByID: required and optional params', async () => {
+  test('replaceMeetingByID: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.replaceMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -360,6 +342,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
             profanity_filter: true,
           },
         },
+        enable_sip: true,
         live_stream_on_start: true,
         persist_chat: true,
         record_on_start: true,
@@ -375,6 +358,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
           realtimekit_bucket_config: { enabled: true },
           storage_config: {
             access_key: 'access_key',
+            account_id: 'account_id',
             auth_method: 'KEY',
             bucket: 'bucket',
             host: 'host',
@@ -407,8 +391,59 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     );
   });
 
-  // TODO: auth not handled well
-  test.skip('updateMeetingByID: only required params', async () => {
+  test('replaceParticipant: only required params', async () => {
+    const responsePromise = client.realtimeKit.meetings.replaceParticipant('participant_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      meeting_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      custom_participant_id: 'custom_participant_id',
+      preset_name: 'preset_name',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('replaceParticipant: required and optional params', async () => {
+    const response = await client.realtimeKit.meetings.replaceParticipant('participant_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      meeting_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      custom_participant_id: 'custom_participant_id',
+      preset_name: 'preset_name',
+      name: 'name',
+      picture: 'https://example.com',
+    });
+  });
+
+  test('revokeParticipantToken: only required params', async () => {
+    const responsePromise = client.realtimeKit.meetings.revokeParticipantToken('participant_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      meeting_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('revokeParticipantToken: required and optional params', async () => {
+    const response = await client.realtimeKit.meetings.revokeParticipantToken('participant_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      meeting_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+    });
+  });
+
+  test('updateMeetingByID: only required params', async () => {
     const responsePromise = client.realtimeKit.meetings.updateMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -422,8 +457,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('updateMeetingByID: required and optional params', async () => {
+  test('updateMeetingByID: required and optional params', async () => {
     const response = await client.realtimeKit.meetings.updateMeetingByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -441,6 +475,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
             profanity_filter: true,
           },
         },
+        enable_sip: true,
         live_stream_on_start: true,
         persist_chat: true,
         record_on_start: true,
@@ -456,6 +491,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { meetings: BaseMeeti
           realtimekit_bucket_config: { enabled: true },
           storage_config: {
             access_key: 'access_key',
+            account_id: 'account_id',
             auth_method: 'KEY',
             bucket: 'bucket',
             host: 'host',

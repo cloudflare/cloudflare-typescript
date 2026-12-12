@@ -358,8 +358,6 @@ export namespace InstanceGetResponse {
   }
 
   export interface UnionMember3 {
-    end: string;
-
     error: UnionMember3.Error | null;
 
     finished: boolean;
@@ -369,6 +367,8 @@ export namespace InstanceGetResponse {
     start: string;
 
     type: 'waitForEvent';
+
+    end?: string;
 
     event_type?: string;
 

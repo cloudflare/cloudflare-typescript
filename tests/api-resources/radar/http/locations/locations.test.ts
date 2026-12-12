@@ -43,6 +43,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: { locations: BaseLo
     await expect(
       client.radar.http.locations.get(
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

@@ -14,7 +14,13 @@ export {
   Topup,
   BaseTopup,
   type TopupCreateResponse,
+  type TopupEligibilityResponse,
+  type TopupGetEligibilityResponse,
+  type TopupLimitsResponse,
   type TopupStatusResponse,
   type TopupCreateParams,
+  type TopupEligibilityParams,
+  type TopupGetEligibilityParams,
+  type TopupLimitsParams,
   type TopupStatusParams,
 } from './topup';

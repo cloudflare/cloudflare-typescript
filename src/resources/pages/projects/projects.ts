@@ -14,7 +14,7 @@ import {
   DomainGetResponse,
   DomainListParams,
   DomainListResponse,
-  DomainListResponsesSinglePage,
+  DomainListResponsesV4PagePaginationArray,
   Domains,
 } from './domains';
 import * as DeploymentsAPI from './deployments/deployments';
@@ -2929,7 +2929,7 @@ export declare namespace Projects {
     type DomainDeleteResponse as DomainDeleteResponse,
     type DomainEditResponse as DomainEditResponse,
     type DomainGetResponse as DomainGetResponse,
-    type DomainListResponsesSinglePage as DomainListResponsesSinglePage,
+    type DomainListResponsesV4PagePaginationArray as DomainListResponsesV4PagePaginationArray,
     type DomainCreateParams as DomainCreateParams,
     type DomainListParams as DomainListParams,
     type DomainDeleteParams as DomainDeleteParams,

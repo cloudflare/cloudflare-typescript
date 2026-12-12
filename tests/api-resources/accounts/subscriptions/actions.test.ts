@@ -45,7 +45,7 @@ const runTests = (client: PartialCloudflare<{ accounts: { subscriptions: { actio
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       frequency: 'monthly',
       rate_plan: {
-        id: 'free',
+        id: 'business',
         currency: 'USD',
         externally_managed: false,
         is_contract: false,

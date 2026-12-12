@@ -94,7 +94,7 @@ export class BaseContent extends APIResource {
     const { account_id, dispatch_namespace } = params;
     return this._client.get(
       path`/accounts/${account_id}/workers/dispatch/namespaces/${dispatch_namespace}/scripts/${scriptName}/content`,
-      { ...options, headers: buildHeaders([{ Accept: 'string' }, options?.headers]), __binaryResponse: true },
+      { ...options, headers: buildHeaders([{ Accept: '*/*' }, options?.headers]), __binaryResponse: true },
     );
   }
 }

@@ -134,6 +134,25 @@ const runTests = (
     });
   });
 
+  test('loaDefaultName: only required params', async () => {
+    const responsePromise = client.networkInterconnects.interconnects.loaDefaultName('icon', {
+      account_id: 'account_id',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('loaDefaultName: required and optional params', async () => {
+    const response = await client.networkInterconnects.interconnects.loaDefaultName('icon', {
+      account_id: 'account_id',
+    });
+  });
+
   test('status: only required params', async () => {
     const responsePromise = client.networkInterconnects.interconnects.status('icon', {
       account_id: 'account_id',

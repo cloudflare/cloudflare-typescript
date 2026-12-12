@@ -178,6 +178,9 @@ export interface StreamCreateResponse {
    */
   retention_seconds: number;
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   worker_binding: StreamCreateResponse.WorkerBinding;
 }
 
@@ -213,6 +216,9 @@ export namespace StreamCreateResponse {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.
@@ -253,6 +259,9 @@ export interface StreamUpdateResponse {
    */
   retention_seconds: number;
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   worker_binding: StreamUpdateResponse.WorkerBinding;
 }
 
@@ -288,6 +297,9 @@ export namespace StreamUpdateResponse {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.
@@ -328,6 +340,9 @@ export interface StreamListResponse {
    */
   retention_seconds: number;
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   worker_binding: StreamListResponse.WorkerBinding;
 }
 
@@ -363,6 +378,9 @@ export namespace StreamListResponse {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.
@@ -405,6 +423,9 @@ export interface StreamGetResponse {
    */
   retention_seconds: number;
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   worker_binding: StreamGetResponse.WorkerBinding;
 }
 
@@ -440,6 +461,9 @@ export namespace StreamGetResponse {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.
@@ -472,7 +496,8 @@ export interface StreamCreateParams {
   retention_seconds?: number;
 
   /**
-   * Body param
+   * Body param: Configures whether Workers bindings can produce records to the
+   * stream.
    */
   worker_binding?: StreamCreateParams.WorkerBinding;
 }
@@ -509,6 +534,9 @@ export namespace StreamCreateParams {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.
@@ -536,7 +564,8 @@ export interface StreamUpdateParams {
   retention_seconds?: number;
 
   /**
-   * Body param
+   * Body param: Configures whether Workers bindings can produce records to the
+   * stream.
    */
   worker_binding?: StreamUpdateParams.WorkerBinding;
 }
@@ -573,6 +602,9 @@ export namespace StreamUpdateParams {
     }
   }
 
+  /**
+   * Configures whether Workers bindings can produce records to the stream.
+   */
   export interface WorkerBinding {
     /**
      * Indicates whether Workers bindings can produce records to the stream.

@@ -60,9 +60,17 @@ const runTests = (
       disable_auto_fallback: true,
       dns_search_suffixes: [{ suffix: 'internal.corp', description: 'Example internal domains' }],
       enable_device_credential_authentication: false,
+      enable_netbt: false,
       enabled: true,
       exclude: [{ address: '192.0.2.0/24', description: 'Exclude testing domains from the tunnel' }],
       exclude_office_ips: true,
+      fallback_domains: [
+        {
+          suffix: 'example.com',
+          description: 'Domain bypass for local development',
+          dns_server: ['1.1.1.1'],
+        },
+      ],
       global_acceleration: {
         api_endpoints: ['198.51.100.1:443'],
         enabled: true,
@@ -164,6 +172,7 @@ const runTests = (
         disable_auto_fallback: true,
         dns_search_suffixes: [{ suffix: 'internal.corp', description: 'Example internal domains' }],
         enable_device_credential_authentication: false,
+        enable_netbt: false,
         enabled: true,
         exclude: [{ address: '192.0.2.0/24', description: 'Exclude testing domains from the tunnel' }],
         exclude_office_ips: true,

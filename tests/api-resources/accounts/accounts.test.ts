@@ -45,7 +45,6 @@ const runTests = (client: PartialCloudflare<{ accounts: BaseAccounts }>) => {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       id: '023e105f4ecef8ad9ca31a8372d0c353',
       name: 'Demo Account',
-      type: 'standard',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -61,7 +60,6 @@ const runTests = (client: PartialCloudflare<{ accounts: BaseAccounts }>) => {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       id: '023e105f4ecef8ad9ca31a8372d0c353',
       name: 'Demo Account',
-      type: 'standard',
       managed_by: {},
       settings: { abuse_contact_email: 'abuse_contact_email', enforce_twofactor: true },
     });

@@ -39,6 +39,15 @@ import {
   Lockdowns,
   LockdownsV4PagePaginationArray,
 } from './lockdowns';
+import * as PayloadLoggingAPI from './payload-logging';
+import {
+  BasePayloadLogging,
+  PayloadLogging,
+  PayloadLoggingDeleteParams,
+  PayloadLoggingGetParams,
+  PayloadLoggingKey,
+  PayloadLoggingUpdateParams,
+} from './payload-logging';
 import * as RulesAPI from './rules';
 import {
   BaseRules,
@@ -85,6 +94,7 @@ export class Firewall extends BaseFirewall {
   rules: RulesAPI.Rules = new RulesAPI.Rules(this._client);
   accessRules: AccessRulesAPI.AccessRules = new AccessRulesAPI.AccessRules(this._client);
   uaRules: UARulesAPI.UARules = new UARulesAPI.UARules(this._client);
+  payloadLogging: PayloadLoggingAPI.PayloadLogging = new PayloadLoggingAPI.PayloadLogging(this._client);
   waf: WAFAPI.WAF = new WAFAPI.WAF(this._client);
 }
 
@@ -96,6 +106,8 @@ Firewall.AccessRules = AccessRules;
 Firewall.BaseAccessRules = BaseAccessRules;
 Firewall.UARules = UARules;
 Firewall.BaseUARules = BaseUARules;
+Firewall.PayloadLogging = PayloadLogging;
+Firewall.BasePayloadLogging = BasePayloadLogging;
 Firewall.WAF = WAF;
 Firewall.BaseWAF = BaseWAF;
 
@@ -171,6 +183,15 @@ export declare namespace Firewall {
     type UARuleListParams as UARuleListParams,
     type UARuleDeleteParams as UARuleDeleteParams,
     type UARuleGetParams as UARuleGetParams,
+  };
+
+  export {
+    PayloadLogging as PayloadLogging,
+    BasePayloadLogging as BasePayloadLogging,
+    type PayloadLoggingKey as PayloadLoggingKey,
+    type PayloadLoggingUpdateParams as PayloadLoggingUpdateParams,
+    type PayloadLoggingDeleteParams as PayloadLoggingDeleteParams,
+    type PayloadLoggingGetParams as PayloadLoggingGetParams,
   };
 
   export { WAF as WAF, BaseWAF as BaseWAF };

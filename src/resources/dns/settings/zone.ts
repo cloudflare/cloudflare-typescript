@@ -60,13 +60,6 @@ export interface ZoneEditResponse {
   flatten_all_cnames: boolean;
 
   /**
-   * @deprecated foundation_dns is deprecated. Use nameservers.type:
-   * cloudflare.advanced to turn on Advanced Nameservers and cloudflare.standard to
-   * turn it off. This field will be removed in a future API version.
-   */
-  foundation_dns: boolean;
-
-  /**
    * Settings for this internal zone.
    */
   internal_dns: ZoneEditResponse.InternalDNS;
@@ -202,13 +195,6 @@ export interface ZoneGetResponse {
    * limitations, a CNAME record at the zone apex will always be flattened.
    */
   flatten_all_cnames: boolean;
-
-  /**
-   * @deprecated foundation_dns is deprecated. Use nameservers.type:
-   * cloudflare.advanced to turn on Advanced Nameservers and cloudflare.standard to
-   * turn it off. This field will be removed in a future API version.
-   */
-  foundation_dns: boolean;
 
   /**
    * Settings for this internal zone.
@@ -351,13 +337,6 @@ export interface ZoneEditParams {
    * DNS limitations, a CNAME record at the zone apex will always be flattened.
    */
   flatten_all_cnames?: boolean;
-
-  /**
-   * @deprecated foundation_dns is deprecated. Use nameservers.type:
-   * cloudflare.advanced to turn on Advanced Nameservers and cloudflare.standard to
-   * turn it off. This field will be removed in a future API version.
-   */
-  foundation_dns?: boolean;
 
   /**
    * Body param: Settings for this internal zone.

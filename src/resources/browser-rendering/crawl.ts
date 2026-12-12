@@ -160,19 +160,49 @@ export namespace CrawlGetResponse {
     url: string;
 
     /**
-     * HTML content of the crawled URL.
+     * HTML content of the crawled URL. Null if unreadable.
      */
-    html?: string;
+    html?: string | null;
 
     /**
-     * JSON of the content of the crawled URL.
+     * JSON of the content of the crawled URL, or the raw text if it is not an object
+     * or array. Null if unreadable.
      */
-    json?: { [key: string]: unknown };
+    json?:
+      | {
+          [key: string]:
+            | string
+            | null
+            | number
+            | null
+            | boolean
+            | null
+            | Array<unknown>
+            | null
+            | { [key: string]: unknown }
+            | null;
+        }
+      | null
+      | Array<
+          | string
+          | null
+          | number
+          | null
+          | boolean
+          | null
+          | Array<unknown>
+          | null
+          | { [key: string]: unknown }
+          | null
+        >
+      | null
+      | string
+      | null;
 
     /**
-     * Markdown of the content of the crawled URL.
+     * Markdown of the content of the crawled URL. Null if unreadable.
      */
-    markdown?: string;
+    markdown?: string | null;
 
     /**
      * Absent for urls that never reached a fetch.
