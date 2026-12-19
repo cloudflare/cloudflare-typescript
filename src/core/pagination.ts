@@ -236,6 +236,8 @@ export namespace CursorPaginationResponse {
 
     cursor?: string;
 
+    next_cursor?: string;
+
     per_page?: number;
   }
 }
@@ -268,7 +270,7 @@ export class CursorPagination<Item> extends AbstractPage<Item> implements Cursor
   }
 
   nextPageRequestOptions(): PageRequestOptions | null {
-    const cursor = this.result_info?.cursor;
+    const cursor = this.result_info?.cursor ?? this.result_info?.next_cursor;
     if (!cursor) {
       return null;
     }
