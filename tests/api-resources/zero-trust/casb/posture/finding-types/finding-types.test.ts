@@ -113,7 +113,7 @@ const runTests = (
       order: 'created',
       origins: ['system'],
       page: 0,
-      per_page: 0,
+      per_page: 1,
       quarantined: true,
       search: 'search',
       severities: ['high'],

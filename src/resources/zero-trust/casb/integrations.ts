@@ -15,9 +15,8 @@ export class BaseIntegrations extends APIResource {
   ] as const);
 
   /**
-   * Creates a new integration for the specified application. Integration creation
-   * with OAuth is not supported by API at the moment. For other auth methods, use
-   * `GET /v2/applications/{application_id}/credential-guide` to see the required
+   * Creates a new integration for the specified application. For other auth methods,
+   * use `GET /v2/applications/{application_id}/credential-guide` to see the required
    * credential structure and example payloads for each vendor.
    *
    * @example
@@ -47,8 +46,8 @@ export class BaseIntegrations extends APIResource {
   }
 
   /**
-   * Updates an integration's name, permissions, DLP profiles, use cases, or
-   * credentials.
+   * Updates an integration's name, permissions, DLP profiles, use cases,
+   * credentials, or GitLab resources.
    *
    * @example
    * ```ts
@@ -217,6 +216,11 @@ export interface IntegrationCreateResponse {
   authorization_link: IntegrationCreateResponse.AuthorizationLink | null;
 
   /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationCreateResponse.Config;
+
+  /**
    * When the integration was created.
    */
   created: string;
@@ -276,6 +280,69 @@ export namespace IntegrationCreateResponse {
 
     link: string | null;
   }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
+  }
 }
 
 /**
@@ -298,6 +365,11 @@ export interface IntegrationUpdateResponse {
    * Authorization link for the integration.
    */
   authorization_link: IntegrationUpdateResponse.AuthorizationLink | null;
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationUpdateResponse.Config;
 
   /**
    * When the integration was created.
@@ -359,6 +431,69 @@ export namespace IntegrationUpdateResponse {
 
     link: string | null;
   }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
+  }
 }
 
 /**
@@ -376,6 +511,11 @@ export interface IntegrationListResponse {
    * The integration's authentication method.
    */
   auth_method: IntegrationListResponse.AuthMethod | null;
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationListResponse.Config;
 
   /**
    * When the integration was created.
@@ -417,6 +557,69 @@ export namespace IntegrationListResponse {
 
     display_name: string;
   }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
+  }
 }
 
 /**
@@ -439,6 +642,11 @@ export interface IntegrationGetResponse {
    * Authorization link for the integration.
    */
   authorization_link: IntegrationGetResponse.AuthorizationLink | null;
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationGetResponse.Config;
 
   /**
    * When the integration was created.
@@ -500,6 +708,69 @@ export namespace IntegrationGetResponse {
 
     link: string | null;
   }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
+  }
 }
 
 /**
@@ -522,6 +793,11 @@ export interface IntegrationPauseResponse {
    * Authorization link for the integration.
    */
   authorization_link: IntegrationPauseResponse.AuthorizationLink | null;
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationPauseResponse.Config;
 
   /**
    * When the integration was created.
@@ -583,6 +859,69 @@ export namespace IntegrationPauseResponse {
 
     link: string | null;
   }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
+  }
 }
 
 /**
@@ -605,6 +944,11 @@ export interface IntegrationResumeResponse {
    * Authorization link for the integration.
    */
   authorization_link: IntegrationResumeResponse.AuthorizationLink | null;
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  config: IntegrationResumeResponse.Config;
 
   /**
    * When the integration was created.
@@ -665,6 +1009,69 @@ export namespace IntegrationResumeResponse {
     components: { [key: string]: unknown } | null;
 
     link: string | null;
+  }
+
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Present only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab groups.
+       */
+      groups: Array<Gitlab.Group>;
+
+      /**
+       * Selected GitLab projects.
+       */
+      projects: Array<Gitlab.Project>;
+    }
+
+    export namespace Gitlab {
+      export interface Group {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+
+      export interface Project {
+        /**
+         * GitLab resource ID as a string-encoded positive integer.
+         */
+        id: string;
+
+        /**
+         * Human-readable GitLab resource name.
+         */
+        display_name: string;
+
+        /**
+         * Full GitLab resource path.
+         */
+        path: string;
+      }
+    }
   }
 }
 
@@ -752,6 +1159,11 @@ export interface IntegrationUpdateParams {
   account_id: string;
 
   /**
+   * Body param: Vendor-specific integration configuration.
+   */
+  config?: IntegrationUpdateParams.Config;
+
+  /**
    * Body param: Partial credential fields to merge with existing.
    */
   credentials?: { [key: string]: unknown };
@@ -776,6 +1188,35 @@ export interface IntegrationUpdateParams {
    * 'auto_remediation']).
    */
   use_cases?: Array<'casb' | 'ces' | 'auto_remediation'>;
+}
+
+export namespace IntegrationUpdateParams {
+  /**
+   * Vendor-specific integration configuration.
+   */
+  export interface Config {
+    /**
+     * GitLab-specific configuration. Accepted only for GitLab integrations.
+     */
+    gitlab?: Config.Gitlab;
+  }
+
+  export namespace Config {
+    /**
+     * GitLab-specific configuration. Accepted only for GitLab integrations.
+     */
+    export interface Gitlab {
+      /**
+       * Selected top-level GitLab group IDs as string-encoded positive integers.
+       */
+      group_ids?: Array<string>;
+
+      /**
+       * Selected GitLab project IDs as string-encoded positive integers.
+       */
+      project_ids?: Array<string>;
+    }
+  }
 }
 
 export interface IntegrationListParams {

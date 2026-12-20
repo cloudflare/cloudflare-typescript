@@ -266,11 +266,23 @@ export interface Video {
   creator?: string;
 
   /**
+   * The account's unique customer code.
+   */
+  customerCode?: string;
+
+  /**
    * The duration of the video in seconds. A value of `-1` means the duration is
    * unknown. The duration becomes available after the upload and before the video is
    * ready.
    */
   duration?: number;
+
+  /**
+   * Specifies whether to generate a preview rendition before the standard encoding
+   * ladder. `default` generates only the standard encoding ladder. `previewFirst`
+   * generates a preview rendition first.
+   */
+  encodingMode?: 'default' | 'previewFirst';
 
   input?: Video.Input;
 
@@ -309,6 +321,24 @@ export interface Video {
    * The video's preview page URI. This field is omitted until encoding is complete.
    */
   preview?: string;
+
+  /**
+   * Reports the current status of preview generation. This value is `null` when
+   * `encodingMode` is `default`.
+   */
+  previewStatus?:
+    | 'pending'
+    | 'ready'
+    | 'error'
+    | 'not-eligible-container'
+    | 'not-eligible-video-codec'
+    | 'not-eligible-audio-codec'
+    | 'not-eligible-resolution'
+    | 'not-eligible-bitrate'
+    | 'not-eligible-gop'
+    | 'not-eligible-pixel-format'
+    | 'not-eligible-edit-list'
+    | null;
 
   /**
    * Public details for the video including title, share link, channel link, and
@@ -497,7 +527,8 @@ export interface StreamCreateParams {
    * Header param: Comma-separated key-value pairs following the TUS protocol
    * specification. Values are Base-64 encoded. Supported keys: `name`,
    * `requiresignedurls`, `allowedorigins`, `thumbnailtimestamppct`, `watermark`,
-   * `scheduleddeletion`, `maxdurationseconds`.
+   * `scheduleddeletion`, `maxdurationseconds`, `encodingmode`. `encodingmode`
+   * accepts `default` or `previewFirst`.
    */
   'Upload-Metadata'?: string;
 }

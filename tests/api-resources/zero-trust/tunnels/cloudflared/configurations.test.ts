@@ -105,6 +105,27 @@ const runTests = (
     );
   });
 
+  test('delete: only required params', async () => {
+    const responsePromise = client.zeroTrust.tunnels.cloudflared.configurations.delete(
+      'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
+      { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+    );
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('delete: required and optional params', async () => {
+    const response = await client.zeroTrust.tunnels.cloudflared.configurations.delete(
+      'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
+      { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+    );
+  });
+
   test('get: only required params', async () => {
     const responsePromise = client.zeroTrust.tunnels.cloudflared.configurations.get(
       'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',

@@ -87,6 +87,14 @@ export namespace MaintenanceConfigUpdateResponse {
      * Earliest time when the scheduler can claim this operation. Null when disabled.
      */
     next_eligible_at?: string | null;
+
+    /**
+     * Why the operation is not eligible to run before next_eligible_at. Returned by
+     * the per-table GET only, and absent from the update response.
+     * `held_after_user_error` means a customer-caused failure holds the lease until it
+     * expires.
+     */
+    next_eligible_reason?: 'disabled' | 'held_after_user_error' | 'running' | 'no_credential' | 'scheduled';
   }
 
   export interface SnapshotExpiration {
@@ -109,6 +117,14 @@ export namespace MaintenanceConfigUpdateResponse {
      * Earliest time when the scheduler can claim this operation. Null when disabled.
      */
     next_eligible_at?: string | null;
+
+    /**
+     * Why the operation is not eligible to run before next_eligible_at. Returned by
+     * the per-table GET only, and absent from the update response.
+     * `held_after_user_error` means a customer-caused failure holds the lease until it
+     * expires.
+     */
+    next_eligible_reason?: 'disabled' | 'held_after_user_error' | 'running' | 'no_credential' | 'scheduled';
   }
 }
 
@@ -159,6 +175,14 @@ export namespace MaintenanceConfigGetResponse {
        * Earliest time when the scheduler can claim this operation. Null when disabled.
        */
       next_eligible_at?: string | null;
+
+      /**
+       * Why the operation is not eligible to run before next_eligible_at. Returned by
+       * the per-table GET only, and absent from the update response.
+       * `held_after_user_error` means a customer-caused failure holds the lease until it
+       * expires.
+       */
+      next_eligible_reason?: 'disabled' | 'held_after_user_error' | 'running' | 'no_credential' | 'scheduled';
     }
 
     export interface SnapshotExpiration {
@@ -181,6 +205,14 @@ export namespace MaintenanceConfigGetResponse {
        * Earliest time when the scheduler can claim this operation. Null when disabled.
        */
       next_eligible_at?: string | null;
+
+      /**
+       * Why the operation is not eligible to run before next_eligible_at. Returned by
+       * the per-table GET only, and absent from the update response.
+       * `held_after_user_error` means a customer-caused failure holds the lease until it
+       * expires.
+       */
+      next_eligible_reason?: 'disabled' | 'held_after_user_error' | 'running' | 'no_credential' | 'scheduled';
     }
   }
 }

@@ -1,5 +1,13 @@
 # Containers
 
+Types:
+
+- <code><a href="./src/resources/containers/containers.ts">ContainerUsageResponse</a></code>
+
+Methods:
+
+- <code title="get /accounts/{account_id}/containers/usage">client.containers.<a href="./src/resources/containers/containers.ts">usage</a>({ ...params }) -> ContainerUsageResponse</code>
+
 ## Applications
 
 Types:

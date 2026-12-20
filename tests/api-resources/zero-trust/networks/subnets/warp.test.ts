@@ -97,7 +97,6 @@ const runTests = (
         comment: 'example comment',
         is_default_network: true,
         name: 'IPv4 Cloudflare Source IPs',
-        network: '100.64.0.0/12',
       },
     );
   });

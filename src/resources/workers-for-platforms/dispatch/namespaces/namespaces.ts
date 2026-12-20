@@ -46,6 +46,32 @@ export class BaseNamespaces extends APIResource {
   }
 
   /**
+   * Update a Workers for Platforms dispatch namespace.
+   *
+   * @example
+   * ```ts
+   * const namespace =
+   *   await client.workersForPlatforms.dispatch.namespaces.update(
+   *     'my-dispatch-namespace',
+   *     { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+   *   );
+   * ```
+   */
+  update(
+    dispatchNamespace: string,
+    params: NamespaceUpdateParams,
+    options?: RequestOptions,
+  ): APIPromise<NamespaceUpdateResponse> {
+    const { account_id, ...body } = params;
+    return (
+      this._client.put(path`/accounts/${account_id}/workers/dispatch/namespaces/${dispatchNamespace}`, {
+        body,
+        ...options,
+      }) as APIPromise<{ result: NamespaceUpdateResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
+
+  /**
    * Fetch a list of Workers for Platforms dispatch namespaces.
    *
    * @example
@@ -97,6 +123,33 @@ export class BaseNamespaces extends APIResource {
   }
 
   /**
+   * Patch a Workers for Platforms dispatch namespace. Omitted fields are left
+   * unchanged.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.workersForPlatforms.dispatch.namespaces.edit(
+   *     'my-dispatch-namespace',
+   *     { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+   *   );
+   * ```
+   */
+  edit(
+    dispatchNamespace: string,
+    params: NamespaceEditParams,
+    options?: RequestOptions,
+  ): APIPromise<NamespaceEditResponse> {
+    const { account_id, ...body } = params;
+    return (
+      this._client.patch(path`/accounts/${account_id}/workers/dispatch/namespaces/${dispatchNamespace}`, {
+        body,
+        ...options,
+      }) as APIPromise<{ result: NamespaceEditResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
+
+  /**
    * Get a Workers for Platforms dispatch namespace.
    *
    * @example
@@ -129,6 +182,52 @@ export class Namespaces extends BaseNamespaces {
 export type NamespaceListResponsesSinglePage = SinglePage<NamespaceListResponse>;
 
 export interface NamespaceCreateResponse {
+  /**
+   * Identifier.
+   */
+  created_by?: string;
+
+  /**
+   * When the script was created.
+   */
+  created_on?: string;
+
+  /**
+   * Identifier.
+   */
+  modified_by?: string;
+
+  /**
+   * When the script was last modified.
+   */
+  modified_on?: string;
+
+  /**
+   * API Resource UUID tag.
+   */
+  namespace_id?: string;
+
+  /**
+   * Name of the Workers for Platforms dispatch namespace.
+   */
+  namespace_name?: string;
+
+  /**
+   * The current number of scripts in this Dispatch Namespace.
+   */
+  script_count?: number;
+
+  /**
+   * Whether the Workers in the namespace are executed in a "trusted" manner. When a
+   * Worker is trusted, it has access to the shared caches for the zone in the Cache
+   * API, and has access to the `request.cf` object on incoming Requests. When a
+   * Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+   * undefined. By default, Workers in a namespace are "untrusted".
+   */
+  trusted_workers?: boolean;
+}
+
+export interface NamespaceUpdateResponse {
   /**
    * Identifier.
    */
@@ -222,6 +321,52 @@ export interface NamespaceListResponse {
 
 export type NamespaceDeleteResponse = unknown;
 
+export interface NamespaceEditResponse {
+  /**
+   * Identifier.
+   */
+  created_by?: string;
+
+  /**
+   * When the script was created.
+   */
+  created_on?: string;
+
+  /**
+   * Identifier.
+   */
+  modified_by?: string;
+
+  /**
+   * When the script was last modified.
+   */
+  modified_on?: string;
+
+  /**
+   * API Resource UUID tag.
+   */
+  namespace_id?: string;
+
+  /**
+   * Name of the Workers for Platforms dispatch namespace.
+   */
+  namespace_name?: string;
+
+  /**
+   * The current number of scripts in this Dispatch Namespace.
+   */
+  script_count?: number;
+
+  /**
+   * Whether the Workers in the namespace are executed in a "trusted" manner. When a
+   * Worker is trusted, it has access to the shared caches for the zone in the Cache
+   * API, and has access to the `request.cf` object on incoming Requests. When a
+   * Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+   * undefined. By default, Workers in a namespace are "untrusted".
+   */
+  trusted_workers?: boolean;
+}
+
 export interface NamespaceGetResponse {
   /**
    * Identifier.
@@ -278,6 +423,37 @@ export interface NamespaceCreateParams {
    * Body param: The name of the dispatch namespace.
    */
   name?: string;
+
+  /**
+   * Body param: Whether the Workers in the namespace are executed in a "trusted"
+   * manner. When a Worker is trusted, it has access to the shared caches for the
+   * zone in the Cache API, and has access to the `request.cf` object on incoming
+   * Requests. When a Worker is untrusted, caches are not shared across the zone, and
+   * `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+   */
+  trusted_workers?: boolean;
+}
+
+export interface NamespaceUpdateParams {
+  /**
+   * Path param: Identifier.
+   */
+  account_id: string;
+
+  /**
+   * Body param: The name of the dispatch namespace. Must match the namespace's
+   * current name. Dispatch namespaces cannot be renamed.
+   */
+  name?: string;
+
+  /**
+   * Body param: Whether the Workers in the namespace are executed in a "trusted"
+   * manner. When a Worker is trusted, it has access to the shared caches for the
+   * zone in the Cache API, and has access to the `request.cf` object on incoming
+   * Requests. When a Worker is untrusted, caches are not shared across the zone, and
+   * `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+   */
+  trusted_workers?: boolean;
 }
 
 export interface NamespaceListParams {
@@ -294,6 +470,28 @@ export interface NamespaceDeleteParams {
   account_id: string;
 }
 
+export interface NamespaceEditParams {
+  /**
+   * Path param: Identifier.
+   */
+  account_id: string;
+
+  /**
+   * Body param: The name of the dispatch namespace. If set, must match the
+   * namespace's current name. Dispatch namespaces cannot be renamed.
+   */
+  name?: string;
+
+  /**
+   * Body param: Whether the Workers in the namespace are executed in a "trusted"
+   * manner. When a Worker is trusted, it has access to the shared caches for the
+   * zone in the Cache API, and has access to the `request.cf` object on incoming
+   * Requests. When a Worker is untrusted, caches are not shared across the zone, and
+   * `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+   */
+  trusted_workers?: boolean;
+}
+
 export interface NamespaceGetParams {
   /**
    * Identifier.
@@ -307,13 +505,17 @@ Namespaces.BaseScripts = BaseScripts;
 export declare namespace Namespaces {
   export {
     type NamespaceCreateResponse as NamespaceCreateResponse,
+    type NamespaceUpdateResponse as NamespaceUpdateResponse,
     type NamespaceListResponse as NamespaceListResponse,
     type NamespaceDeleteResponse as NamespaceDeleteResponse,
+    type NamespaceEditResponse as NamespaceEditResponse,
     type NamespaceGetResponse as NamespaceGetResponse,
     type NamespaceListResponsesSinglePage as NamespaceListResponsesSinglePage,
     type NamespaceCreateParams as NamespaceCreateParams,
+    type NamespaceUpdateParams as NamespaceUpdateParams,
     type NamespaceListParams as NamespaceListParams,
     type NamespaceDeleteParams as NamespaceDeleteParams,
+    type NamespaceEditParams as NamespaceEditParams,
     type NamespaceGetParams as NamespaceGetParams,
   };
 

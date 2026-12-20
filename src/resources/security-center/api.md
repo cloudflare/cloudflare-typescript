@@ -73,3 +73,15 @@ Types:
 Methods:
 
 - <code title="get /accounts/{account_id}/security-center/insights/{issue_id}/context">client.securityCenter.insights.context.<a href="./src/resources/security-center/insights/context.ts">get</a>(issueID, { ...params }) -> ContextGetResponse</code>
+
+## State
+
+Types:
+
+- <code><a href="./src/resources/security-center/state.ts">StateUpdateResponse</a></code>
+- <code><a href="./src/resources/security-center/state.ts">StateGetResponse</a></code>
+
+Methods:
+
+- <code title="put /accounts/{account_id}/security-center/state">client.securityCenter.state.<a href="./src/resources/security-center/state.ts">update</a>({ ...params }) -> StateUpdateResponse</code>
+- <code title="get /accounts/{account_id}/security-center/state">client.securityCenter.state.<a href="./src/resources/security-center/state.ts">get</a>({ ...params }) -> StateGetResponse</code>

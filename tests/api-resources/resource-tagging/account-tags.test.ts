@@ -57,6 +57,8 @@ const runTests = (client: PartialCloudflare<{ resourceTagging: { accountTags: Ba
   test('delete: only required params', async () => {
     const responsePromise = client.resourceTagging.accountTags.delete({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_type: 'worker',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -70,6 +72,9 @@ const runTests = (client: PartialCloudflare<{ resourceTagging: { accountTags: Ba
   test('delete: required and optional params', async () => {
     const response = await client.resourceTagging.accountTags.delete({
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      resource_type: 'worker',
+      worker_id: '3f72a691-44b3-4c11-8642-c18a88ddaa5e',
       'If-Match': '"v1:RBNvo1WzZ4oRRq0W9-hkng"',
     });
   });

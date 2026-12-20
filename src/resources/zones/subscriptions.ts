@@ -13,7 +13,8 @@ export class BaseSubscriptions extends APIResource {
   ] as const);
 
   /**
-   * Create a zone subscription, either plan or add-ons.
+   * Create a zone subscription, either plan or add-ons. Requesting the `free` rate
+   * plan does not create a subscription.
    *
    * @example
    * ```ts
@@ -33,7 +34,9 @@ export class BaseSubscriptions extends APIResource {
   }
 
   /**
-   * Updates zone subscriptions, either plan or add-ons.
+   * Updates zone subscriptions, either plan or add-ons. Updating to the `free` rate
+   * plan downgrades the zone to the Free plan, after which the zone has no zone
+   * subscription.
    *
    * @example
    * ```ts
@@ -53,7 +56,8 @@ export class BaseSubscriptions extends APIResource {
   }
 
   /**
-   * Lists zone subscription details.
+   * Lists zone subscription details. Zones on the Free plan normally have no zone
+   * subscription, so this returns 404 with error code 1207.
    *
    * @example
    * ```ts

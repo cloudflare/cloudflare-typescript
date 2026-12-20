@@ -27,6 +27,26 @@ export class BaseApps extends APIResource {
   }
 
   /**
+   * Fetch details for an app in your account.
+   *
+   * @example
+   * ```ts
+   * const response = await client.realtimeKit.apps.getAppByID(
+   *   '14a396e7-ca44-4937-bf1f-050a69118543',
+   *   { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+   * );
+   * ```
+   */
+  getAppByID(
+    appID: string,
+    params: AppGetAppByIDParams,
+    options?: RequestOptions,
+  ): APIPromise<AppGetAppByIDResponse> {
+    const { account_id } = params;
+    return this._client.get(path`/accounts/${account_id}/realtime/kit/apps/${appID}`, options);
+  }
+
+  /**
    * Create new app for your account
    *
    * @example
@@ -40,6 +60,30 @@ export class BaseApps extends APIResource {
   post(params: AppPostParams, options?: RequestOptions): APIPromise<AppPostResponse> {
     const { account_id, ...body } = params;
     return this._client.post(path`/accounts/${account_id}/realtime/kit/apps`, { body, ...options });
+  }
+
+  /**
+   * Update the name of an app in your account.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.apps.updateAppByID(
+   *     '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *     {
+   *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *       name: 'name',
+   *     },
+   *   );
+   * ```
+   */
+  updateAppByID(
+    appID: string,
+    params: AppUpdateAppByIDParams,
+    options?: RequestOptions,
+  ): APIPromise<AppUpdateAppByIDResponse> {
+    const { account_id, ...body } = params;
+    return this._client.patch(path`/accounts/${account_id}/realtime/kit/apps/${appID}`, { body, ...options });
   }
 }
 export class Apps extends BaseApps {}
@@ -70,6 +114,22 @@ export namespace AppGetResponse {
   }
 }
 
+export interface AppGetAppByIDResponse {
+  data?: AppGetAppByIDResponse.Data;
+
+  success?: boolean;
+}
+
+export namespace AppGetAppByIDResponse {
+  export interface Data {
+    id?: string;
+
+    created_at?: string;
+
+    name?: string | null;
+  }
+}
+
 export interface AppPostResponse {
   data?: AppPostResponse.Data;
 
@@ -89,6 +149,22 @@ export namespace AppPostResponse {
 
       name?: string;
     }
+  }
+}
+
+export interface AppUpdateAppByIDResponse {
+  data: AppUpdateAppByIDResponse.Data;
+
+  success: true;
+}
+
+export namespace AppUpdateAppByIDResponse {
+  export interface Data {
+    id?: string;
+
+    created_at?: string;
+
+    name?: string | null;
   }
 }
 
@@ -120,6 +196,13 @@ export interface AppGetParams {
   sort_order?: 'ASC' | 'DESC';
 }
 
+export interface AppGetAppByIDParams {
+  /**
+   * The account identifier tag.
+   */
+  account_id: string;
+}
+
 export interface AppPostParams {
   /**
    * Path param: The account identifier tag.
@@ -132,11 +215,28 @@ export interface AppPostParams {
   name: string;
 }
 
+export interface AppUpdateAppByIDParams {
+  /**
+   * Path param: The account identifier tag.
+   */
+  account_id: string;
+
+  /**
+   * Body param: The app name. Leading and trailing whitespace is removed, and the
+   * name must contain at least one non-whitespace character.
+   */
+  name: string;
+}
+
 export declare namespace Apps {
   export {
     type AppGetResponse as AppGetResponse,
+    type AppGetAppByIDResponse as AppGetAppByIDResponse,
     type AppPostResponse as AppPostResponse,
+    type AppUpdateAppByIDResponse as AppUpdateAppByIDResponse,
     type AppGetParams as AppGetParams,
+    type AppGetAppByIDParams as AppGetAppByIDParams,
     type AppPostParams as AppPostParams,
+    type AppUpdateAppByIDParams as AppUpdateAppByIDParams,
   };
 }

@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: BaseActiveSession } }>) => {
-  // requires active WebRTC session with real participants
-  test.skip('createPoll: only required params', async () => {
+  test('createPoll: only required params', async () => {
     const responsePromise = client.realtimeKit.activeSession.createPoll('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -44,8 +43,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: Base
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('createPoll: required and optional params', async () => {
+  test('createPoll: required and optional params', async () => {
     const response = await client.realtimeKit.activeSession.createPoll('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -56,8 +54,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: Base
     });
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getActiveSession: only required params', async () => {
+  test('getActiveSession: only required params', async () => {
     const responsePromise = client.realtimeKit.activeSession.getActiveSession('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -71,16 +68,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: Base
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getActiveSession: required and optional params', async () => {
+  test('getActiveSession: required and optional params', async () => {
     const response = await client.realtimeKit.activeSession.getActiveSession('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('kickAllParticipants: only required params', async () => {
+  test('kickAllParticipants: only required params', async () => {
     const responsePromise = client.realtimeKit.activeSession.kickAllParticipants('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -94,17 +89,38 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: Base
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('kickAllParticipants: required and optional params', async () => {
+  test('kickAllParticipants: required and optional params', async () => {
     const response = await client.realtimeKit.activeSession.kickAllParticipants('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('kickParticipants: only required params', async () => {
+  test('kickParticipants: only required params', async () => {
     const responsePromise = client.realtimeKit.activeSession.kickParticipants('meeting_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      participant_ids: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('kickParticipants: required and optional params', async () => {
+    const response = await client.realtimeKit.activeSession.kickParticipants('meeting_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      participant_ids: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
+    });
+  });
+
+  test('muteAllParticipants: only required params', async () => {
+    const responsePromise = client.realtimeKit.activeSession.muteAllParticipants('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
@@ -117,13 +133,34 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { activeSession: Base
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('kickParticipants: required and optional params', async () => {
-    const response = await client.realtimeKit.activeSession.kickParticipants('meeting_id', {
+  test('muteAllParticipants: required and optional params', async () => {
+    const response = await client.realtimeKit.activeSession.muteAllParticipants('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
-      custom_participant_ids: ['string'],
-      participant_ids: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
+      allow_unmute: true,
+    });
+  });
+
+  test('muteParticipants: only required params', async () => {
+    const responsePromise = client.realtimeKit.activeSession.muteParticipants('meeting_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      participant_ids: ['string'],
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('muteParticipants: required and optional params', async () => {
+    const response = await client.realtimeKit.activeSession.muteParticipants('meeting_id', {
+      account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+      participant_ids: ['string'],
     });
   });
 };

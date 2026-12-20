@@ -118,8 +118,8 @@ export interface QueryCreateResponse {
   account_id: number;
 
   /**
-   * @deprecated Deprecated: saved-query alerting and rules were removed. Always
-   * false.
+   * Send an hourly notification when new events match this saved view. Receive it by
+   * adding the view to a Threat Events saved query notification policy.
    */
   alert_enabled: boolean;
 
@@ -194,8 +194,8 @@ export namespace QueryListResponse {
     account_id: number;
 
     /**
-     * @deprecated Deprecated: saved-query alerting and rules were removed. Always
-     * false.
+     * Send an hourly notification when new events match this saved view. Receive it by
+     * adding the view to a Threat Events saved query notification policy.
      */
     alert_enabled: boolean;
 
@@ -268,8 +268,8 @@ export interface QueryEditResponse {
   account_id: number;
 
   /**
-   * @deprecated Deprecated: saved-query alerting and rules were removed. Always
-   * false.
+   * Send an hourly notification when new events match this saved view. Receive it by
+   * adding the view to a Threat Events saved query notification policy.
    */
   alert_enabled: boolean;
 
@@ -341,8 +341,8 @@ export interface QueryGetResponse {
   account_id: number;
 
   /**
-   * @deprecated Deprecated: saved-query alerting and rules were removed. Always
-   * false.
+   * Send an hourly notification when new events match this saved view. Receive it by
+   * adding the view to a Threat Events saved query notification policy.
    */
   alert_enabled: boolean;
 
@@ -419,8 +419,9 @@ export interface QueryCreateParams {
   query_json: string;
 
   /**
-   * @deprecated Body param: Deprecated and ignored: saved-query alerting and rules
-   * were removed.
+   * Body param: Send an hourly notification when new events match this saved view.
+   * Receive it by adding the view to a Threat Events saved query notification
+   * policy.
    */
   alert_enabled?: boolean;
 
@@ -464,8 +465,9 @@ export interface QueryEditParams {
   account_id: string;
 
   /**
-   * @deprecated Body param: Deprecated and ignored: saved-query alerting and rules
-   * were removed.
+   * Body param: Send an hourly notification when new events match this saved view.
+   * Receive it by adding the view to a Threat Events saved query notification
+   * policy.
    */
   alert_enabled?: boolean;
 

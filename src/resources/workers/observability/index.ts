@@ -1,5 +1,6 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+export { Agents, BaseAgents } from './agents/index';
 export {
   Destinations,
   BaseDestinations,
@@ -13,6 +14,31 @@ export {
   type DestinationDeleteParams,
   type DestinationListResponsesSinglePage,
 } from './destinations';
+export {
+  Issues,
+  BaseIssues,
+  type IssueUpdateResponse,
+  type IssueListResponse,
+  type IssueAddResponse,
+  type IssueGetResponse,
+  type IssueGroupResponse,
+  type IssueNotifyResponse,
+  type IssueOccurrencesResponse,
+  type IssueRemoveResponse,
+  type IssueSummaryResponse,
+  type IssueUngroupResponse,
+  type IssueUpdateParams,
+  type IssueListParams,
+  type IssueAddParams,
+  type IssueGetParams,
+  type IssueGroupParams,
+  type IssueNotifyParams,
+  type IssueOccurrencesParams,
+  type IssueRemoveParams,
+  type IssueSummaryParams,
+  type IssueUngroupParams,
+  type IssueListResponsesSinglePage,
+} from './issues/index';
 export { Observability, BaseObservability } from './observability';
 export {
   Queries,

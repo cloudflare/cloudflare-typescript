@@ -234,6 +234,9 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.firewall.uaRules.update()`
 - `client.firewall.uaRules.delete()`
 - `client.firewall.uaRules.get()`
+- `client.firewall.payloadLogging.update()`
+- `client.firewall.payloadLogging.delete()`
+- `client.firewall.payloadLogging.get()`
 - `client.firewall.waf.overrides.update()`
 - `client.firewall.waf.overrides.delete()`
 - `client.firewall.waf.overrides.get()`
@@ -364,6 +367,18 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.workers.scripts.scriptAndVersionSettings.get()`
 - `client.workers.domains.delete()`
 - `client.workers.domains.get()`
+- `client.workers.observability.agents.traces.events()`
+- `client.workers.observability.agents.traces.get()`
+- `client.workers.observability.issues.update()`
+- `client.workers.observability.issues.add()`
+- `client.workers.observability.issues.get()`
+- `client.workers.observability.issues.notify()`
+- `client.workers.observability.issues.occurrences()`
+- `client.workers.observability.issues.remove()`
+- `client.workers.observability.issues.ungroup()`
+- `client.workers.observability.issues.automations.update()`
+- `client.workers.observability.issues.automations.delete()`
+- `client.workers.observability.issues.automations.get()`
 - `client.workers.observability.destinations.update()`
 - `client.workers.observability.destinations.delete()`
 - `client.workers.observability.sharedQueries.get()`
@@ -466,6 +481,8 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.addressing.addressMaps.accounts.delete()`
 - `client.addressing.addressMaps.ips.update()`
 - `client.addressing.addressMaps.ips.delete()`
+- `client.addressing.addressMaps.zones.update()`
+- `client.addressing.addressMaps.zones.delete()`
 - `client.addressing.loaDocuments.get()`
 - `client.addressing.prefixes.delete()`
 - `client.addressing.prefixes.edit()`
@@ -614,6 +631,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.networkInterconnects.interconnects.delete()`
 - `client.networkInterconnects.interconnects.get()`
 - `client.networkInterconnects.interconnects.loa()`
+- `client.networkInterconnects.interconnects.loaDefaultName()`
 - `client.networkInterconnects.interconnects.status()`
 - `client.networkInterconnects.slots.get()`
 - `client.mtlsCertificates.delete()`
@@ -694,6 +712,9 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.alerting.policies.update()`
 - `client.alerting.policies.delete()`
 - `client.alerting.policies.get()`
+- `client.alerting.policies.test()`
+- `client.alerting.policies.email.details()`
+- `client.alerting.policies.email.unsubscribe()`
 - `client.alerting.silences.delete()`
 - `client.alerting.silences.get()`
 - `client.d1.database.update()`
@@ -766,7 +787,9 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.basinCatalog.namespaces.tables.list()`
 - `client.basinCatalog.namespaces.tables.maintenanceConfigs.update()`
 - `client.basinCatalog.namespaces.tables.maintenanceConfigs.get()`
+- `client.workersForPlatforms.dispatch.namespaces.update()`
 - `client.workersForPlatforms.dispatch.namespaces.delete()`
+- `client.workersForPlatforms.dispatch.namespaces.edit()`
 - `client.workersForPlatforms.dispatch.namespaces.get()`
 - `client.workersForPlatforms.dispatch.namespaces.scripts.update()`
 - `client.workersForPlatforms.dispatch.namespaces.scripts.delete()`
@@ -822,6 +845,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.zeroTrust.cws.workloads.delete()`
 - `client.zeroTrust.cws.workloads.get()`
 - `client.zeroTrust.devices.get()`
+- `client.zeroTrust.devices.devices.update()`
 - `client.zeroTrust.devices.devices.delete()`
 - `client.zeroTrust.devices.devices.get()`
 - `client.zeroTrust.devices.devices.revoke()`
@@ -1003,6 +1027,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.zeroTrust.tunnels.cloudflared.edit()`
 - `client.zeroTrust.tunnels.cloudflared.get()`
 - `client.zeroTrust.tunnels.cloudflared.configurations.update()`
+- `client.zeroTrust.tunnels.cloudflared.configurations.delete()`
 - `client.zeroTrust.tunnels.cloudflared.configurations.get()`
 - `client.zeroTrust.tunnels.cloudflared.connections.delete()`
 - `client.zeroTrust.tunnels.cloudflared.connections.get()`
@@ -1194,6 +1219,8 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.snippets.delete()`
 - `client.snippets.get()`
 - `client.snippets.content.get()`
+- `client.realtimeKit.apps.getAppByID()`
+- `client.realtimeKit.apps.updateAppByID()`
 - `client.realtimeKit.meetings.create()`
 - `client.realtimeKit.meetings.addParticipant()`
 - `client.realtimeKit.meetings.deleteMeetingParticipant()`
@@ -1204,6 +1231,8 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.realtimeKit.meetings.getMeetingParticipants()`
 - `client.realtimeKit.meetings.refreshParticipantToken()`
 - `client.realtimeKit.meetings.replaceMeetingByID()`
+- `client.realtimeKit.meetings.replaceParticipant()`
+- `client.realtimeKit.meetings.revokeParticipantToken()`
 - `client.realtimeKit.meetings.updateMeetingByID()`
 - `client.realtimeKit.presets.create()`
 - `client.realtimeKit.presets.update()`
@@ -1229,6 +1258,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.realtimeKit.webhooks.createWebhook()`
 - `client.realtimeKit.webhooks.deleteWebhook()`
 - `client.realtimeKit.webhooks.editWebhook()`
+- `client.realtimeKit.webhooks.getAllWebhooks()`
 - `client.realtimeKit.webhooks.getWebhookByID()`
 - `client.realtimeKit.webhooks.getWebhooks()`
 - `client.realtimeKit.webhooks.replaceWebhook()`
@@ -1236,12 +1266,16 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.realtimeKit.activeSession.getActiveSession()`
 - `client.realtimeKit.activeSession.kickAllParticipants()`
 - `client.realtimeKit.activeSession.kickParticipants()`
+- `client.realtimeKit.activeSession.muteAllParticipants()`
+- `client.realtimeKit.activeSession.muteParticipants()`
 - `client.realtimeKit.livestreams.getActiveLivestreamsForLivestreamID()`
 - `client.realtimeKit.livestreams.getAllLivestreams()`
 - `client.realtimeKit.livestreams.getLivestreamAnalyticsComplete()`
 - `client.realtimeKit.livestreams.getLivestreamAnalyticsDaywise()`
+- `client.realtimeKit.livestreams.getLivestreamSessionDetailsForMeeting()`
 - `client.realtimeKit.livestreams.getLivestreamSessionDetailsForSessionID()`
 - `client.realtimeKit.livestreams.getLivestreamSessionForLivestreamID()`
+- `client.realtimeKit.livestreams.getLivestreamSessionsForSession()`
 - `client.realtimeKit.livestreams.getMeetingActiveLivestreams()`
 - `client.realtimeKit.livestreams.getOrgAnalytics()`
 - `client.realtimeKit.livestreams.startLivestreamingAMeeting()`
@@ -1485,6 +1519,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.securityCenter.insights.context.get()`
 - `client.browserRendering.crawl.delete()`
 - `client.browserRendering.crawl.get()`
+- `client.browserRendering.script.execute()`
 - `client.browserRendering.devtools.session.get()`
 - `client.browserRendering.devtools.browser.delete()`
 - `client.browserRendering.devtools.browser.protocol()`
@@ -1503,6 +1538,7 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.customPages.assets.list()`
 - `client.customPages.assets.delete()`
 - `client.customPages.assets.get()`
+- `client.customPages.previewTokens.create()`
 - `client.secretsStore.stores.delete()`
 - `client.secretsStore.stores.get()`
 - `client.secretsStore.stores.secrets.create()`
@@ -1580,6 +1616,7 @@ client.example.create({ items: [{ name: 'name' }, { name: 'name' }] });
 <summary>This affects the following methods</summary>
 
 - `client.cache.originCloudRegions.bulkUpdate()`
+- `client.analyticsEngine.sql.query()`
 - `client.filters.create()`
 - `client.filters.bulkUpdate()`
 - `client.logs.logExplorer.query.sql()`
@@ -1685,6 +1722,8 @@ client.example.list(undefined, { headers: { ... } });
 - `client.firewall.accessRules.list()`
 - `client.firewall.accessRules.delete()`
 - `client.firewall.accessRules.get()`
+- `client.firewall.payloadLogging.delete()`
+- `client.firewall.payloadLogging.get()`
 - `client.logpush.datasets.fields.get()`
 - `client.logpush.datasets.jobs.get()`
 - `client.logpush.jobs.list()`

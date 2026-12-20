@@ -276,6 +276,68 @@ Methods:
 - <code title="post /accounts/{account_id}/workers/observability/telemetry/query">client.workers.observability.telemetry.<a href="./src/resources/workers/observability/telemetry.ts">query</a>({ ...params }) -> TelemetryQueryResponse</code>
 - <code title="post /accounts/{account_id}/workers/observability/telemetry/values">client.workers.observability.telemetry.<a href="./src/resources/workers/observability/telemetry.ts">values</a>({ ...params }) -> TelemetryValuesResponsesSinglePage</code>
 
+### Agents
+
+#### Traces
+
+Types:
+
+- <code><a href="./src/resources/workers/observability/agents/traces.ts">TraceListResponse</a></code>
+- <code><a href="./src/resources/workers/observability/agents/traces.ts">TraceEventsResponse</a></code>
+- <code><a href="./src/resources/workers/observability/agents/traces.ts">TraceGetResponse</a></code>
+
+Methods:
+
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces">client.workers.observability.agents.traces.<a href="./src/resources/workers/observability/agents/traces.ts">list</a>({ ...params }) -> TraceListResponsesCursorPagination</code>
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events">client.workers.observability.agents.traces.<a href="./src/resources/workers/observability/agents/traces.ts">events</a>(traceID, { ...params }) -> TraceEventsResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces/{traceId}">client.workers.observability.agents.traces.<a href="./src/resources/workers/observability/agents/traces.ts">get</a>(traceID, { ...params }) -> TraceGetResponse</code>
+
+### Issues
+
+Types:
+
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueUpdateResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueListResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueAddResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueGetResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueGroupResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueNotifyResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueOccurrencesResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueRemoveResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueSummaryResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/issues.ts">IssueUngroupResponse</a></code>
+
+Methods:
+
+- <code title="patch /accounts/{account_id}/workers/observability/issues/{issueId}">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">update</a>(issueID, { ...params }) -> IssueUpdateResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">list</a>({ ...params }) -> IssueListResponsesSinglePage</code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/groups/{groupId}/members">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">add</a>(groupID, { ...params }) -> IssueAddResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/{issueId}">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">get</a>(issueID, { ...params }) -> IssueGetResponse</code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/groups">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">group</a>({ ...params }) -> IssueGroupResponse</code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/{issueId}/notification-runs">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">notify</a>(issueID, { ...params }) -> IssueNotifyResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/{issueId}/occurrences">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">occurrences</a>(issueID, { ...params }) -> IssueOccurrencesResponse</code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/groups/{groupId}/members/{issueId}">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">remove</a>(issueID, { ...params }) -> IssueRemoveResponse | null</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/summary">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">summary</a>({ ...params }) -> IssueSummaryResponse</code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/groups/{groupId}">client.workers.observability.issues.<a href="./src/resources/workers/observability/issues/issues.ts">ungroup</a>(groupID, { ...params }) -> IssueUngroupResponse</code>
+
+#### Automations
+
+Types:
+
+- <code><a href="./src/resources/workers/observability/issues/automations.ts">AutomationCreateResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/automations.ts">AutomationUpdateResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/automations.ts">AutomationListResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/automations.ts">AutomationDeleteResponse</a></code>
+- <code><a href="./src/resources/workers/observability/issues/automations.ts">AutomationGetResponse</a></code>
+
+Methods:
+
+- <code title="post /accounts/{account_id}/workers/observability/issues/automations">client.workers.observability.issues.automations.<a href="./src/resources/workers/observability/issues/automations.ts">create</a>({ ...params }) -> AutomationCreateResponse</code>
+- <code title="put /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/resources/workers/observability/issues/automations.ts">update</a>(automationID, { ...params }) -> AutomationUpdateResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/automations">client.workers.observability.issues.automations.<a href="./src/resources/workers/observability/issues/automations.ts">list</a>({ ...params }) -> AutomationListResponse</code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/resources/workers/observability/issues/automations.ts">delete</a>(automationID, { ...params }) -> AutomationDeleteResponse</code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/resources/workers/observability/issues/automations.ts">get</a>(automationID, { ...params }) -> AutomationGetResponse</code>
+
 ### Destinations
 
 Types:

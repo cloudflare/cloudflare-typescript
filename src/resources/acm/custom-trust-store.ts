@@ -151,14 +151,15 @@ export interface CustomTrustStore {
   status: 'initializing' | 'pending_deployment' | 'active' | 'pending_deletion' | 'deleted' | 'expired';
 
   /**
-   * When the certificate was last modified.
-   */
-  updated_at: string;
-
-  /**
    * When the certificate was uploaded to Cloudflare.
    */
   uploaded_on: string;
+
+  /**
+   * When the certificate was last modified. Only returned when uploading a
+   * certificate.
+   */
+  updated_at?: string;
 }
 
 export interface CustomTrustStoreDeleteResponse {

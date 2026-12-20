@@ -13,8 +13,10 @@ export {
   Configurations,
   BaseConfigurations,
   type ConfigurationUpdateResponse,
+  type ConfigurationDeleteResponse,
   type ConfigurationGetResponse,
   type ConfigurationUpdateParams,
+  type ConfigurationDeleteParams,
   type ConfigurationGetParams,
 } from './configurations';
 export {

@@ -13,10 +13,12 @@ export class BaseMatches extends APIResource {
   ] as const);
 
   /**
-   * Get paginated list of domain matches for one or more brand protection queries.
-   * When multiple query_ids are provided (comma-separated), matches are deduplicated
-   * across queries and each match includes a match_details array with per-match
-   * query metadata and individual dismissed state.
+   * Lists domains that matched one or more saved domain queries, most recently
+   * matched first by default. When you pass several comma-separated `query_id`
+   * values, matches are deduplicated by domain and each match includes a
+   * `match_details` array with per-query dismissed state. Set
+   * `include_domain_id=true` to get the `domain_id` needed to dismiss or undismiss a
+   * match.
    */
   get(params: MatchGetParams, options?: RequestOptions): APIPromise<MatchGetResponse> {
     const { account_id, ...query } = params;
@@ -31,17 +33,40 @@ export class Matches extends BaseMatches {}
 export interface MatchGetResponse {
   matches: Array<MatchGetResponse.Match>;
 
+  /**
+   * Number of matching domains available for pagination. For requests with several
+   * `query_id` values, matches are deduplicated from at most 5,000 query-domain
+   * rows, so `total` can be lower than the actual number of matches.
+   */
   total: number;
 }
 
 export namespace MatchGetResponse {
   export interface Match {
+    ai_verdict: 'confirmed' | 'rejected' | 'unavailable' | 'not_sent' | null;
+
+    /**
+     * The matched domain name.
+     */
     domain: string;
 
+    edit_distance: number | null;
+
+    /**
+     * When the domain was matched. For multi-query requests, the most recent match
+     * time across the requested queries.
+     */
     first_seen: string;
+
+    match_category: string | null;
 
     public_scans: Match.PublicScans | null;
 
+    quality: 'high' | 'low';
+
+    /**
+     * Registrar of the matched domain, if known.
+     */
     registrar: string | null;
 
     scan_status: string;
@@ -57,6 +82,12 @@ export namespace MatchGetResponse {
     dismissed?: boolean;
 
     /**
+     * ID of the matched domain. Present only when `include_domain_id=true`. Use it
+     * with `query_id` to dismiss or undismiss the match.
+     */
+    domain_id?: number;
+
+    /**
      * Per-match detail objects with query metadata and individual dismissed state.
      * Only present when multiple query_ids are requested.
      */
@@ -69,13 +100,27 @@ export namespace MatchGetResponse {
     }
 
     export interface MatchDetail {
+      ai_verdict: 'confirmed' | 'rejected' | 'unavailable' | 'not_sent' | null;
+
       /**
        * Individual dismissed state for this specific match.
        */
       dismissed: boolean;
 
+      edit_distance: number | null;
+
+      match_category: string | null;
+
+      /**
+       * ID of the match. Accepted by the legacy `match_ids` format.
+       */
       match_id: number;
 
+      quality: 'high' | 'low';
+
+      /**
+       * ID of the domain query that produced this match.
+       */
       query_id: number;
 
       /**
@@ -93,46 +138,57 @@ export interface MatchGetParams {
   account_id: string;
 
   /**
-   * Query param: Query ID or comma-separated list of Query IDs. When multiple IDs
-   * are provided, matches are deduplicated across queries and each match includes a
-   * match_details array with per-match query metadata and dismissed state.
+   * Query param: ID of a domain query, or a comma-separated list of domain query
+   * IDs. When you pass several IDs, matches are deduplicated by domain and each
+   * match includes a `match_details` array with per-query metadata and dismissed
+   * state.
    */
   query_id: Array<string>;
 
   /**
-   * Query param: Filter matches by domain name (substring match)
+   * Query param: Return only matches whose domain contains this text
+   * (case-insensitive).
    */
   domain_search?: string;
 
   /**
-   * Query param
+   * Query param: Set to `false` to exclude dismissed matches. Dismissed matches are
+   * included when this is omitted or `true`.
    */
   include_dismissed?: string;
 
   /**
-   * Query param
+   * Query param: Set to `true` to include `domain_id` on each match. Required to
+   * dismiss or undismiss a match. Defaults to `false`.
    */
   include_domain_id?: string;
 
   /**
-   * Query param
+   * Query param: Maximum number of matches to return. Defaults to 50.
    */
   limit?: string;
 
   /**
-   * Query param
+   * Query param: Number of matches to skip, for pagination. Defaults to 0.
    */
   offset?: string;
 
   /**
-   * Query param: Sort order. Options: 'asc' (ascending) or 'desc' (descending)
+   * Query param: Sort direction: `asc` or `desc`. Defaults to `desc`. For
+   * single-query requests, `asc` applies only when `orderBy` is set.
    */
   order?: 'asc' | 'desc';
 
   /**
-   * Query param: Column to sort by. Options: 'domain', 'first_seen', or 'registrar'
+   * Query param: Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults
+   * to `first_seen`.
    */
   orderBy?: 'domain' | 'first_seen' | 'registrar';
+
+  /**
+   * Query param: Filter matches by quality. Options: 'high' or 'low'
+   */
+  quality?: 'high' | 'low';
 }
 
 export declare namespace Matches {

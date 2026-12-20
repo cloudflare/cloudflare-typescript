@@ -135,7 +135,6 @@ export class BaseAccounts extends APIResource {
    *   account_id: '023e105f4ecef8ad9ca31a8372d0c353',
    *   id: '023e105f4ecef8ad9ca31a8372d0c353',
    *   name: 'Demo Account',
-   *   type: 'standard',
    * });
    * ```
    */
@@ -227,7 +226,8 @@ export interface Account {
   id: string;
 
   /**
-   * Account name
+   * Account name. When creating or updating an account, the name is limited to 65
+   * UTF-8 bytes.
    */
   name: string;
 
@@ -398,14 +398,10 @@ export interface AccountUpdateParams {
   id: string;
 
   /**
-   * Body param: Account name, limited to 65 UTF-8 bytes.
+   * Body param: Account name. When creating or updating an account, the name is
+   * limited to 65 UTF-8 bytes.
    */
   name: string;
-
-  /**
-   * Body param
-   */
-  type: 'standard' | 'enterprise';
 
   /**
    * Body param: Parent container details

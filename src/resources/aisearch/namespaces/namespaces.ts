@@ -1079,6 +1079,10 @@ export namespace NamespaceChatCompletionsParams {
     export interface Reranking {
       enabled?: boolean;
 
+      /**
+       * Minimum reranker relevance score a chunk must reach to be returned. When
+       * omitted, falls back to the instance-level score_threshold, then to 0.4.
+       */
       match_threshold?: number;
 
       model?: string;
@@ -1269,6 +1273,10 @@ export namespace NamespaceSearchParams {
     export interface Reranking {
       enabled?: boolean;
 
+      /**
+       * Minimum reranker relevance score a chunk must reach to be returned. When
+       * omitted, falls back to the instance-level score_threshold, then to 0.4.
+       */
       match_threshold?: number;
 
       model?: string;

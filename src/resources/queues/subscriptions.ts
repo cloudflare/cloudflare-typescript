@@ -1095,6 +1095,11 @@ export interface SubscriptionListParams extends V4PagePaginationArrayParams {
    * Query param: Field to sort by
    */
   order?: 'created_at' | 'name' | 'enabled' | 'source';
+
+  /**
+   * Query param: Filter event subscriptions by destination queue ID.
+   */
+  queue_id?: string;
 }
 
 export interface SubscriptionDeleteParams {

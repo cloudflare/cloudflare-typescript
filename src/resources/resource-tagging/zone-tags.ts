@@ -44,8 +44,9 @@ export class BaseZoneTags extends APIResource {
    * Removes all tags from a specific zone-level resource.
    */
   delete(params: ZoneTagDeleteParams, options?: RequestOptions): APIPromise<void> {
-    const { zone_id, 'If-Match': ifMatch } = params;
+    const { zone_id, resource_id, resource_type, access_application_id, 'If-Match': ifMatch } = params;
     return this._client.delete(path`/zones/${zone_id}/tags`, {
+      query: { resource_id, resource_type, access_application_id },
       ...options,
       headers: buildHeaders([
         { Accept: '*/*', ...(ifMatch != null ? { 'If-Match': ifMatch } : undefined) },
@@ -84,6 +85,7 @@ export type ZoneTagUpdateResponse =
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectAlertingPolicy
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectAlertingWebhook
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectAPIGatewayOperation
+  | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectAppLibraryApplication
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectCloudflaredTunnel
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectCustomCertificate
   | ZoneTagUpdateResponse.ResourceTaggingTaggedResourceObjectCustomHostname
@@ -638,6 +640,49 @@ export namespace ZoneTagUpdateResponse {
      * Zone ID is required only for zone-level resources
      */
     zone_id: string;
+
+    /**
+     * Monotonic version of the resource's tags: the timestamp assigned when the tags
+     * were last written. Returned by read endpoints, by 2PC prepare (the version that
+     * will be assigned on commit, unless a concurrent write lands first, in which case
+     * a newer version is assigned), and by 2PC commit (the authoritative committed
+     * version). Omitted for untagged resources and delete commits: a deleted resource
+     * has no current version, and deletions are ordered by event order rather than by
+     * version.
+     */
+    tags_updated_at?: string;
+  }
+
+  /**
+   * Response for app_library_application resources
+   */
+  export interface ResourceTaggingTaggedResourceObjectAppLibraryApplication {
+    /**
+     * Identifies the unique resource.
+     */
+    id: string;
+
+    /**
+     * ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>"
+     * where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the
+     * tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients
+     * should treat ETags as opaque strings and pass them back via the If-Match header
+     * on write operations.
+     */
+    etag: string;
+
+    /**
+     * Human-readable name of the resource.
+     */
+    name: string;
+
+    /**
+     * Contains key-value pairs of tags. Keys may contain at most 256 characters.
+     * Values may contain at most 1024 characters and may be empty for key-only tags.
+     */
+    tags: { [key: string]: string };
+
+    type: 'app_library_application';
 
     /**
      * Monotonic version of the resource's tags: the timestamp assigned when the tags
@@ -2204,6 +2249,7 @@ export type ZoneTagGetResponse =
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectAlertingPolicy
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectAlertingWebhook
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectAPIGatewayOperation
+  | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectAppLibraryApplication
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectCloudflaredTunnel
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectCustomCertificate
   | ZoneTagGetResponse.ResourceTaggingTaggedResourceObjectCustomHostname
@@ -2758,6 +2804,49 @@ export namespace ZoneTagGetResponse {
      * Zone ID is required only for zone-level resources
      */
     zone_id: string;
+
+    /**
+     * Monotonic version of the resource's tags: the timestamp assigned when the tags
+     * were last written. Returned by read endpoints, by 2PC prepare (the version that
+     * will be assigned on commit, unless a concurrent write lands first, in which case
+     * a newer version is assigned), and by 2PC commit (the authoritative committed
+     * version). Omitted for untagged resources and delete commits: a deleted resource
+     * has no current version, and deletions are ordered by event order rather than by
+     * version.
+     */
+    tags_updated_at?: string;
+  }
+
+  /**
+   * Response for app_library_application resources
+   */
+  export interface ResourceTaggingTaggedResourceObjectAppLibraryApplication {
+    /**
+     * Identifies the unique resource.
+     */
+    id: string;
+
+    /**
+     * ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>"
+     * where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the
+     * tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients
+     * should treat ETags as opaque strings and pass them back via the If-Match header
+     * on write operations.
+     */
+    etag: string;
+
+    /**
+     * Human-readable name of the resource.
+     */
+    name: string;
+
+    /**
+     * Contains key-value pairs of tags. Keys may contain at most 256 characters.
+     * Values may contain at most 1024 characters and may be empty for key-only tags.
+     */
+    tags: { [key: string]: string };
+
+    type: 'app_library_application';
 
     /**
      * Monotonic version of the resource's tags: the timestamp assigned when the tags
@@ -4400,6 +4489,33 @@ export interface ZoneTagDeleteParams {
    * Path param: Zone ID is required only for zone-level resources
    */
   zone_id: string;
+
+  /**
+   * Query param: The ID of the resource to remove tags from.
+   */
+  resource_id: string;
+
+  /**
+   * Query param: The type of the resource.
+   */
+  resource_type:
+    | 'access_application_policy'
+    | 'api_gateway_operation'
+    | 'custom_certificate'
+    | 'custom_hostname'
+    | 'dns_record'
+    | 'healthcheck'
+    | 'load_balancer'
+    | 'managed_client_certificate'
+    | 'worker_route'
+    | 'zone'
+    | 'zone_ruleset';
+
+  /**
+   * Query param: Access application ID identifier. Required for
+   * access_application_policy resources.
+   */
+  access_application_id?: string;
 
   /**
    * Header param: ETag value for optimistic concurrency control. When provided, the

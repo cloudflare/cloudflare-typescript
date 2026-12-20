@@ -203,7 +203,7 @@ export declare namespace ConnectivityPrecheckSourceParams {
     /**
      * Body param
      */
-    jurisdiction?: 'default' | 'eu' | 'us' | 'fedramp';
+    jurisdiction?: 'default' | 'eu' | 'us' | 'fedramp' | null;
 
     /**
      * Body param
@@ -249,7 +249,7 @@ export interface ConnectivityPrecheckTargetParams {
   /**
    * Body param
    */
-  jurisdiction?: 'default' | 'eu' | 'us' | 'fedramp';
+  jurisdiction?: 'default' | 'eu' | 'us' | 'fedramp' | null;
 }
 
 export namespace ConnectivityPrecheckTargetParams {

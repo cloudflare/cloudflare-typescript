@@ -55,6 +55,17 @@ import {
 } from './holds';
 import * as NELAPI from './nel';
 import { BaseNEL, NEL as NELResource, NELEditParams, NELGetParams, Setting } from './nel';
+import * as OhttpGatewayAPI from './ohttp-gateway';
+import {
+  BaseOhttpGateway,
+  OhttpGateway,
+  OhttpGatewayCreateParams,
+  OhttpGatewayCreateResponse,
+  OhttpGatewayDeleteParams,
+  OhttpGatewayDeleteResponse,
+  OhttpGatewayGetParams,
+  OhttpGatewayGetResponse,
+} from './ohttp-gateway';
 import * as PlansAPI from './plans';
 import {
   AvailableRatePlan,
@@ -280,6 +291,7 @@ export class Zones extends BaseZones {
   subscriptions: SubscriptionsAPI.Subscriptions = new SubscriptionsAPI.Subscriptions(this._client);
   plans: PlansAPI.Plans = new PlansAPI.Plans(this._client);
   ratePlans: RatePlansAPI.RatePlans = new RatePlansAPI.RatePlans(this._client);
+  ohttpGateway: OhttpGatewayAPI.OhttpGateway = new OhttpGatewayAPI.OhttpGateway(this._client);
   entitlements: EntitlementsAPI.Entitlements = new EntitlementsAPI.Entitlements(this._client);
   ct: CTAPI.CT = new CTAPI.CT(this._client);
 }
@@ -755,6 +767,8 @@ Zones.Plans = Plans;
 Zones.BasePlans = BasePlans;
 Zones.RatePlans = RatePlans;
 Zones.BaseRatePlans = BaseRatePlans;
+Zones.OhttpGateway = OhttpGateway;
+Zones.BaseOhttpGateway = BaseOhttpGateway;
 Zones.Entitlements = Entitlements;
 Zones.BaseEntitlements = BaseEntitlements;
 Zones.CT = CT;
@@ -926,6 +940,17 @@ export declare namespace Zones {
     type RatePlanGetResponse as RatePlanGetResponse,
     type RatePlanGetResponsesSinglePage as RatePlanGetResponsesSinglePage,
     type RatePlanGetParams as RatePlanGetParams,
+  };
+
+  export {
+    OhttpGateway as OhttpGateway,
+    BaseOhttpGateway as BaseOhttpGateway,
+    type OhttpGatewayCreateResponse as OhttpGatewayCreateResponse,
+    type OhttpGatewayDeleteResponse as OhttpGatewayDeleteResponse,
+    type OhttpGatewayGetResponse as OhttpGatewayGetResponse,
+    type OhttpGatewayCreateParams as OhttpGatewayCreateParams,
+    type OhttpGatewayDeleteParams as OhttpGatewayDeleteParams,
+    type OhttpGatewayGetParams as OhttpGatewayGetParams,
   };
 
   export {

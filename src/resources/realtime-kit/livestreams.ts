@@ -115,6 +115,34 @@ export class BaseLivestreams extends APIResource {
   }
 
   /**
+   * Returns livestream session details for the given meeting ID. Retreive the
+   * meeting ID using the `Create a meeting` API.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.livestreams.getLivestreamSessionDetailsForMeeting(
+   *     '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *     {
+   *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+   *     },
+   *   );
+   * ```
+   */
+  getLivestreamSessionDetailsForMeeting(
+    meetingID: string,
+    params: LivestreamGetLivestreamSessionDetailsForMeetingParams,
+    options?: RequestOptions,
+  ): APIPromise<LivestreamGetLivestreamSessionDetailsForMeetingResponse> {
+    const { account_id, app_id, ...query } = params;
+    return this._client.get(
+      path`/accounts/${account_id}/realtime/kit/${app_id}/meetings/${meetingID}/livestream`,
+      { query, ...options },
+    );
+  }
+
+  /**
    * Returns livestream session details for the given livestream session ID. Retrieve
    * the `livestream_session_id`using the
    * `Fetch livestream session details using a session ID` API.
@@ -167,6 +195,34 @@ export class BaseLivestreams extends APIResource {
     const { account_id, app_id, ...query } = params;
     return this._client.get(
       path`/accounts/${account_id}/realtime/kit/${app_id}/livestreams/${livestreamID}`,
+      { query, ...options },
+    );
+  }
+
+  /**
+   * Returns livestream session details for the given session ID. Retreive the
+   * session ID using the `Fetch all sessions of an App` API.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.livestreams.getLivestreamSessionsForSession(
+   *     '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+   *     {
+   *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+   *       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+   *     },
+   *   );
+   * ```
+   */
+  getLivestreamSessionsForSession(
+    sessionID: string,
+    params: LivestreamGetLivestreamSessionsForSessionParams,
+    options?: RequestOptions,
+  ): APIPromise<LivestreamGetLivestreamSessionsForSessionResponse> {
+    const { account_id, app_id, ...query } = params;
+    return this._client.get(
+      path`/accounts/${account_id}/realtime/kit/${app_id}/sessions/${sessionID}/livestream-sessions`,
       { query, ...options },
     );
   }
@@ -548,6 +604,152 @@ export namespace LivestreamGetLivestreamAnalyticsDaywiseResponse {
   }
 }
 
+export interface LivestreamGetLivestreamSessionDetailsForMeetingResponse {
+  data: LivestreamGetLivestreamSessionDetailsForMeetingResponse.Data;
+
+  success: boolean;
+}
+
+export namespace LivestreamGetLivestreamSessionDetailsForMeetingResponse {
+  export interface Data {
+    data: Data.Data;
+
+    paging: Data.Paging;
+  }
+
+  export namespace Data {
+    export interface Data {
+      livestream: Data.Livestream;
+
+      sessions: Array<Data.Session>;
+    }
+
+    export namespace Data {
+      export interface Livestream {
+        /**
+         * ID of the livestream.
+         */
+        id: string;
+
+        /**
+         * Timestamp the livestream was created at, in ISO format.
+         */
+        created_at: string;
+
+        /**
+         * Specifies if the livestream is disabled.
+         */
+        disabled: boolean;
+
+        /**
+         * ID of the underlying Cloudflare Stream live input.
+         */
+        external_id: string;
+
+        /**
+         * The server URL to which the RTMP encoder sends the video and audio data.
+         */
+        ingest_server: string;
+
+        /**
+         * Specifies if the livestream is ingested manually by an RTMP encoder.
+         */
+        manual_ingest: boolean;
+
+        /**
+         * ID of the meeting being livestreamed, if any.
+         */
+        meeting_id: string | null;
+
+        /**
+         * Name of the livestream.
+         */
+        name: string | null;
+
+        /**
+         * The web address that viewers can use to watch the livestream.
+         */
+        playback_url: string;
+
+        /**
+         * Status of the livestream.
+         */
+        status: 'LIVE' | 'IDLE' | 'ERRORED' | 'INVOKED' | 'METRICS_READY';
+
+        /**
+         * Unique key for accessing each livestream. Empty if the livestream is disabled.
+         */
+        stream_key: string;
+
+        /**
+         * Timestamp the livestream was last updated at, in ISO format.
+         */
+        updated_at: string;
+      }
+
+      export interface Session {
+        /**
+         * ID of the livestream session.
+         */
+        id: string;
+
+        /**
+         * Timestamp the livestream session was created at, in ISO format.
+         */
+        created_at: string;
+
+        /**
+         * Error message, if the livestream session failed.
+         */
+        err_message: string | null;
+
+        /**
+         * The time duration for which the input was given or the meeting was streamed.
+         */
+        ingest_seconds: number;
+
+        /**
+         * Timestamp the livestream session was invoked at, in ISO format.
+         */
+        invoked_time: string | null;
+
+        /**
+         * ID of the livestream.
+         */
+        livestream_id: string;
+
+        /**
+         * Timestamp the livestream session started at, in ISO format.
+         */
+        started_time: string | null;
+
+        /**
+         * Timestamp the livestream session stopped at, in ISO format.
+         */
+        stopped_time: string | null;
+
+        /**
+         * Timestamp the livestream session was last updated at, in ISO format.
+         */
+        updated_at: string;
+
+        /**
+         * The total view time for which the viewers watched the stream.
+         */
+        viewer_seconds: number;
+      }
+    }
+
+    export interface Paging {
+      end_offset: number;
+
+      start_offset: number;
+
+      total_count: number;
+    }
+  }
+}
+
 export interface LivestreamGetLivestreamSessionDetailsForSessionIDResponse {
   data: LivestreamGetLivestreamSessionDetailsForSessionIDResponse.Data;
 
@@ -745,6 +947,82 @@ export namespace LivestreamGetLivestreamSessionForLivestreamIDResponse {
     start_offset: number;
 
     total_count: number;
+  }
+}
+
+export interface LivestreamGetLivestreamSessionsForSessionResponse {
+  data: LivestreamGetLivestreamSessionsForSessionResponse.Data;
+
+  success: boolean;
+}
+
+export namespace LivestreamGetLivestreamSessionsForSessionResponse {
+  export interface Data {
+    data: Array<Data.Data>;
+
+    paging: Data.Paging;
+  }
+
+  export namespace Data {
+    export interface Data {
+      /**
+       * ID of the livestream session.
+       */
+      id: string;
+
+      /**
+       * Timestamp the livestream session was created at, in ISO format.
+       */
+      created_at: string;
+
+      /**
+       * Error message, if the livestream session failed.
+       */
+      err_message: string | null;
+
+      /**
+       * The time duration for which the input was given or the meeting was streamed.
+       */
+      ingest_seconds: number;
+
+      /**
+       * Timestamp the livestream session was invoked at, in ISO format.
+       */
+      invoked_time: string | null;
+
+      /**
+       * ID of the livestream.
+       */
+      livestream_id: string;
+
+      /**
+       * Timestamp the livestream session started at, in ISO format.
+       */
+      started_time: string | null;
+
+      /**
+       * Timestamp the livestream session stopped at, in ISO format.
+       */
+      stopped_time: string | null;
+
+      /**
+       * Timestamp the livestream session was last updated at, in ISO format.
+       */
+      updated_at: string;
+
+      /**
+       * The total view time for which the viewers watched the stream.
+       */
+      viewer_seconds: number;
+    }
+
+    export interface Paging {
+      end_offset: number;
+
+      start_offset: number;
+
+      total_count: number;
+    }
   }
 }
 
@@ -1073,6 +1351,29 @@ export interface LivestreamGetLivestreamAnalyticsDaywiseParams {
   start_time?: number;
 }
 
+export interface LivestreamGetLivestreamSessionDetailsForMeetingParams {
+  /**
+   * Path param: The account identifier tag.
+   */
+  account_id: string;
+
+  /**
+   * Path param: The app identifier tag.
+   */
+  app_id: string;
+
+  /**
+   * Query param: The page number from which you want your page search results to be
+   * displayed.
+   */
+  page_no?: number;
+
+  /**
+   * Query param: Number of results per page.
+   */
+  per_page?: number;
+}
+
 export interface LivestreamGetLivestreamSessionDetailsForSessionIDParams {
   /**
    * The account identifier tag.
@@ -1086,6 +1387,29 @@ export interface LivestreamGetLivestreamSessionDetailsForSessionIDParams {
 }
 
 export interface LivestreamGetLivestreamSessionForLivestreamIDParams {
+  /**
+   * Path param: The account identifier tag.
+   */
+  account_id: string;
+
+  /**
+   * Path param: The app identifier tag.
+   */
+  app_id: string;
+
+  /**
+   * Query param: The page number from which you want your page search results to be
+   * displayed.
+   */
+  page_no?: number;
+
+  /**
+   * Query param: Number of results per page.
+   */
+  per_page?: number;
+}
+
+export interface LivestreamGetLivestreamSessionsForSessionParams {
   /**
    * Path param: The account identifier tag.
    */
@@ -1191,8 +1515,10 @@ export declare namespace Livestreams {
     type LivestreamGetAllLivestreamsResponse as LivestreamGetAllLivestreamsResponse,
     type LivestreamGetLivestreamAnalyticsCompleteResponse as LivestreamGetLivestreamAnalyticsCompleteResponse,
     type LivestreamGetLivestreamAnalyticsDaywiseResponse as LivestreamGetLivestreamAnalyticsDaywiseResponse,
+    type LivestreamGetLivestreamSessionDetailsForMeetingResponse as LivestreamGetLivestreamSessionDetailsForMeetingResponse,
     type LivestreamGetLivestreamSessionDetailsForSessionIDResponse as LivestreamGetLivestreamSessionDetailsForSessionIDResponse,
     type LivestreamGetLivestreamSessionForLivestreamIDResponse as LivestreamGetLivestreamSessionForLivestreamIDResponse,
+    type LivestreamGetLivestreamSessionsForSessionResponse as LivestreamGetLivestreamSessionsForSessionResponse,
     type LivestreamGetMeetingActiveLivestreamsResponse as LivestreamGetMeetingActiveLivestreamsResponse,
     type LivestreamGetOrgAnalyticsResponse as LivestreamGetOrgAnalyticsResponse,
     type LivestreamStartLivestreamingAMeetingResponse as LivestreamStartLivestreamingAMeetingResponse,
@@ -1201,8 +1527,10 @@ export declare namespace Livestreams {
     type LivestreamGetAllLivestreamsParams as LivestreamGetAllLivestreamsParams,
     type LivestreamGetLivestreamAnalyticsCompleteParams as LivestreamGetLivestreamAnalyticsCompleteParams,
     type LivestreamGetLivestreamAnalyticsDaywiseParams as LivestreamGetLivestreamAnalyticsDaywiseParams,
+    type LivestreamGetLivestreamSessionDetailsForMeetingParams as LivestreamGetLivestreamSessionDetailsForMeetingParams,
     type LivestreamGetLivestreamSessionDetailsForSessionIDParams as LivestreamGetLivestreamSessionDetailsForSessionIDParams,
     type LivestreamGetLivestreamSessionForLivestreamIDParams as LivestreamGetLivestreamSessionForLivestreamIDParams,
+    type LivestreamGetLivestreamSessionsForSessionParams as LivestreamGetLivestreamSessionsForSessionParams,
     type LivestreamGetMeetingActiveLivestreamsParams as LivestreamGetMeetingActiveLivestreamsParams,
     type LivestreamGetOrgAnalyticsParams as LivestreamGetOrgAnalyticsParams,
     type LivestreamStartLivestreamingAMeetingParams as LivestreamStartLivestreamingAMeetingParams,

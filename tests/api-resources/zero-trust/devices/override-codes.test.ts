@@ -30,6 +30,34 @@ const runTests = (
   client: PartialCloudflare<{ zeroTrust: { devices: { overrideCodes: BaseOverrideCodes } } }>,
 ) => {
   // TODO: investigate prism error for invalid security scheme used
+  test.skip('create: only required params', async () => {
+    const responsePromise = client.zeroTrust.devices.overrideCodes.create({
+      account_id: 'account_id',
+      duration_hours: 1,
+      scope: 'account',
+      type: 'uninstall_protection',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // TODO: investigate prism error for invalid security scheme used
+  test.skip('create: required and optional params', async () => {
+    const response = await client.zeroTrust.devices.overrideCodes.create({
+      account_id: 'account_id',
+      duration_hours: 1,
+      scope: 'account',
+      type: 'uninstall_protection',
+      device_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+    });
+  });
+
+  // TODO: investigate prism error for invalid security scheme used
   test.skip('list: only required params', async () => {
     const responsePromise = client.zeroTrust.devices.overrideCodes.list(
       'f174e90a-fafe-4643-bbbc-4a0ed4fc8415',

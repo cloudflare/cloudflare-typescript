@@ -30,7 +30,6 @@ const runTests = (client: PartialCloudflare<{ ssl: { verification: BaseVerificat
   test('edit: only required params', async () => {
     const responsePromise = client.ssl.verification.edit('a77f8bd7-3b47-46b4-a6f1-75cf98109948', {
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
-      validation_method: 'txt',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);

@@ -1,5 +1,189 @@
 # Changelog
 
+## 7.5.0 (2026-12-01)
+
+Full Changelog: [v7.4.0...v7.5.0](https://github.com/cloudflare/cloudflare-typescript/compare/v7.4.0...v7.5.0)
+
+This release adds the Analytics Engine SQL, Workers Observability issues and agent
+traces, Zero Trust regions and trust settings, Firewall payload logging, and Zone OHTTP
+gateway APIs, plus new methods across AI Gateway, Realtime Kit, Workers for Platforms,
+and Zero Trust devices. It also changes pagination for several `list()` methods and
+removes or renames a number of request and response fields. See the
+[v7.5.0 Migration Guide](./docs/migration-guides/v7.5.0-migration-guide.md) before
+upgrading. The `cloudflare migrate` tool has not been updated for these changes;
+affected call sites must be updated by hand.
+
+---
+
+### Breaking Changes
+
+#### Removed Methods
+
+- `cloudforceOne.threatEvents.bulkCreateRelationships()` -- removed along with the
+  `ThreatEventBulkCreateRelationshipsParams` and `ThreatEventBulkCreateRelationshipsResponse` types
+
+#### Pagination and return type changes
+
+The following `list()` methods changed pagination type. Auto-pagination
+(`for await (const item of ...)`) continues to work, but code that reads
+page-level fields or assigns the page to a typed variable must be updated:
+
+| Method | Before | After |
+|--------|--------|-------|
+| `hostnames.settings.tls.list()` | `TLSListResponsesSinglePage` | `TLSListResponsesV4PagePaginationArray` |
+| `keylessCertificates.list()` | `KeylessCertificatesSinglePage` | `KeylessCertificatesV4PagePaginationArray` |
+| `mtlsCertificates.list()` | `MTLSCertificatesSinglePage` | `MTLSCertificatesV4PagePaginationArray` |
+| `originTLSClientAuth.list()` | `OriginTLSClientAuthListResponsesSinglePage` | `OriginTLSClientAuthListResponsesV4PagePaginationArray` |
+| `originTLSClientAuth.hostnameCertificates.list()` | `HostnameCertificateListResponsesSinglePage` | `HostnameCertificateListResponsesV4PagePaginationArray` |
+| `originTLSClientAuth.zoneCertificates.list()` | `ZoneCertificateListResponsesSinglePage` | `ZoneCertificateListResponsesV4PagePaginationArray` |
+| `pages.projects.domains.list()` | `DomainListResponsesSinglePage` | `DomainListResponsesV4PagePaginationArray` |
+| `queues.list()` | `QueuesSinglePage` | `QueuesV4PagePaginationArray` |
+| `zeroTrust.networks.virtualNetworks.list()` | `VirtualNetworksSinglePage` | `VirtualNetworksV4PagePaginationArray` |
+| `tenants.accounts.list()` | `AccountListResponsesV4PagePaginationArray` | `AccountListResponsesSinglePage` |
+| `zeroTrust.devices.deploymentGroups.list()` | `DeploymentGroupsV4PagePaginationArray` | `DeploymentGroupListResponse` (no longer paginated) |
+
+The `...SinglePage` / `...V4PagePaginationArray` type aliases that were replaced
+have been removed. `tenants.accounts.list()` and `zeroTrust.devices.deploymentGroups.list()`
+no longer accept `page` and `per_page`. `DeploymentGroupListResponse` is
+`Array<DeploymentGroup>`.
+
+Other return type changes:
+
+- `web3.hostnames.ipfsUniversalPaths.contentLists.entries.list()` now returns
+  `EntryListResponse` (previously `EntryListResponse | null`).
+
+#### Removed and renamed request params
+
+- `accounts.update()` -- `type` removed.
+- `alerting.destinations.webhooks.update()` -- `url` and `secret` removed.
+- `dns.settings.zone.edit()` and `dns.settings.account.edit()` (`zone_defaults`) --
+  `foundation_dns` removed (also removed from the `get()` and `edit()` responses).
+- `originCACertificates.list()` -- `limit` and `offset` removed; use `page` and `per_page`.
+- `stream.webhooks.update()` -- the duplicate `notification_url` body param was removed; use
+  `notificationUrl`.
+- `turnstile.widgets.create()` -- the unused `direction`, `filter`, `order`, `page`, and
+  `per_page` params were removed.
+- `turnstile.widgets.update()` -- `region` removed; a widget's region can only be set at creation.
+- `zeroTrust.networks.subnets.warp.edit()` -- `network` removed.
+- `realtimeKit.activeSession.kickParticipants()` -- `participant_ids` is now required and
+  `custom_participant_ids` was removed.
+- `securityTXT.update()` -- `contact` and `expires` are now required.
+- `cloudforceOne.threatSignals.articles.list()` and `cloudforceOne.threatSignals.search.search()` --
+  `feed_id` is now `Array<string>` instead of `string`.
+- `pipelines.list()` -- `per_page` is now a `number` instead of a `string`.
+- `zeroTrust.casb.applications.list()` -- `environment` is now `'fedramp' | 'standard'` instead
+  of `string`.
+- `urlScanner.scans.create()` -- `CD`, `CW`, `GD`, `GU`, `HT`, `LR`, `MA`, and `MM` are no longer
+  accepted `country` values.
+
+#### Removed and renamed response fields
+
+- `calls.turn.create()` -- `TURNCreateResponse.key` renamed to `secret`.
+- `realtimeKit.sessions.getSessionTranscripts()` -- `sessionId` renamed to `session_id`.
+- `ssl.certificatePacks.create()` -- `CertificatePackCreateResponse` no longer includes
+  `certificates`, `cloudflare_branding`, `dcv_delegation_records`, `primary_certificate`,
+  `validation_errors`, or `validation_records`, and its nested `Certificate`,
+  `DCVDelegationRecord`, `ValidationError`, and `ValidationRecord` types were removed. Use
+  `ssl.certificatePacks.get()` for the full certificate pack.
+- `customHostnames` -- `custom_certificate` and `custom_key` were removed from the `ssl` object
+  in create, edit, get, and list responses (and in the `certificatePack.certificates.update()`
+  response).
+- `networkInterconnects.interconnects` -- `account` and `owner` were removed from the physical
+  and GCP partner interconnect bodies in create, get, and list responses.
+- `realtimeKit.activeSession.kickParticipants()` -- kicked participant entries no longer include
+  `created_at`, `updated_at`, `email`, `name`, or `picture`.
+- `securityTXT.get()` -- `contact` and `expires` are no longer optional.
+- `zones.holds` -- `ZoneHold.include_subdomains` is now `boolean` instead of `string`.
+- Fields that are now optional or nullable: `originCACertificates` `csr`, `hostnames`,
+  `request_type`, and `requested_validity`; `acm.customTrustStore` `updated_at`;
+  `googleTagGateway.config` `hideOriginalIp`; `radar.entities.asns` `confidenceLevel`;
+  `r2.temporaryCredentials` `TemporaryCredential.permission`; the `end` field of workflow instance steps; `ended_at` in Realtime Kit sessions and
+  active sessions; and `bgp` / `bgp_mode` in `networkInterconnects.cnis`.
+- `zeroTrust.riskScoring.get()` -- `event_details` is now `{ [key: string]: unknown }`
+  instead of `unknown`.
+
+#### Union member renumbering
+
+New variants were added in the middle of some unions, so the numbered
+`...UnionMemberN` interfaces now refer to different shapes. Code that imports these
+interfaces must be updated; code that passes object literals or narrows on a
+discriminator field is unaffected.
+
+- `cloudforceOne.threatEvents.list()` `search` filters (new `notIn` and `containsAny` operators).
+- `workflows.versions` graph nodes (new step runner and dynamic step nodes).
+- `realtimeKit.meetings` and `realtimeKit.recordings` storage configuration (new `cloudflare`
+  storage type).
+
+---
+
+### Features
+
+#### Analytics Engine
+
+Added a new top-level `analyticsEngine` resource.
+
+- `analyticsEngine.sql.query()`
+
+#### Workers Observability
+
+- `workers.observability.issues.update()`, `.list()`, `.add()`, `.get()`, `.group()`, `.notify()`,
+  `.occurrences()`, `.remove()`, `.summary()`, `.ungroup()`
+- `workers.observability.issues.automations.create()`, `.update()`, `.list()`, `.delete()`, `.get()`
+- `workers.observability.agents.traces.list()`, `.events()`, `.get()`
+
+#### Zero Trust
+
+- `zeroTrust.regions.update()`, `.list()`, `.delete()`, `.get()`
+- `zeroTrust.organizations.trustSettings.update()`, `.delete()`, `.get()`, `.replace()`
+- `zeroTrust.devices.devices.update()`
+- `zeroTrust.devices.overrideCodes.create()`
+- `zeroTrust.tunnels.cloudflared.configurations.delete()`
+
+#### Other new resources
+
+- `firewall.payloadLogging.update()`, `.delete()`, `.get()`
+- `zones.ohttpGateway.create()`, `.delete()`, `.get()`
+- `securityCenter.state.update()`, `.get()`
+- `browserRendering.script.create()`, `.execute()`
+- `customPages.previewTokens.create()`
+- `alerting.policies.email.details()`, `.unsubscribe()`
+
+#### New methods on existing resources
+
+- `addressing.addressMaps.zones.update()`, `.delete()`
+- `aiGateway.billing.topup.eligibility()`, `.getEligibility()`, `.limits()`
+- `alerting.policies.test()`
+- `containers.usage()`
+- `emailSecurity.submissions.create()`
+- `networkInterconnects.interconnects.loaDefaultName()`
+- `realtimeKit.activeSession.muteParticipants()`, `.muteAllParticipants()`
+- `realtimeKit.apps.getAppByID()`, `.updateAppByID()`
+- `realtimeKit.livestreams.getLivestreamSessionDetailsForMeeting()`, `.getLivestreamSessionsForSession()`
+- `realtimeKit.meetings.replaceParticipant()`, `.revokeParticipantToken()`
+- `realtimeKit.webhooks.getAllWebhooks()`
+- `workersForPlatforms.dispatch.namespaces.update()`, `.edit()`
+
+#### Other additions
+
+- Workers: new `worker_loader` binding type.
+- Zones: new `avif` zone setting.
+- Resource tagging: new `app_library_application` tagged resource type.
+- Bot management: new `site_insights_sharing_enabled` setting.
+- Queues: `queues.create()` accepts `settings` (`delivery_delay`, `message_retention_period`).
+- Realtime Kit: recordings support the `cloudflare` storage type.
+
+---
+
+### Bug Fixes
+
+- **workers:** `workers.scripts.content.get()` and
+  `workersForPlatforms.dispatch.namespaces.scripts.content.get()` now send `Accept: */*`
+  instead of the invalid `Accept: string`. Both still return a raw `Response`.
+- **workers:** `workers.beta.workers.versions.profile()` now sends
+  `Accept: application/protobuf`.
+- **publishing:** npm releases are published via OIDC trusted publishing.
+
+
 ## 7.4.0 (2026-11-05)
 
 Full Changelog: [v7.3.0...v7.4.0](https://github.com/cloudflare/cloudflare-typescript/compare/v7.3.0...v7.4.0)

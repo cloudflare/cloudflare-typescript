@@ -23,7 +23,7 @@ import {
   VirtualNetworkGetParams,
   VirtualNetworkListParams,
   VirtualNetworks,
-  VirtualNetworksSinglePage,
+  VirtualNetworksV4PagePaginationArray,
 } from './virtual-networks';
 import * as RoutesAPI from './routes/routes';
 import {
@@ -83,7 +83,7 @@ export declare namespace Networks {
     VirtualNetworks as VirtualNetworks,
     BaseVirtualNetworks as BaseVirtualNetworks,
     type VirtualNetwork as VirtualNetwork,
-    type VirtualNetworksSinglePage as VirtualNetworksSinglePage,
+    type VirtualNetworksV4PagePaginationArray as VirtualNetworksV4PagePaginationArray,
     type VirtualNetworkCreateParams as VirtualNetworkCreateParams,
     type VirtualNetworkListParams as VirtualNetworkListParams,
     type VirtualNetworkDeleteParams as VirtualNetworkDeleteParams,

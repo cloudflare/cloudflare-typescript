@@ -44,7 +44,6 @@ const runTests = (client: PartialCloudflare<{ dns: { settings: { zone: BaseZone 
     const response = await client.dns.settings.zone.edit({
       zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
       flatten_all_cnames: false,
-      foundation_dns: false,
       internal_dns: { reference_zone_id: 'reference_zone_id' },
       multi_provider: false,
       nameservers: { type: 'cloudflare.standard' },

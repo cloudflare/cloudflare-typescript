@@ -7,7 +7,7 @@ import * as AccountsAPI from './accounts';
 import {
   AccountListParams,
   AccountListResponse,
-  AccountListResponsesV4PagePaginationArray,
+  AccountListResponsesSinglePage,
   Accounts,
   BaseAccounts,
   TenantAccount,
@@ -44,7 +44,7 @@ export declare namespace Tenants {
     BaseAccounts as BaseAccounts,
     type TenantAccount as TenantAccount,
     type AccountListResponse as AccountListResponse,
-    type AccountListResponsesV4PagePaginationArray as AccountListResponsesV4PagePaginationArray,
+    type AccountListResponsesSinglePage as AccountListResponsesSinglePage,
     type AccountListParams as AccountListParams,
   };
 

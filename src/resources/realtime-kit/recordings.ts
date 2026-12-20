@@ -91,7 +91,8 @@ export class BaseRecordings extends APIResource {
   }
 
   /**
-   * Pause/Resume/Stop a given recording ID.
+   * Pause/Resume/Stop a given recording ID. A recording can stay paused for a
+   * maximum of 12 hours. After that, it automatically resumes and finishes.
    *
    * @example
    * ```ts
@@ -365,7 +366,14 @@ export namespace RecordingGetOneRecordingResponse {
 
     stop_reason?: Data.StopReason;
 
-    storage_config?: Data.UnionMember0 | Data.UnionMember1 | Data.UnionMember2 | Data.UnionMember3 | null;
+    storage_config?:
+      | Data.UnionMember0
+      | Data.UnionMember1
+      | Data.UnionMember2
+      | Data.UnionMember3
+      | Data.UnionMember4
+      | Data.UnionMember5
+      | null;
   }
 
   export namespace Data {
@@ -433,6 +441,12 @@ export namespace RecordingGetOneRecordingResponse {
 
     export interface UnionMember0 {
       /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
        * Authentication method used for "sftp" type storage medium
        */
       auth_method?: 'KEY' | 'PASSWORD';
@@ -475,6 +489,14 @@ export namespace RecordingGetOneRecordingResponse {
 
       region: unknown;
 
+      secret: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       /**
        * Authentication method used for "sftp" type storage medium
        */
@@ -500,7 +522,7 @@ export namespace RecordingGetOneRecordingResponse {
        */
       port?: number;
 
-      type?: 'aws' | 'azure' | 'digitalocean';
+      type?: 'aws';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -509,6 +531,56 @@ export namespace RecordingGetOneRecordingResponse {
     }
 
     export interface UnionMember2 {
+      access_key: unknown;
+
+      region: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      type?: 'azure' | 'digitalocean';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember3 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'KEY';
 
       /**
@@ -539,7 +611,7 @@ export namespace RecordingGetOneRecordingResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -547,7 +619,13 @@ export namespace RecordingGetOneRecordingResponse {
       username?: string;
     }
 
-    export interface UnionMember3 {
+    export interface UnionMember4 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'PASSWORD';
 
       /**
@@ -578,7 +656,52 @@ export namespace RecordingGetOneRecordingResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember5 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      /**
+       * Region of the storage medium.
+       */
+      region?: string;
+
+      type?: 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -663,7 +786,14 @@ export namespace RecordingGetRecordingsResponse {
      */
     recording_duration?: number;
 
-    storage_config?: Data.UnionMember0 | Data.UnionMember1 | Data.UnionMember2 | Data.UnionMember3 | null;
+    storage_config?:
+      | Data.UnionMember0
+      | Data.UnionMember1
+      | Data.UnionMember2
+      | Data.UnionMember3
+      | Data.UnionMember4
+      | Data.UnionMember5
+      | null;
   }
 
   export namespace Data {
@@ -711,6 +841,11 @@ export namespace RecordingGetRecordingsResponse {
        * has left the meeting.
        */
       session_keep_alive_time_in_secs?: number;
+
+      /**
+       * SIP dial-in details. `null` if SIP is not enabled for the meeting.
+       */
+      sip?: Meeting.Sip | null;
 
       /**
        * Whether the meeting is `ACTIVE` or `INACTIVE`. Users will not be able to join an
@@ -767,6 +902,8 @@ export namespace RecordingGetRecordingsResponse {
           | RecordingConfig.UnionMember1
           | RecordingConfig.UnionMember2
           | RecordingConfig.UnionMember3
+          | RecordingConfig.UnionMember4
+          | RecordingConfig.UnionMember5
           | null;
 
         video_config?: RecordingConfig.VideoConfig;
@@ -813,6 +950,12 @@ export namespace RecordingGetRecordingsResponse {
 
         export interface UnionMember0 {
           /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id?: string;
+
+          /**
            * Authentication method used for "sftp" type storage medium
            */
           auth_method?: 'KEY' | 'PASSWORD';
@@ -855,6 +998,14 @@ export namespace RecordingGetRecordingsResponse {
 
           region: unknown;
 
+          secret: unknown;
+
+          /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id?: string;
+
           /**
            * Authentication method used for "sftp" type storage medium
            */
@@ -880,7 +1031,7 @@ export namespace RecordingGetRecordingsResponse {
            */
           port?: number;
 
-          type?: 'aws' | 'azure' | 'digitalocean';
+          type?: 'aws';
 
           /**
            * SSH destination server username for SFTP type storage medium
@@ -889,6 +1040,56 @@ export namespace RecordingGetRecordingsResponse {
         }
 
         export interface UnionMember2 {
+          access_key: unknown;
+
+          region: unknown;
+
+          /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id?: string;
+
+          /**
+           * Authentication method used for "sftp" type storage medium
+           */
+          auth_method?: 'KEY' | 'PASSWORD';
+
+          /**
+           * Name of the storage medium's bucket.
+           */
+          bucket?: string;
+
+          /**
+           * SSH destination server host for SFTP type storage medium
+           */
+          host?: string;
+
+          /**
+           * Path relative to the bucket root at which the recording will be placed.
+           */
+          path?: string;
+
+          /**
+           * SSH destination server port for SFTP type storage medium
+           */
+          port?: number;
+
+          type?: 'azure' | 'digitalocean';
+
+          /**
+           * SSH destination server username for SFTP type storage medium
+           */
+          username?: string;
+        }
+
+        export interface UnionMember3 {
+          /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id?: string;
+
           auth_method?: 'KEY';
 
           /**
@@ -919,7 +1120,7 @@ export namespace RecordingGetRecordingsResponse {
           /**
            * Type of storage media.
            */
-          type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+          type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
           /**
            * SSH destination server username for SFTP type storage medium
@@ -927,7 +1128,13 @@ export namespace RecordingGetRecordingsResponse {
           username?: string;
         }
 
-        export interface UnionMember3 {
+        export interface UnionMember4 {
+          /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id?: string;
+
           auth_method?: 'PASSWORD';
 
           /**
@@ -958,7 +1165,52 @@ export namespace RecordingGetRecordingsResponse {
           /**
            * Type of storage media.
            */
-          type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+          type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+          /**
+           * SSH destination server username for SFTP type storage medium
+           */
+          username?: string;
+        }
+
+        export interface UnionMember5 {
+          /**
+           * Cloudflare account ID, a 32-character hexadecimal string. Required for
+           * `cloudflare` storage.
+           */
+          account_id: string;
+
+          /**
+           * Authentication method used for "sftp" type storage medium
+           */
+          auth_method?: 'KEY' | 'PASSWORD';
+
+          /**
+           * Name of the storage medium's bucket.
+           */
+          bucket?: string;
+
+          /**
+           * SSH destination server host for SFTP type storage medium
+           */
+          host?: string;
+
+          /**
+           * Path relative to the bucket root at which the recording will be placed.
+           */
+          path?: string;
+
+          /**
+           * SSH destination server port for SFTP type storage medium
+           */
+          port?: number;
+
+          /**
+           * Region of the storage medium.
+           */
+          region?: string;
+
+          type?: 'cloudflare';
 
           /**
            * SSH destination server username for SFTP type storage medium
@@ -1032,9 +1284,35 @@ export namespace RecordingGetRecordingsResponse {
           }
         }
       }
+
+      /**
+       * SIP dial-in details. `null` if SIP is not enabled for the meeting.
+       */
+      export interface Sip {
+        /**
+         * Password for SIP digest authentication. Keep it secret.
+         */
+        password: string;
+
+        /**
+         * SIP URI to dial. Configure it in your SIP provider or PBX.
+         */
+        sip_uri: string;
+
+        /**
+         * Username for SIP digest authentication.
+         */
+        username: string;
+      }
     }
 
     export interface UnionMember0 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       /**
        * Authentication method used for "sftp" type storage medium
        */
@@ -1078,6 +1356,14 @@ export namespace RecordingGetRecordingsResponse {
 
       region: unknown;
 
+      secret: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       /**
        * Authentication method used for "sftp" type storage medium
        */
@@ -1103,7 +1389,7 @@ export namespace RecordingGetRecordingsResponse {
        */
       port?: number;
 
-      type?: 'aws' | 'azure' | 'digitalocean';
+      type?: 'aws';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1112,6 +1398,56 @@ export namespace RecordingGetRecordingsResponse {
     }
 
     export interface UnionMember2 {
+      access_key: unknown;
+
+      region: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      type?: 'azure' | 'digitalocean';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember3 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'KEY';
 
       /**
@@ -1142,7 +1478,7 @@ export namespace RecordingGetRecordingsResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1150,7 +1486,13 @@ export namespace RecordingGetRecordingsResponse {
       username?: string;
     }
 
-    export interface UnionMember3 {
+    export interface UnionMember4 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'PASSWORD';
 
       /**
@@ -1181,7 +1523,52 @@ export namespace RecordingGetRecordingsResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember5 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      /**
+       * Region of the storage medium.
+       */
+      region?: string;
+
+      type?: 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1283,7 +1670,14 @@ export namespace RecordingPauseResumeStopRecordingResponse {
 
     stop_reason?: Data.StopReason;
 
-    storage_config?: Data.UnionMember0 | Data.UnionMember1 | Data.UnionMember2 | Data.UnionMember3 | null;
+    storage_config?:
+      | Data.UnionMember0
+      | Data.UnionMember1
+      | Data.UnionMember2
+      | Data.UnionMember3
+      | Data.UnionMember4
+      | Data.UnionMember5
+      | null;
   }
 
   export namespace Data {
@@ -1351,6 +1745,12 @@ export namespace RecordingPauseResumeStopRecordingResponse {
 
     export interface UnionMember0 {
       /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
        * Authentication method used for "sftp" type storage medium
        */
       auth_method?: 'KEY' | 'PASSWORD';
@@ -1393,6 +1793,14 @@ export namespace RecordingPauseResumeStopRecordingResponse {
 
       region: unknown;
 
+      secret: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       /**
        * Authentication method used for "sftp" type storage medium
        */
@@ -1418,7 +1826,7 @@ export namespace RecordingPauseResumeStopRecordingResponse {
        */
       port?: number;
 
-      type?: 'aws' | 'azure' | 'digitalocean';
+      type?: 'aws';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1427,6 +1835,56 @@ export namespace RecordingPauseResumeStopRecordingResponse {
     }
 
     export interface UnionMember2 {
+      access_key: unknown;
+
+      region: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      type?: 'azure' | 'digitalocean';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember3 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'KEY';
 
       /**
@@ -1457,7 +1915,7 @@ export namespace RecordingPauseResumeStopRecordingResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1465,7 +1923,13 @@ export namespace RecordingPauseResumeStopRecordingResponse {
       username?: string;
     }
 
-    export interface UnionMember3 {
+    export interface UnionMember4 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'PASSWORD';
 
       /**
@@ -1496,7 +1960,52 @@ export namespace RecordingPauseResumeStopRecordingResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember5 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      /**
+       * Region of the storage medium.
+       */
+      region?: string;
+
+      type?: 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1590,7 +2099,14 @@ export namespace RecordingStartRecordingsResponse {
 
     stop_reason?: Data.StopReason;
 
-    storage_config?: Data.UnionMember0 | Data.UnionMember1 | Data.UnionMember2 | Data.UnionMember3 | null;
+    storage_config?:
+      | Data.UnionMember0
+      | Data.UnionMember1
+      | Data.UnionMember2
+      | Data.UnionMember3
+      | Data.UnionMember4
+      | Data.UnionMember5
+      | null;
   }
 
   export namespace Data {
@@ -1658,6 +2174,12 @@ export namespace RecordingStartRecordingsResponse {
 
     export interface UnionMember0 {
       /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
        * Authentication method used for "sftp" type storage medium
        */
       auth_method?: 'KEY' | 'PASSWORD';
@@ -1700,6 +2222,14 @@ export namespace RecordingStartRecordingsResponse {
 
       region: unknown;
 
+      secret: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       /**
        * Authentication method used for "sftp" type storage medium
        */
@@ -1725,7 +2255,7 @@ export namespace RecordingStartRecordingsResponse {
        */
       port?: number;
 
-      type?: 'aws' | 'azure' | 'digitalocean';
+      type?: 'aws';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1734,6 +2264,56 @@ export namespace RecordingStartRecordingsResponse {
     }
 
     export interface UnionMember2 {
+      access_key: unknown;
+
+      region: unknown;
+
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      type?: 'azure' | 'digitalocean';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember3 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'KEY';
 
       /**
@@ -1764,7 +2344,7 @@ export namespace RecordingStartRecordingsResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -1772,7 +2352,13 @@ export namespace RecordingStartRecordingsResponse {
       username?: string;
     }
 
-    export interface UnionMember3 {
+    export interface UnionMember4 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id?: string;
+
       auth_method?: 'PASSWORD';
 
       /**
@@ -1803,7 +2389,52 @@ export namespace RecordingStartRecordingsResponse {
       /**
        * Type of storage media.
        */
-      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+      type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+      /**
+       * SSH destination server username for SFTP type storage medium
+       */
+      username?: string;
+    }
+
+    export interface UnionMember5 {
+      /**
+       * Cloudflare account ID, a 32-character hexadecimal string. Required for
+       * `cloudflare` storage.
+       */
+      account_id: string;
+
+      /**
+       * Authentication method used for "sftp" type storage medium
+       */
+      auth_method?: 'KEY' | 'PASSWORD';
+
+      /**
+       * Name of the storage medium's bucket.
+       */
+      bucket?: string;
+
+      /**
+       * SSH destination server host for SFTP type storage medium
+       */
+      host?: string;
+
+      /**
+       * Path relative to the bucket root at which the recording will be placed.
+       */
+      path?: string;
+
+      /**
+       * SSH destination server port for SFTP type storage medium
+       */
+      port?: number;
+
+      /**
+       * Region of the storage medium.
+       */
+      region?: string;
+
+      type?: 'cloudflare';
 
       /**
        * SSH destination server username for SFTP type storage medium
@@ -2069,6 +2700,8 @@ export interface RecordingStartRecordingsParams {
     | RecordingStartRecordingsParams.UnionMember1
     | RecordingStartRecordingsParams.UnionMember2
     | RecordingStartRecordingsParams.UnionMember3
+    | RecordingStartRecordingsParams.UnionMember4
+    | RecordingStartRecordingsParams.UnionMember5
     | null;
 
   /**
@@ -2145,6 +2778,12 @@ export namespace RecordingStartRecordingsParams {
     access_key?: string;
 
     /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id?: string;
+
+    /**
      * Authentication method used for "sftp" type storage medium
      */
     auth_method?: 'KEY' | 'PASSWORD';
@@ -2188,8 +2827,8 @@ export namespace RecordingStartRecordingsParams {
     region?: string;
 
     /**
-     * Secret key of the storage medium. Similar to `access_key`, it is only writeable
-     * by clients, not readable.
+     * Secret key of the storage medium. Required for `aws` storage. Similar to
+     * `access_key`, it is only writeable by clients, not readable.
      */
     secret?: string;
 
@@ -2205,6 +2844,71 @@ export namespace RecordingStartRecordingsParams {
     access_key: unknown;
 
     region: unknown;
+
+    secret: unknown;
+
+    /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id?: string;
+
+    /**
+     * Authentication method used for "sftp" type storage medium
+     */
+    auth_method?: 'KEY' | 'PASSWORD';
+
+    /**
+     * Name of the storage medium's bucket.
+     */
+    bucket?: string;
+
+    /**
+     * SSH destination server host for SFTP type storage medium
+     */
+    host?: string;
+
+    /**
+     * SSH destination server password for SFTP type storage medium when auth_method is
+     * "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh
+     * private key.
+     */
+    password?: string;
+
+    /**
+     * Path relative to the bucket root at which the recording will be placed.
+     */
+    path?: string;
+
+    /**
+     * SSH destination server port for SFTP type storage medium
+     */
+    port?: number;
+
+    /**
+     * Private key used to login to destination SSH server for SFTP type storage
+     * medium, when auth_method used is "KEY"
+     */
+    private_key?: string;
+
+    type?: 'aws';
+
+    /**
+     * SSH destination server username for SFTP type storage medium
+     */
+    username?: string;
+  }
+
+  export interface UnionMember2 {
+    access_key: unknown;
+
+    region: unknown;
+
+    /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id?: string;
 
     /**
      * Authentication method used for "sftp" type storage medium
@@ -2245,12 +2949,12 @@ export namespace RecordingStartRecordingsParams {
     private_key?: string;
 
     /**
-     * Secret key of the storage medium. Similar to `access_key`, it is only writeable
-     * by clients, not readable.
+     * Secret key of the storage medium. Required for `aws` storage. Similar to
+     * `access_key`, it is only writeable by clients, not readable.
      */
     secret?: string;
 
-    type?: 'aws' | 'azure' | 'digitalocean';
+    type?: 'azure' | 'digitalocean';
 
     /**
      * SSH destination server username for SFTP type storage medium
@@ -2258,7 +2962,7 @@ export namespace RecordingStartRecordingsParams {
     username?: string;
   }
 
-  export interface UnionMember2 {
+  export interface UnionMember3 {
     /**
      * Private key used to login to destination SSH server for SFTP type storage
      * medium, when auth_method used is "KEY"
@@ -2272,6 +2976,12 @@ export namespace RecordingStartRecordingsParams {
      * Note that this field is not readable by clients, only writeable.
      */
     access_key?: string;
+
+    /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id?: string;
 
     auth_method?: 'KEY';
 
@@ -2308,15 +3018,15 @@ export namespace RecordingStartRecordingsParams {
     region?: string;
 
     /**
-     * Secret key of the storage medium. Similar to `access_key`, it is only writeable
-     * by clients, not readable.
+     * Secret key of the storage medium. Required for `aws` storage. Similar to
+     * `access_key`, it is only writeable by clients, not readable.
      */
     secret?: string;
 
     /**
      * Type of storage media.
      */
-    type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+    type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
 
     /**
      * SSH destination server username for SFTP type storage medium
@@ -2324,7 +3034,7 @@ export namespace RecordingStartRecordingsParams {
     username?: string;
   }
 
-  export interface UnionMember3 {
+  export interface UnionMember4 {
     /**
      * SSH destination server password for SFTP type storage medium when auth_method is
      * "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh
@@ -2339,6 +3049,12 @@ export namespace RecordingStartRecordingsParams {
      * Note that this field is not readable by clients, only writeable.
      */
     access_key?: string;
+
+    /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id?: string;
 
     auth_method?: 'PASSWORD';
 
@@ -2374,15 +3090,87 @@ export namespace RecordingStartRecordingsParams {
     region?: string;
 
     /**
-     * Secret key of the storage medium. Similar to `access_key`, it is only writeable
-     * by clients, not readable.
+     * Secret key of the storage medium. Required for `aws` storage. Similar to
+     * `access_key`, it is only writeable by clients, not readable.
      */
     secret?: string;
 
     /**
      * Type of storage media.
      */
-    type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp';
+    type?: 'aws' | 'azure' | 'digitalocean' | 'gcs' | 'sftp' | 'cloudflare';
+
+    /**
+     * SSH destination server username for SFTP type storage medium
+     */
+    username?: string;
+  }
+
+  export interface UnionMember5 {
+    /**
+     * Access key of the storage medium. Access key is not required for the `gcs`
+     * storage media type.
+     *
+     * Note that this field is not readable by clients, only writeable.
+     */
+    access_key: string;
+
+    /**
+     * Cloudflare account ID, a 32-character hexadecimal string. Required for
+     * `cloudflare` storage.
+     */
+    account_id: string;
+
+    /**
+     * Authentication method used for "sftp" type storage medium
+     */
+    auth_method?: 'KEY' | 'PASSWORD';
+
+    /**
+     * Name of the storage medium's bucket.
+     */
+    bucket?: string;
+
+    /**
+     * SSH destination server host for SFTP type storage medium
+     */
+    host?: string;
+
+    /**
+     * SSH destination server password for SFTP type storage medium when auth_method is
+     * "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh
+     * private key.
+     */
+    password?: string;
+
+    /**
+     * Path relative to the bucket root at which the recording will be placed.
+     */
+    path?: string;
+
+    /**
+     * SSH destination server port for SFTP type storage medium
+     */
+    port?: number;
+
+    /**
+     * Private key used to login to destination SSH server for SFTP type storage
+     * medium, when auth_method used is "KEY"
+     */
+    private_key?: string;
+
+    /**
+     * Region of the storage medium.
+     */
+    region?: string;
+
+    /**
+     * Secret key of the storage medium. Required for `aws` storage. Similar to
+     * `access_key`, it is only writeable by clients, not readable.
+     */
+    secret?: string;
+
+    type?: 'cloudflare';
 
     /**
      * SSH destination server username for SFTP type storage medium

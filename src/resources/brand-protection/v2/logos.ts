@@ -13,7 +13,11 @@ export class BaseLogos extends APIResource {
   ] as const);
 
   /**
-   * Create a new saved brand protection logo query for visual similarity matching
+   * Uploads a logo and creates a saved logo query that finds visually similar images
+   * on scanned websites. The tag must be unique among the account's logo queries. By
+   * default, the new query also searches previously scanned images (see
+   * `search_lookback`). Creation fails when the account has reached its Brand
+   * Protection query limit, which counts domain and logo queries together.
    */
   create(params: LogoCreateParams, options?: RequestOptions): APIPromise<LogoCreateResponse> {
     const { account_id, ...body } = params;
@@ -24,8 +28,8 @@ export class BaseLogos extends APIResource {
   }
 
   /**
-   * Delete a saved brand protection logo query. Returns 404 if the query ID doesn't
-   * exist.
+   * Permanently deletes a saved logo query and all of its matches. If the query does
+   * not exist in this account, the request fails with error code 404.
    */
   delete(
     queryID: string,
@@ -40,8 +44,8 @@ export class BaseLogos extends APIResource {
   }
 
   /**
-   * Get all saved brand protection logo queries for an account. Optionally specify
-   * id to get a single query. Set download=true to include base64-encoded image
+   * Lists the account's saved logo queries. Set `id` to return a single query object
+   * instead of an array. Set `download=true` to include each logo image as base64
    * data.
    */
   get(params: LogoGetParams, options?: RequestOptions): APIPromise<LogoGetResponse> {
@@ -59,6 +63,9 @@ export interface LogoCreateResponse {
 
   success: boolean;
 
+  /**
+   * ID of the created logo query.
+   */
   query_id?: number;
 }
 
@@ -72,14 +79,26 @@ export type LogoGetResponse = Array<LogoGetResponse.LogoGetResponseItem>;
 
 export namespace LogoGetResponse {
   export interface LogoGetResponseItem {
+    /**
+     * ID of the logo query.
+     */
     id: number;
 
     r2_path: string;
 
+    /**
+     * Minimum similarity score (0-1) required for a visual match.
+     */
     similarity_threshold: number;
 
+    /**
+     * Name of the logo query.
+     */
     tag: string;
 
+    /**
+     * When the logo was uploaded.
+     */
     uploaded_at: string | null;
 
     /**
@@ -102,7 +121,9 @@ export interface LogoCreateParams {
 
   /**
    * Body param: Base64 encoded image data. Can include data URI prefix (e.g.,
-   * 'data:image/png;base64,...') or just the base64 string.
+   * 'data:image/png;base64,...') or just the base64 string. Supported formats: PNG,
+   * JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a
+   * `data:image/x-icon;base64,` prefix.
    */
   image_data: string;
 
@@ -112,13 +133,14 @@ export interface LogoCreateParams {
   similarity_threshold: number;
 
   /**
-   * Body param: Unique identifier for the logo query
+   * Body param: Name of the logo query. Must be unique among the account's logo
+   * queries.
    */
   tag: string;
 
   /**
-   * Body param: If true, search historic scanned images for matches above the
-   * similarity threshold
+   * Body param: If true, also search previously scanned images for matches above the
+   * similarity threshold. Defaults to `true`.
    */
   search_lookback?: boolean;
 }
@@ -134,12 +156,14 @@ export interface LogoGetParams {
   account_id: string;
 
   /**
-   * Query param: Optional query ID to retrieve a specific logo query
+   * Query param: ID of a logo query. When set, `result` is that single query object
+   * instead of an array.
    */
   id?: string;
 
   /**
-   * Query param: If true, include base64-encoded image data in the response
+   * Query param: Set to `true` to include each logo image as base64 data in
+   * `image_data`, with its MIME type in `content_type`.
    */
   download?: string;
 }

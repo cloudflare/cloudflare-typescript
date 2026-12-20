@@ -75,7 +75,7 @@ const runTests = (
       min_updated_at: '2019-12-27T18:11:19.117Z',
       order: 'created_at',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       search: 'search',
       status: 'pending',
       triggered_by_actor: ['user'],

@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLivestreams } }>) => {
-  // requires active WebRTC session with real participants
-  test.skip('getActiveLivestreamsForLivestreamID: only required params', async () => {
+  test('getActiveLivestreamsForLivestreamID: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getActiveLivestreamsForLivestreamID(
       'livestream_id',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -42,16 +41,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getActiveLivestreamsForLivestreamID: required and optional params', async () => {
+  test('getActiveLivestreamsForLivestreamID: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getActiveLivestreamsForLivestreamID(
       'livestream_id',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getAllLivestreams: only required params', async () => {
+  test('getAllLivestreams: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getAllLivestreams(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -65,8 +62,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getAllLivestreams: required and optional params', async () => {
+  test('getAllLivestreams: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getAllLivestreams(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -74,7 +70,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
         end_time: '2019-12-27T18:11:19.117Z',
         exclude_meetings: true,
         page_no: 0,
-        per_page: 0,
+        per_page: 1,
         sort_order: 'ASC',
         start_time: '2019-12-27T18:11:19.117Z',
         status: 'LIVE',
@@ -82,8 +78,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamAnalyticsComplete: only required params', async () => {
+  test('getLivestreamAnalyticsComplete: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getLivestreamAnalyticsComplete(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -97,8 +92,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamAnalyticsComplete: required and optional params', async () => {
+  test('getLivestreamAnalyticsComplete: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getLivestreamAnalyticsComplete(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -110,8 +104,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamAnalyticsDaywise: only required params', async () => {
+  test('getLivestreamAnalyticsDaywise: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getLivestreamAnalyticsDaywise(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -125,8 +118,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamAnalyticsDaywise: required and optional params', async () => {
+  test('getLivestreamAnalyticsDaywise: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getLivestreamAnalyticsDaywise(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -138,8 +130,33 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamSessionDetailsForSessionID: only required params', async () => {
+  test('getLivestreamSessionDetailsForMeeting: only required params', async () => {
+    const responsePromise = client.realtimeKit.livestreams.getLivestreamSessionDetailsForMeeting(
+      '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
+    );
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('getLivestreamSessionDetailsForMeeting: required and optional params', async () => {
+    const response = await client.realtimeKit.livestreams.getLivestreamSessionDetailsForMeeting(
+      '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      {
+        account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+        app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+        page_no: 0,
+        per_page: 1,
+      },
+    );
+  });
+
+  test('getLivestreamSessionDetailsForSessionID: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getLivestreamSessionDetailsForSessionID(
       'livestream-session-id',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -153,16 +170,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamSessionDetailsForSessionID: required and optional params', async () => {
+  test('getLivestreamSessionDetailsForSessionID: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getLivestreamSessionDetailsForSessionID(
       'livestream-session-id',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamSessionForLivestreamID: only required params', async () => {
+  test('getLivestreamSessionForLivestreamID: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getLivestreamSessionForLivestreamID(
       'livestream_id',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -176,21 +191,45 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getLivestreamSessionForLivestreamID: required and optional params', async () => {
+  test('getLivestreamSessionForLivestreamID: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getLivestreamSessionForLivestreamID(
       'livestream_id',
       {
         account_id: '023e105f4ecef8ad9ca31a8372d0c353',
         app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
         page_no: 0,
-        per_page: 0,
+        per_page: 1,
       },
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getMeetingActiveLivestreams: only required params', async () => {
+  test('getLivestreamSessionsForSession: only required params', async () => {
+    const responsePromise = client.realtimeKit.livestreams.getLivestreamSessionsForSession(
+      '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
+    );
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('getLivestreamSessionsForSession: required and optional params', async () => {
+    const response = await client.realtimeKit.livestreams.getLivestreamSessionsForSession(
+      '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
+      {
+        account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+        app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
+        page_no: 0,
+        per_page: 1,
+      },
+    );
+  });
+
+  test('getMeetingActiveLivestreams: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getMeetingActiveLivestreams(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -204,16 +243,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getMeetingActiveLivestreams: required and optional params', async () => {
+  test('getMeetingActiveLivestreams: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getMeetingActiveLivestreams(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getOrgAnalytics: only required params', async () => {
+  test('getOrgAnalytics: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.getOrgAnalytics(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -227,8 +264,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getOrgAnalytics: required and optional params', async () => {
+  test('getOrgAnalytics: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.getOrgAnalytics(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -239,8 +275,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startLivestreamingAMeeting: only required params', async () => {
+  test('startLivestreamingAMeeting: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.startLivestreamingAMeeting(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -254,8 +289,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startLivestreamingAMeeting: required and optional params', async () => {
+  test('startLivestreamingAMeeting: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.startLivestreamingAMeeting(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -267,8 +301,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('stopLivestreamingAMeeting: only required params', async () => {
+  test('stopLivestreamingAMeeting: only required params', async () => {
     const responsePromise = client.realtimeKit.livestreams.stopLivestreamingAMeeting(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -282,8 +315,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { livestreams: BaseLi
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('stopLivestreamingAMeeting: required and optional params', async () => {
+  test('stopLivestreamingAMeeting: required and optional params', async () => {
     const response = await client.realtimeKit.livestreams.stopLivestreamingAMeeting(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },

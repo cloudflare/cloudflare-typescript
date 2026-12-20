@@ -3,6 +3,19 @@
 import { APIResource } from '../../../core/resource';
 import * as DOHAPI from './doh';
 import { BaseDOH, DOH, DOHGetParams, DOHGetResponse, DOHUpdateParams, DOHUpdateResponse } from './doh';
+import * as TrustSettingsAPI from './trust-settings';
+import {
+  BaseTrustSettings,
+  TrustSettingDeleteParams,
+  TrustSettingDeleteResponse,
+  TrustSettingGetParams,
+  TrustSettingGetResponse,
+  TrustSettingReplaceParams,
+  TrustSettingReplaceResponse,
+  TrustSettingUpdateParams,
+  TrustSettingUpdateResponse,
+  TrustSettings,
+} from './trust-settings';
 import { APIPromise } from '../../../core/api-promise';
 import { CloudflareError } from '../../../core/error';
 import { RequestOptions } from '../../../internal/request-options';
@@ -172,6 +185,7 @@ export class BaseOrganizations extends APIResource {
 }
 export class Organizations extends BaseOrganizations {
   doh: DOHAPI.DOH = new DOHAPI.DOH(this._client);
+  trustSettings: TrustSettingsAPI.TrustSettings = new TrustSettingsAPI.TrustSettings(this._client);
 }
 
 export interface LoginDesign {
@@ -1273,6 +1287,8 @@ export interface OrganizationRevokeUsersParams {
 
 Organizations.DOH = DOH;
 Organizations.BaseDOH = BaseDOH;
+Organizations.TrustSettings = TrustSettings;
+Organizations.BaseTrustSettings = BaseTrustSettings;
 
 export declare namespace Organizations {
   export {
@@ -1293,5 +1309,18 @@ export declare namespace Organizations {
     type DOHGetResponse as DOHGetResponse,
     type DOHUpdateParams as DOHUpdateParams,
     type DOHGetParams as DOHGetParams,
+  };
+
+  export {
+    TrustSettings as TrustSettings,
+    BaseTrustSettings as BaseTrustSettings,
+    type TrustSettingUpdateResponse as TrustSettingUpdateResponse,
+    type TrustSettingDeleteResponse as TrustSettingDeleteResponse,
+    type TrustSettingGetResponse as TrustSettingGetResponse,
+    type TrustSettingReplaceResponse as TrustSettingReplaceResponse,
+    type TrustSettingUpdateParams as TrustSettingUpdateParams,
+    type TrustSettingDeleteParams as TrustSettingDeleteParams,
+    type TrustSettingGetParams as TrustSettingGetParams,
+    type TrustSettingReplaceParams as TrustSettingReplaceParams,
   };
 }

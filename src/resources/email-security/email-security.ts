@@ -4,6 +4,8 @@ import { APIResource } from '../../core/resource';
 import * as SubmissionsAPI from './submissions';
 import {
   BaseSubmissions,
+  SubmissionCreateParams,
+  SubmissionCreateResponse,
   SubmissionListParams,
   SubmissionListResponse,
   SubmissionListResponsesV4PagePaginationArray,
@@ -61,8 +63,10 @@ export declare namespace EmailSecurity {
   export {
     Submissions as Submissions,
     BaseSubmissions as BaseSubmissions,
+    type SubmissionCreateResponse as SubmissionCreateResponse,
     type SubmissionListResponse as SubmissionListResponse,
     type SubmissionListResponsesV4PagePaginationArray as SubmissionListResponsesV4PagePaginationArray,
+    type SubmissionCreateParams as SubmissionCreateParams,
     type SubmissionListParams as SubmissionListParams,
   };
 }

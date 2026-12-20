@@ -1014,7 +1014,7 @@ export interface PrefetchPreload {
 }
 
 /**
- * Maximum time between two read operations from origin.
+ * Maximum time in seconds between two read operations from origin.
  */
 export interface ProxyReadTimeout {
   /**
@@ -1023,7 +1023,7 @@ export interface ProxyReadTimeout {
   id: 'proxy_read_timeout';
 
   /**
-   * Value of the zone setting. Notes: Value must be between 1 and 6000
+   * Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000
    */
   value: string | number | boolean | unknown | Array<string>;
 
@@ -1477,7 +1477,10 @@ export interface SSLRecommender {
 }
 
 /**
- * Enables Crypto TLS 1.3 feature for a zone.
+ * Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT.
+ * `zrt` enables TLS 1.3 and 0-RTT, `on` enables TLS 1.3 and disables 0-RTT, and
+ * `off` disables both. Reads return `zrt` when TLS 1.3 and 0-RTT are both enabled,
+ * so setting `on` while 0-RTT is enabled turns 0-RTT off.
  */
 export interface TLS1_3 {
   /**
@@ -1642,7 +1645,9 @@ export interface Websocket {
 }
 
 /**
- * 0-RTT session resumption enabled for this zone.
+ * 0-RTT session resumption enabled for this zone. Changing this setting does not
+ * enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT:
+ * `zrt` enables it, and `on` or `off` disables it.
  */
 export interface ZeroRTT {
   /**
@@ -1668,7 +1673,9 @@ export interface ZeroRTT {
 }
 
 /**
- * 0-RTT session resumption enabled for this zone.
+ * 0-RTT session resumption enabled for this zone. Changing this setting does not
+ * enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT:
+ * `zrt` enables it, and `on` or `off` disables it.
  */
 export type SettingEditResponse =
   | ZeroRTT
@@ -1737,6 +1744,7 @@ export type SettingEditResponse =
   | SettingEditResponse.ZonesWebmcpMcpURL
   | SettingEditResponse.ZonesWebmcpPacks
   | WebP
+  | SettingEditResponse.ZonesAVIF
   | Websocket;
 
 export namespace SettingEditResponse {
@@ -2680,9 +2688,9 @@ export namespace SettingEditResponse {
 
   /**
    * When enabled, Cloudflare provisions an AI Search instance for the zone and
-   * exposes a /.well-known/ai-search endpoint that AI agents can query. Markdown
-   * responses also receive an agent: YAML capability block advertising the search
-   * endpoint.
+   * exposes a /.well-known/search endpoint that AI agents can query. Available on
+   * all plans. Markdown responses also receive an agent: YAML capability block
+   * advertising the search endpoint.
    */
   export interface ZonesSearchForAgents {
     /**
@@ -3080,10 +3088,40 @@ export namespace SettingEditResponse {
      */
     modified_on?: string | null;
   }
+
+  /**
+   * When the client requesting the image supports the AVIF image codec, and AVIF
+   * offers a performance advantage over the original image format, Cloudflare will
+   * serve an AVIF version of the original image.
+   */
+  export interface ZonesAVIF {
+    /**
+     * ID of the zone setting.
+     */
+    id: 'avif';
+
+    /**
+     * Current value of the zone setting.
+     */
+    value: string | number | boolean | unknown | Array<string>;
+
+    /**
+     * Whether or not this setting can be modified for this zone (based on your
+     * Cloudflare plan level).
+     */
+    editable?: true | false;
+
+    /**
+     * last time this setting was modified.
+     */
+    modified_on?: string | null;
+  }
 }
 
 /**
- * 0-RTT session resumption enabled for this zone.
+ * 0-RTT session resumption enabled for this zone. Changing this setting does not
+ * enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT:
+ * `zrt` enables it, and `on` or `off` disables it.
  */
 export type SettingGetResponse =
   | ZeroRTT
@@ -3152,6 +3190,7 @@ export type SettingGetResponse =
   | SettingGetResponse.ZonesWebmcpMcpURL
   | SettingGetResponse.ZonesWebmcpPacks
   | WebP
+  | SettingGetResponse.ZonesAVIF
   | Websocket;
 
 export namespace SettingGetResponse {
@@ -4095,9 +4134,9 @@ export namespace SettingGetResponse {
 
   /**
    * When enabled, Cloudflare provisions an AI Search instance for the zone and
-   * exposes a /.well-known/ai-search endpoint that AI agents can query. Markdown
-   * responses also receive an agent: YAML capability block advertising the search
-   * endpoint.
+   * exposes a /.well-known/search endpoint that AI agents can query. Available on
+   * all plans. Markdown responses also receive an agent: YAML capability block
+   * advertising the search endpoint.
    */
   export interface ZonesSearchForAgents {
     /**
@@ -4481,6 +4520,34 @@ export namespace SettingGetResponse {
      * example, "c2pa,mcp-server-client"), surfaced to the injected bridge as the
      * data-packs attribute. An empty value clears the override so the bridge uses its
      * built-in default pack set.
+     */
+    value: string | number | boolean | unknown | Array<string>;
+
+    /**
+     * Whether or not this setting can be modified for this zone (based on your
+     * Cloudflare plan level).
+     */
+    editable?: true | false;
+
+    /**
+     * last time this setting was modified.
+     */
+    modified_on?: string | null;
+  }
+
+  /**
+   * When the client requesting the image supports the AVIF image codec, and AVIF
+   * offers a performance advantage over the original image format, Cloudflare will
+   * serve an AVIF version of the original image.
+   */
+  export interface ZonesAVIF {
+    /**
+     * ID of the zone setting.
+     */
+    id: 'avif';
+
+    /**
+     * Current value of the zone setting.
      */
     value: string | number | boolean | unknown | Array<string>;
 

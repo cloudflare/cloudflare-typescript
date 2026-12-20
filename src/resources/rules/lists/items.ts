@@ -161,18 +161,47 @@ export class Items extends BaseItems {}
 
 export type ItemListResponsesCursorPaginationAfter = CursorPaginationAfter<ItemListResponse>;
 
+/**
+ * Pagination cursors for the list of items. Pass a value as the `cursor` query
+ * parameter to request the next or previous set of records. Cursors are opaque
+ * string tokens; make no assumptions about their content or length.
+ */
 export interface ListCursor {
+  /**
+   * The pagination cursor for the next set of records. An opaque string token; make
+   * no assumptions about its content or length.
+   */
   after?: string;
 
+  /**
+   * The pagination cursor for the previous set of records. An opaque string token;
+   * make no assumptions about its content or length.
+   */
   before?: string;
 }
 
+/**
+ * Pagination cursors for the list of items. Pass a value as the `cursor` query
+ * parameter to request the next or previous set of records. Cursors are opaque
+ * string tokens; make no assumptions about their content or length.
+ */
 export interface ListCursorParam {
+  /**
+   * The pagination cursor for the next set of records. An opaque string token; make
+   * no assumptions about its content or length.
+   */
   after?: string;
 
+  /**
+   * The pagination cursor for the previous set of records. An opaque string token;
+   * make no assumptions about its content or length.
+   */
   before?: string;
 }
 
+/**
+ * Identifies the asynchronous operation started by a list items request.
+ */
 export interface ListItem {
   /**
    * The unique operation ID of the asynchronous action.
@@ -180,6 +209,9 @@ export interface ListItem {
   operation_id: string;
 }
 
+/**
+ * Identifies the asynchronous operation started by a list items request.
+ */
 export interface ItemCreateResponse {
   /**
    * The unique operation ID of the asynchronous action.
@@ -187,6 +219,9 @@ export interface ItemCreateResponse {
   operation_id: string;
 }
 
+/**
+ * Identifies the asynchronous operation started by a list items request.
+ */
 export interface ItemUpdateResponse {
   /**
    * The unique operation ID of the asynchronous action.
@@ -311,6 +346,9 @@ export namespace ItemListResponse {
   }
 }
 
+/**
+ * Identifies the asynchronous operation started by a list items request.
+ */
 export interface ItemDeleteResponse {
   /**
    * The unique operation ID of the asynchronous action.

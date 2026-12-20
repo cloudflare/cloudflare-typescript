@@ -37,6 +37,38 @@ export class BaseConfigurations extends APIResource {
   }
 
   /**
+   * Resets a remotely managed Cloudflare Tunnel to an empty configuration, removing
+   * ingress rules and origin request settings. The tunnel remains remotely managed,
+   * and private network routes continue to determine WARP routing. Publishes a new
+   * configuration version when the configuration changes. Repeated requests succeed
+   * without creating additional versions. If the tunnel or configuration is absent,
+   * returns a null result. Locally managed tunnels cannot be reset with this
+   * endpoint.
+   *
+   * @example
+   * ```ts
+   * const configuration =
+   *   await client.zeroTrust.tunnels.cloudflared.configurations.delete(
+   *     'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
+   *     { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+   *   );
+   * ```
+   */
+  delete(
+    tunnelID: string,
+    params: ConfigurationDeleteParams,
+    options?: RequestOptions,
+  ): APIPromise<ConfigurationDeleteResponse> {
+    const { account_id } = params;
+    return (
+      this._client.delete(
+        path`/accounts/${account_id}/cfd_tunnel/${tunnelID}/configurations`,
+        options,
+      ) as APIPromise<{ result: ConfigurationDeleteResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
+
+  /**
    * Retrieves the configuration for a remotely managed Cloudflare Tunnel.
    *
    * @example
@@ -372,6 +404,326 @@ export namespace ConfigurationUpdateResponse {
          * Deny traffic that has not fulfilled Access authorization.
          */
         required?: boolean;
+      }
+    }
+  }
+}
+
+/**
+ * Cloudflare Tunnel configuration
+ */
+export type ConfigurationDeleteResponse = ConfigurationDeleteResponse.TunnelConfiguration | unknown;
+
+export namespace ConfigurationDeleteResponse {
+  /**
+   * Cloudflare Tunnel configuration
+   */
+  export interface TunnelConfiguration {
+    /**
+     * Identifier.
+     */
+    account_id?: string;
+
+    /**
+     * The tunnel configuration and ingress rules.
+     */
+    config?: TunnelConfiguration.Config;
+
+    created_at?: string;
+
+    /**
+     * Indicates if this is a locally or remotely configured tunnel. If `local`, manage
+     * the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the
+     * tunnel's configuration on the Zero Trust dashboard.
+     */
+    source?: 'local' | 'cloudflare';
+
+    /**
+     * UUID of the tunnel.
+     */
+    tunnel_id?: string;
+
+    /**
+     * The version of the Tunnel Configuration.
+     */
+    version?: number;
+  }
+
+  export namespace TunnelConfiguration {
+    /**
+     * The tunnel configuration and ingress rules.
+     */
+    export interface Config {
+      /**
+       * List of public hostname definitions. At least one ingress rule needs to be
+       * defined for the tunnel.
+       */
+      ingress?: Array<Config.Ingress>;
+
+      /**
+       * Configuration parameters for the public hostname specific connection settings
+       * between cloudflared and origin server.
+       */
+      originRequest?: Config.OriginRequest;
+    }
+
+    export namespace Config {
+      /**
+       * Public hostname
+       */
+      export interface Ingress {
+        /**
+         * Public hostname for this service.
+         */
+        hostname: string;
+
+        /**
+         * Protocol and address of destination server. Supported protocols: http://,
+         * https://, unix://, tcp://, ssh://, rdp://, unix+tls://, smb://. Alternatively
+         * can return a HTTP status code http_status:[code] e.g. 'http_status:404'.
+         */
+        service: string;
+
+        /**
+         * Configuration parameters for the public hostname specific connection settings
+         * between cloudflared and origin server.
+         */
+        originRequest?: Ingress.OriginRequest;
+
+        /**
+         * Requests with this path route to this public hostname.
+         */
+        path?: string;
+      }
+
+      export namespace Ingress {
+        /**
+         * Configuration parameters for the public hostname specific connection settings
+         * between cloudflared and origin server.
+         */
+        export interface OriginRequest {
+          /**
+           * For all L7 requests to this hostname, cloudflared will validate each request's
+           * Cf-Access-Jwt-Assertion request header.
+           */
+          access?: OriginRequest.Access;
+
+          /**
+           * Path to the certificate authority (CA) for the certificate of your origin. This
+           * option should be used only if your certificate is not signed by Cloudflare.
+           */
+          caPool?: string;
+
+          /**
+           * Timeout for establishing a new TCP connection to your origin server. This
+           * excludes the time taken to establish TLS, which is controlled by tlsTimeout.
+           */
+          connectTimeout?: number;
+
+          /**
+           * Disables chunked transfer encoding. Useful if you are running a WSGI server.
+           */
+          disableChunkedEncoding?: boolean;
+
+          /**
+           * Attempt to connect to origin using HTTP2. Origin must be configured as https.
+           */
+          http2Origin?: boolean;
+
+          /**
+           * Sets the HTTP Host header on requests sent to the local service.
+           */
+          httpHostHeader?: string;
+
+          /**
+           * Maximum number of idle keepalive connections between Tunnel and your origin.
+           * This does not restrict the total number of concurrent connections.
+           */
+          keepAliveConnections?: number;
+
+          /**
+           * Timeout after which an idle keepalive connection can be discarded.
+           */
+          keepAliveTimeout?: number;
+
+          /**
+           * Auto configure the Hostname on the origin server certificate.
+           */
+          matchSNItoHost?: boolean;
+
+          /**
+           * Disable the “happy eyeballs” algorithm for IPv4/IPv6 fallback if your local
+           * network has misconfigured one of the protocols.
+           */
+          noHappyEyeballs?: boolean;
+
+          /**
+           * Disables TLS verification of the certificate presented by your origin. Will
+           * allow any certificate from the origin to be accepted.
+           */
+          noTLSVerify?: boolean;
+
+          /**
+           * Hostname that cloudflared should expect from your origin server certificate.
+           */
+          originServerName?: string;
+
+          /**
+           * cloudflared starts a proxy server to translate HTTP traffic into TCP when
+           * proxying, for example, SSH or RDP. This configures what type of proxy will be
+           * started. Valid options are: "" for the regular proxy and "socks" for a SOCKS5
+           * proxy.
+           */
+          proxyType?: string;
+
+          /**
+           * The timeout after which a TCP keepalive packet is sent on a connection between
+           * Tunnel and the origin server.
+           */
+          tcpKeepAlive?: number;
+
+          /**
+           * Timeout for completing a TLS handshake to your origin server, if you have chosen
+           * to connect Tunnel to an HTTPS server.
+           */
+          tlsTimeout?: number;
+        }
+
+        export namespace OriginRequest {
+          /**
+           * For all L7 requests to this hostname, cloudflared will validate each request's
+           * Cf-Access-Jwt-Assertion request header.
+           */
+          export interface Access {
+            /**
+             * Access applications that are allowed to reach this hostname for this Tunnel.
+             * Audience tags can be identified in the dashboard or via the List Access policies
+             * API.
+             */
+            audTag: Array<string>;
+
+            teamName: string;
+
+            /**
+             * Deny traffic that has not fulfilled Access authorization.
+             */
+            required?: boolean;
+          }
+        }
+      }
+
+      /**
+       * Configuration parameters for the public hostname specific connection settings
+       * between cloudflared and origin server.
+       */
+      export interface OriginRequest {
+        /**
+         * For all L7 requests to this hostname, cloudflared will validate each request's
+         * Cf-Access-Jwt-Assertion request header.
+         */
+        access?: OriginRequest.Access;
+
+        /**
+         * Path to the certificate authority (CA) for the certificate of your origin. This
+         * option should be used only if your certificate is not signed by Cloudflare.
+         */
+        caPool?: string;
+
+        /**
+         * Timeout for establishing a new TCP connection to your origin server. This
+         * excludes the time taken to establish TLS, which is controlled by tlsTimeout.
+         */
+        connectTimeout?: number;
+
+        /**
+         * Disables chunked transfer encoding. Useful if you are running a WSGI server.
+         */
+        disableChunkedEncoding?: boolean;
+
+        /**
+         * Attempt to connect to origin using HTTP2. Origin must be configured as https.
+         */
+        http2Origin?: boolean;
+
+        /**
+         * Sets the HTTP Host header on requests sent to the local service.
+         */
+        httpHostHeader?: string;
+
+        /**
+         * Maximum number of idle keepalive connections between Tunnel and your origin.
+         * This does not restrict the total number of concurrent connections.
+         */
+        keepAliveConnections?: number;
+
+        /**
+         * Timeout after which an idle keepalive connection can be discarded.
+         */
+        keepAliveTimeout?: number;
+
+        /**
+         * Auto configure the Hostname on the origin server certificate.
+         */
+        matchSNItoHost?: boolean;
+
+        /**
+         * Disable the “happy eyeballs” algorithm for IPv4/IPv6 fallback if your local
+         * network has misconfigured one of the protocols.
+         */
+        noHappyEyeballs?: boolean;
+
+        /**
+         * Disables TLS verification of the certificate presented by your origin. Will
+         * allow any certificate from the origin to be accepted.
+         */
+        noTLSVerify?: boolean;
+
+        /**
+         * Hostname that cloudflared should expect from your origin server certificate.
+         */
+        originServerName?: string;
+
+        /**
+         * cloudflared starts a proxy server to translate HTTP traffic into TCP when
+         * proxying, for example, SSH or RDP. This configures what type of proxy will be
+         * started. Valid options are: "" for the regular proxy and "socks" for a SOCKS5
+         * proxy.
+         */
+        proxyType?: string;
+
+        /**
+         * The timeout after which a TCP keepalive packet is sent on a connection between
+         * Tunnel and the origin server.
+         */
+        tcpKeepAlive?: number;
+
+        /**
+         * Timeout for completing a TLS handshake to your origin server, if you have chosen
+         * to connect Tunnel to an HTTPS server.
+         */
+        tlsTimeout?: number;
+      }
+
+      export namespace OriginRequest {
+        /**
+         * For all L7 requests to this hostname, cloudflared will validate each request's
+         * Cf-Access-Jwt-Assertion request header.
+         */
+        export interface Access {
+          /**
+           * Access applications that are allowed to reach this hostname for this Tunnel.
+           * Audience tags can be identified in the dashboard or via the List Access policies
+           * API.
+           */
+          audTag: Array<string>;
+
+          teamName: string;
+
+          /**
+           * Deny traffic that has not fulfilled Access authorization.
+           */
+          required?: boolean;
+        }
       }
     }
   }
@@ -981,6 +1333,13 @@ export namespace ConfigurationUpdateParams {
   }
 }
 
+export interface ConfigurationDeleteParams {
+  /**
+   * Identifier.
+   */
+  account_id: string;
+}
+
 export interface ConfigurationGetParams {
   /**
    * Identifier.
@@ -991,8 +1350,10 @@ export interface ConfigurationGetParams {
 export declare namespace Configurations {
   export {
     type ConfigurationUpdateResponse as ConfigurationUpdateResponse,
+    type ConfigurationDeleteResponse as ConfigurationDeleteResponse,
     type ConfigurationGetResponse as ConfigurationGetResponse,
     type ConfigurationUpdateParams as ConfigurationUpdateParams,
+    type ConfigurationDeleteParams as ConfigurationDeleteParams,
     type ConfigurationGetParams as ConfigurationGetParams,
   };
 }

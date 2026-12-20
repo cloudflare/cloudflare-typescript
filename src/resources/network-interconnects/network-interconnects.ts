@@ -23,6 +23,8 @@ import {
   InterconnectDeleteParams,
   InterconnectGetParams,
   InterconnectGetResponse,
+  InterconnectLOADefaultNameParams,
+  InterconnectLOADefaultNameResponse,
   InterconnectLOAParams,
   InterconnectListParams,
   InterconnectListResponse,
@@ -84,12 +86,14 @@ export declare namespace NetworkInterconnects {
     type InterconnectCreateResponse as InterconnectCreateResponse,
     type InterconnectListResponse as InterconnectListResponse,
     type InterconnectGetResponse as InterconnectGetResponse,
+    type InterconnectLOADefaultNameResponse as InterconnectLOADefaultNameResponse,
     type InterconnectStatusResponse as InterconnectStatusResponse,
     type InterconnectCreateParams as InterconnectCreateParams,
     type InterconnectListParams as InterconnectListParams,
     type InterconnectDeleteParams as InterconnectDeleteParams,
     type InterconnectGetParams as InterconnectGetParams,
     type InterconnectLOAParams as InterconnectLOAParams,
+    type InterconnectLOADefaultNameParams as InterconnectLOADefaultNameParams,
     type InterconnectStatusParams as InterconnectStatusParams,
   };
 

@@ -49,11 +49,6 @@ const runTests = (client: PartialCloudflare<{ turnstile: { widgets: BaseWidgets 
       domains: ['203.0.113.1', 'cloudflare.com', 'blog.example.com'],
       mode: 'invisible',
       name: 'blog.cloudflare.com login form',
-      direction: 'asc',
-      filter: 'name:my-widget',
-      order: 'id',
-      page: 1,
-      per_page: 5,
       bot_fight_mode: false,
       clearance_level: 'interactive',
       ephemeral_id: false,
@@ -88,7 +83,6 @@ const runTests = (client: PartialCloudflare<{ turnstile: { widgets: BaseWidgets 
       clearance_level: 'interactive',
       ephemeral_id: false,
       offlabel: false,
-      region: 'world',
     });
   });
 

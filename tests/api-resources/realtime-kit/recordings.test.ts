@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRecordings } }>) => {
-  // requires active WebRTC session with real participants
-  test.skip('getActiveRecordings: only required params', async () => {
+  test('getActiveRecordings: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.getActiveRecordings('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -42,16 +41,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getActiveRecordings: required and optional params', async () => {
+  test('getActiveRecordings: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.getActiveRecordings('meeting_id', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getOneRecording: only required params', async () => {
+  test('getOneRecording: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.getOneRecording(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
@@ -65,16 +62,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getOneRecording: required and optional params', async () => {
+  test('getOneRecording: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.getOneRecording(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', app_id: '14a396e7-ca44-4937-bf1f-050a69118543' },
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getRecordings: only required params', async () => {
+  test('getRecordings: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.getRecordings(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
@@ -88,8 +83,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('getRecordings: required and optional params', async () => {
+  test('getRecordings: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.getRecordings(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -108,8 +102,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('pauseResumeStopRecording: only required params', async () => {
+  test('pauseResumeStopRecording: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.pauseResumeStopRecording(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -127,8 +120,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('pauseResumeStopRecording: required and optional params', async () => {
+  test('pauseResumeStopRecording: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.pauseResumeStopRecording(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -139,8 +131,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startRecordings: only required params', async () => {
+  test('startRecordings: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.startRecordings(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', meeting_id: '97440c6a-140b-40a9-9499-b23fd7a3868a' },
@@ -154,8 +145,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startRecordings: required and optional params', async () => {
+  test('startRecordings: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.startRecordings(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {
@@ -174,6 +164,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
         rtmp_out_config: { rtmp_url: 'rtmp://a.rtmp.youtube.com/live2' },
         storage_config: {
           access_key: 'access_key',
+          account_id: 'account_id',
           auth_method: 'KEY',
           bucket: 'bucket',
           host: 'host',
@@ -202,8 +193,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     );
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startTrackRecording: only required params', async () => {
+  test('startTrackRecording: only required params', async () => {
     const responsePromise = client.realtimeKit.recordings.startTrackRecording(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       { account_id: '023e105f4ecef8ad9ca31a8372d0c353', meeting_id: '97440c6a-140b-40a9-9499-b23fd7a3868a' },
@@ -217,8 +207,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { recordings: BaseRec
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // requires active WebRTC session with real participants
-  test.skip('startTrackRecording: required and optional params', async () => {
+  test('startTrackRecording: required and optional params', async () => {
     const response = await client.realtimeKit.recordings.startTrackRecording(
       '14a396e7-ca44-4937-bf1f-050a69118543',
       {

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../../../core/resource';
+import * as ConfigurationsAPI from './configurations';
 import * as CustomCertificateAPI from './custom-certificate';
 import { BaseCustomCertificate, CustomCertificate, CustomCertificateGetParams } from './custom-certificate';
 import { APIPromise } from '../../../../core/api-promise';
@@ -553,6 +554,14 @@ export interface GatewayConfigurationSettings {
   protocol_detection?: ProtocolDetection | null;
 
   /**
+   * Specify per-region TLS interception and certificate settings for Gateway, keyed
+   * by Data Localization Suite region key. Relies on the Zero Trust account region
+   * setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must
+   * select a region before Gateway applies these settings for it.
+   */
+  regions?: { [key: string]: GatewayConfigurationSettings.Regions } | null;
+
+  /**
    * Specify whether to enable the sandbox.
    */
   sandbox?: GatewayConfigurationSettings.Sandbox | null;
@@ -599,6 +608,38 @@ export namespace GatewayConfigurationSettings {
      * HTTPS traffic.
      */
     mode?: 'static' | 'dynamic';
+  }
+
+  /**
+   * Specify the TLS interception and certificate settings Gateway applies to traffic
+   * routed through this region.
+   */
+  export interface Regions {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tls_decrypt: ConfigurationsAPI.TLSSettings | null;
+
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the
+     * Cloudflare Root CA handles interception.
+     */
+    certificate?: Regions.Certificate | null;
+  }
+
+  export namespace Regions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the
+     * Cloudflare Root CA handles interception.
+     */
+    export interface Certificate {
+      /**
+       * Specify the UUID of the certificate used for interception. Ensure the
+       * certificate is available at the edge(previously called 'active'). A nil UUID
+       * directs Cloudflare to use the Root CA.
+       */
+      id: string;
+    }
   }
 
   /**
@@ -696,6 +737,14 @@ export interface GatewayConfigurationSettingsParam {
   protocol_detection?: ProtocolDetectionParam | null;
 
   /**
+   * Specify per-region TLS interception and certificate settings for Gateway, keyed
+   * by Data Localization Suite region key. Relies on the Zero Trust account region
+   * setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must
+   * select a region before Gateway applies these settings for it.
+   */
+  regions?: { [key: string]: GatewayConfigurationSettingsParam.Regions } | null;
+
+  /**
    * Specify whether to enable the sandbox.
    */
   sandbox?: GatewayConfigurationSettingsParam.Sandbox | null;
@@ -742,6 +791,38 @@ export namespace GatewayConfigurationSettingsParam {
      * HTTPS traffic.
      */
     mode?: 'static' | 'dynamic';
+  }
+
+  /**
+   * Specify the TLS interception and certificate settings Gateway applies to traffic
+   * routed through this region.
+   */
+  export interface Regions {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tls_decrypt: ConfigurationsAPI.TLSSettingsParam | null;
+
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the
+     * Cloudflare Root CA handles interception.
+     */
+    certificate?: Regions.Certificate | null;
+  }
+
+  export namespace Regions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the
+     * Cloudflare Root CA handles interception.
+     */
+    export interface Certificate {
+      /**
+       * Specify the UUID of the certificate used for interception. Ensure the
+       * certificate is available at the edge(previously called 'active'). A nil UUID
+       * directs Cloudflare to use the Root CA.
+       */
+      id: string;
+    }
   }
 
   /**

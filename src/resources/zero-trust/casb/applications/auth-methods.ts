@@ -118,6 +118,14 @@ export interface AuthMethodListParams {
   account_id: string;
 
   /**
+   * Query param: Environment to request (standard, fedramp). The result follows the
+   * account's FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP
+   * applications and other accounts receive standard applications. Any other
+   * non-empty value returns 400.
+   */
+  environment?: 'fedramp' | 'standard';
+
+  /**
    * Query param: A page number within the paginated result set.
    */
   page?: number;

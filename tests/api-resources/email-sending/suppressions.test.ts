@@ -65,7 +65,7 @@ const runTests = (client: PartialCloudflare<{ emailSending: { suppressions: Base
   test('list: required and optional params', async () => {
     const response = await client.emailSending.suppressions.list({
       account_id: '12345678',
-      cursor: 'eyJ0Ijo0LCJwaCI6ImRvbWFpbiIsInAiOjEyMywiYyI6ImMzZGM1ZjBiMzRhMTRmZjhlMWIzZWMwNDg5NWUxYjIyIn0',
+      cursor: 'eyJ0Ijo1LCJrIjoiZXlKcFpDSTZNVEl6ZlEiLCJjIjoiYzNkYzVmMGIzNGExNGZmOGUxYjNlYzA0ODk1ZTFiMjIifQ',
       email: 'user@example.com',
       per_page: 100,
       reason: 'hard_bounce',

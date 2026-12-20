@@ -167,11 +167,17 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/ai-gateway/billing/topup/topup.ts">TopupCreateResponse</a></code>
+- <code><a href="./src/resources/ai-gateway/billing/topup/topup.ts">TopupEligibilityResponse</a></code>
+- <code><a href="./src/resources/ai-gateway/billing/topup/topup.ts">TopupGetEligibilityResponse</a></code>
+- <code><a href="./src/resources/ai-gateway/billing/topup/topup.ts">TopupLimitsResponse</a></code>
 - <code><a href="./src/resources/ai-gateway/billing/topup/topup.ts">TopupStatusResponse</a></code>
 
 Methods:
 
 - <code title="post /accounts/{account_id}/ai-gateway/billing/topup">client.aiGateway.billing.topup.<a href="./src/resources/ai-gateway/billing/topup/topup.ts">create</a>({ ...params }) -> TopupCreateResponse</code>
+- <code title="post /accounts/{account_id}/ai-gateway/billing/topup/eligibility">client.aiGateway.billing.topup.<a href="./src/resources/ai-gateway/billing/topup/topup.ts">eligibility</a>({ ...params }) -> TopupEligibilityResponse</code>
+- <code title="get /accounts/{account_id}/ai-gateway/billing/topup/eligibility">client.aiGateway.billing.topup.<a href="./src/resources/ai-gateway/billing/topup/topup.ts">getEligibility</a>({ ...params }) -> TopupGetEligibilityResponse</code>
+- <code title="get /accounts/{account_id}/ai-gateway/billing/topup/limits">client.aiGateway.billing.topup.<a href="./src/resources/ai-gateway/billing/topup/topup.ts">limits</a>({ ...params }) -> TopupLimitsResponse</code>
 - <code title="post /accounts/{account_id}/ai-gateway/billing/topup/status">client.aiGateway.billing.topup.<a href="./src/resources/ai-gateway/billing/topup/topup.ts">status</a>({ ...params }) -> TopupStatusResponse</code>
 
 #### Config

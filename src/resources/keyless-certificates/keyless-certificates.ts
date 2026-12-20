@@ -3,7 +3,7 @@
 import { APIResource } from '../../core/resource';
 import * as CustomHostnamesAPI from '../custom-hostnames/custom-hostnames';
 import { APIPromise } from '../../core/api-promise';
-import { PagePromise, SinglePage } from '../../core/pagination';
+import { PagePromise, V4PagePaginationArray, type V4PagePaginationArrayParams } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
@@ -53,12 +53,12 @@ export class BaseKeylessCertificates extends APIResource {
   list(
     params: KeylessCertificateListParams,
     options?: RequestOptions,
-  ): PagePromise<KeylessCertificatesSinglePage, KeylessCertificate> {
-    const { zone_id } = params;
+  ): PagePromise<KeylessCertificatesV4PagePaginationArray, KeylessCertificate> {
+    const { zone_id, ...query } = params;
     return this._client.getAPIList(
       path`/zones/${zone_id}/keyless_certificates`,
-      SinglePage<KeylessCertificate>,
-      options,
+      V4PagePaginationArray<KeylessCertificate>,
+      { query, ...options },
     );
   }
 
@@ -144,7 +144,7 @@ export class BaseKeylessCertificates extends APIResource {
 }
 export class KeylessCertificates extends BaseKeylessCertificates {}
 
-export type KeylessCertificatesSinglePage = SinglePage<KeylessCertificate>;
+export type KeylessCertificatesV4PagePaginationArray = V4PagePaginationArray<KeylessCertificate>;
 
 export interface KeylessCertificate {
   /**
@@ -278,9 +278,9 @@ export interface KeylessCertificateCreateParams {
   tunnel?: TunnelParam;
 }
 
-export interface KeylessCertificateListParams {
+export interface KeylessCertificateListParams extends V4PagePaginationArrayParams {
   /**
-   * Identifier.
+   * Path param: Identifier.
    */
   zone_id: string;
 }
@@ -337,7 +337,7 @@ export declare namespace KeylessCertificates {
     type KeylessCertificate as KeylessCertificate,
     type Tunnel as Tunnel,
     type KeylessCertificateDeleteResponse as KeylessCertificateDeleteResponse,
-    type KeylessCertificatesSinglePage as KeylessCertificatesSinglePage,
+    type KeylessCertificatesV4PagePaginationArray as KeylessCertificatesV4PagePaginationArray,
     type KeylessCertificateCreateParams as KeylessCertificateCreateParams,
     type KeylessCertificateListParams as KeylessCertificateListParams,
     type KeylessCertificateDeleteParams as KeylessCertificateDeleteParams,

@@ -48,7 +48,6 @@ const runTests = (client: PartialCloudflare<{ dns: { settings: { account: BaseAc
       enforce_dns_only: false,
       zone_defaults: {
         flatten_all_cnames: false,
-        foundation_dns: false,
         internal_dns: { reference_zone_id: 'reference_zone_id' },
         multi_provider: false,
         nameservers: { type: 'cloudflare.standard' },

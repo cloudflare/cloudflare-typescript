@@ -16,6 +16,13 @@ import {
   Assets,
   BaseAssets,
 } from './assets';
+import * as PreviewTokensAPI from './preview-tokens';
+import {
+  BasePreviewTokens,
+  PreviewTokenCreateParams,
+  PreviewTokenCreateResponse,
+  PreviewTokens,
+} from './preview-tokens';
 import { APIPromise } from '../../core/api-promise';
 import { CloudflareError } from '../../core/error';
 import { PagePromise, SinglePage } from '../../core/pagination';
@@ -174,6 +181,7 @@ export class BaseCustomPages extends APIResource {
 }
 export class CustomPages extends BaseCustomPages {
   assets: AssetsAPI.Assets = new AssetsAPI.Assets(this._client);
+  previewTokens: PreviewTokensAPI.PreviewTokens = new PreviewTokensAPI.PreviewTokens(this._client);
 }
 
 export type CustomPageListResponsesSinglePage = SinglePage<CustomPageListResponse>;
@@ -300,6 +308,8 @@ export interface CustomPageGetParams {
 
 CustomPages.Assets = Assets;
 CustomPages.BaseAssets = BaseAssets;
+CustomPages.PreviewTokens = PreviewTokens;
+CustomPages.BasePreviewTokens = BasePreviewTokens;
 
 export declare namespace CustomPages {
   export {
@@ -325,5 +335,12 @@ export declare namespace CustomPages {
     type AssetListParams as AssetListParams,
     type AssetDeleteParams as AssetDeleteParams,
     type AssetGetParams as AssetGetParams,
+  };
+
+  export {
+    PreviewTokens as PreviewTokens,
+    BasePreviewTokens as BasePreviewTokens,
+    type PreviewTokenCreateResponse as PreviewTokenCreateResponse,
+    type PreviewTokenCreateParams as PreviewTokenCreateParams,
   };
 }

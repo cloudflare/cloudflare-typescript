@@ -14,8 +14,10 @@ export class BaseOriginCACertificates extends APIResource {
   ] as const);
 
   /**
-   * Create an Origin CA certificate. You can use an Origin CA Key as your User
-   * Service Key or an API token when calling this endpoint ([see above](#requests)).
+   * Create an Origin CA certificate. For `keyless-certificate` requests, `zone_id`
+   * is required and the response contains only `id`, `certificate`, and
+   * `expires_on`. You can use an Origin CA Key as your User Service Key or an API
+   * token when calling this endpoint ([see above](#requests)).
    *
    * @example
    * ```ts
@@ -38,9 +40,9 @@ export class BaseOriginCACertificates extends APIResource {
   }
 
   /**
-   * List all existing Origin CA certificates for a given zone. You can use an Origin
-   * CA Key as your User Service Key or an API token when calling this endpoint
-   * ([see above](#requests)).
+   * List all existing Origin CA certificates for a given zone. Revoked certificates
+   * are not included. You can use an Origin CA Key as your User Service Key or an
+   * API token when calling this endpoint ([see above](#requests)).
    *
    * @example
    * ```ts
@@ -110,9 +112,24 @@ export type OriginCACertificatesV4PagePaginationArray = V4PagePaginationArray<Or
 
 export interface OriginCACertificate {
   /**
+   * The x509 serial number of the Origin CA certificate.
+   */
+  id?: string;
+
+  /**
+   * The Origin CA certificate. Will be newline-encoded.
+   */
+  certificate?: string;
+
+  /**
    * The Certificate Signing Request (CSR). Must be newline-encoded.
    */
-  csr: string;
+  csr?: string;
+
+  /**
+   * When the certificate will expire.
+   */
+  expires_on?: string;
 
   /**
    * Array of hostnames or wildcard names bound to the certificate. Hostnames must be
@@ -124,33 +141,25 @@ export interface OriginCACertificate {
    * valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically
    * converted to punycode.
    */
-  hostnames: Array<string>;
+  hostnames?: Array<string>;
 
   /**
    * Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa),
    * or "keyless-certificate" (for Keyless SSL servers).
    */
-  request_type: Shared.CertificateRequestType;
+  request_type?: Shared.CertificateRequestType;
 
   /**
-   * The number of days for which the certificate should be valid.
+   * The number of days for which the certificate was requested to be valid. Only
+   * returned in the Create Certificate response, where it echoes the requested
+   * value. Not returned when getting or listing certificates.
    */
-  requested_validity: CertificatePacksAPI.RequestValidity;
+  requested_validity?: 7 | 30 | 90 | 365 | 730 | 1095 | 5475;
 
   /**
-   * The x509 serial number of the Origin CA certificate.
+   * When the certificate was revoked.
    */
-  id?: string;
-
-  /**
-   * The Origin CA certificate. Will be newline-encoded.
-   */
-  certificate?: string;
-
-  /**
-   * When the certificate will expire.
-   */
-  expires_on?: string;
+  revoked_at?: string;
 }
 
 export interface OriginCACertificateDeleteResponse {
@@ -193,6 +202,12 @@ export interface OriginCACertificateCreateParams {
    * The number of days for which the certificate should be valid.
    */
   requested_validity?: CertificatePacksAPI.RequestValidityParam;
+
+  /**
+   * Identifier of the zone whose keyless servers the certificate is for. Required
+   * when `request_type` is `keyless-certificate`; ignored otherwise.
+   */
+  zone_id?: string;
 }
 
 export interface OriginCACertificateListParams extends V4PagePaginationArrayParams {
@@ -200,16 +215,6 @@ export interface OriginCACertificateListParams extends V4PagePaginationArrayPara
    * Identifier.
    */
   zone_id: string;
-
-  /**
-   * Limit to the number of records returned.
-   */
-  limit?: number;
-
-  /**
-   * Offset the results.
-   */
-  offset?: number;
 }
 
 export declare namespace OriginCACertificates {

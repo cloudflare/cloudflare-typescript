@@ -68,12 +68,13 @@ export class BaseLayer7 extends APIResource {
    * ```ts
    * const response =
    *   await client.radar.attacks.layer7.summaryV2(
-   *     'HTTP_METHOD',
+   *     'AS_CATEGORY',
    *   );
    * ```
    */
   summaryV2(
     dimension:
+      | 'AS_CATEGORY'
       | 'HTTP_METHOD'
       | 'HTTP_VERSION'
       | 'IP_VERSION'
@@ -119,12 +120,13 @@ export class BaseLayer7 extends APIResource {
    * ```ts
    * const response =
    *   await client.radar.attacks.layer7.timeseriesGroupsV2(
-   *     'HTTP_METHOD',
+   *     'AS_CATEGORY',
    *   );
    * ```
    */
   timeseriesGroupsV2(
     dimension:
+      | 'AS_CATEGORY'
       | 'HTTP_METHOD'
       | 'HTTP_VERSION'
       | 'IP_VERSION'
@@ -569,6 +571,16 @@ export namespace Layer7TimeseriesGroupsV2Response {
 
 export interface Layer7SummaryV2Params {
   /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
+  /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
    * results. For example, `-174, 3356` excludes results from AS174, but includes
@@ -729,6 +741,16 @@ export interface Layer7TimeseriesParams {
   aggInterval?: '15m' | '1h' | '1d' | '1w';
 
   /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
+
+  /**
    * Filters results by Autonomous System. Specify one or more Autonomous System
    * Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
    * results. For example, `-174, 3356` excludes results from AS174, but includes
@@ -887,6 +909,16 @@ export interface Layer7TimeseriesGroupsV2Params {
    * too granular for the date range, the request is rejected.
    */
   aggInterval?: '15m' | '1h' | '1d' | '1w';
+
+  /**
+   * Filters results by the inferred network type of the Autonomous System:
+   * `ACCESS_ISP` (networks connecting end users, plus transit),
+   * `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+   * (enterprises, universities, governments, banks and IXP route servers), or
+   * `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+   * AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+   */
+  asCategory?: Array<'ACCESS_ISP' | 'HOSTING_CLOUD_CONTENT' | 'ORGANIZATION' | 'UNCLASSIFIED'>;
 
   /**
    * Filters results by Autonomous System. Specify one or more Autonomous System

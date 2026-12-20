@@ -91,6 +91,28 @@ export namespace AssetSchemaListResponse {
      * Asset class identifier (PascalCase), e.g. AnthropicUser.
      */
     asset_class: string;
+
+    /**
+     * Who defines the asset class: `system` for built-in asset classes, `cloudflare`
+     * for asset types provided by Cloudflare, and `custom` for the account's own asset
+     * types.
+     */
+    origin: 'system' | 'cloudflare' | 'custom';
+
+    /**
+     * Unique identifier. Present for `cloudflare` and `custom` asset types.
+     */
+    id?: string;
+
+    /**
+     * Human-readable name. Present for `cloudflare` and `custom` asset types.
+     */
+    display_name?: string;
+
+    /**
+     * Current version. Present for `cloudflare` and `custom` asset types.
+     */
+    version?: number;
   }
 }
 
@@ -101,11 +123,41 @@ export interface AssetSchemaGetResponse {
   asset_class: string;
 
   /**
+   * Who defines the asset class: `system` for built-in asset classes, `cloudflare`
+   * for asset types provided by Cloudflare, and `custom` for the account's own asset
+   * types.
+   */
+  origin: 'system' | 'cloudflare' | 'custom';
+
+  /**
    * Fields and related attributes a custom finding type may reference for this asset
    * class, as a JSON Schema. Top-level properties are `asset` and, when related
    * resources exist, `associated`.
    */
   schema: { [key: string]: unknown };
+
+  /**
+   * Unique identifier. Present for `cloudflare` and `custom` asset types.
+   */
+  id?: string;
+
+  /**
+   * JSON Schema subset describing the content of each asset of this type. The top
+   * level is an `object` with `properties` and an optional `required` list. Property
+   * names must be 1 to 32 letters, digits or underscores. A property may be nullable
+   * by listing `null` alongside its type.
+   */
+  content_schema?: { [key: string]: unknown };
+
+  /**
+   * Human-readable name. Present for `cloudflare` and `custom` asset types.
+   */
+  display_name?: string;
+
+  /**
+   * Current version. Present for `cloudflare` and `custom` asset types.
+   */
+  version?: number;
 }
 
 export interface AssetSchemaListParams {

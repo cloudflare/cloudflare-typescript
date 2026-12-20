@@ -418,6 +418,11 @@ export interface DatabaseListResponse {
   created_at?: string;
 
   /**
+   * The D1 database's size, in bytes.
+   */
+  file_size?: number;
+
+  /**
    * Specify the location to restrict the D1 database to run and store data. If this
    * option is present, the location hint is ignored.
    */
@@ -427,6 +432,22 @@ export interface DatabaseListResponse {
    * D1 database name.
    */
   name?: string;
+
+  /**
+   * @deprecated The number of tables in the D1 database. This count is no longer
+   * accurate and should not be relied upon.
+   */
+  num_tables?: number;
+
+  /**
+   * Number of current index recommendations for the database. To list them, use
+   * `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+   *
+   * Only returned when requested with `fields`. Left out of every database when D1
+   * Insights is turned off for the account, or when the count is unavailable, so a
+   * missing value means unknown, not `0`.
+   */
+  recommendation_count?: number;
 
   /**
    * D1 database identifier (UUID).
@@ -788,6 +809,21 @@ export interface DatabaseListParams extends V4PagePaginationArrayParams {
    * Path param: Account identifier tag.
    */
   account_id: string;
+
+  /**
+   * Query param: Comma-separated list of fields to include for each database. When
+   * omitted, every field except `recommendation_count` is returned.
+   */
+  fields?: Array<
+    | 'uuid'
+    | 'name'
+    | 'created_at'
+    | 'version'
+    | 'jurisdiction'
+    | 'num_tables'
+    | 'file_size'
+    | 'recommendation_count'
+  >;
 
   /**
    * Query param: a database name to search for.

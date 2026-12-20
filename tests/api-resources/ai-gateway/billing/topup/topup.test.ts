@@ -49,6 +49,67 @@ const runTests = (client: PartialCloudflare<{ aiGateway: { billing: { topup: Bas
   });
 
   // HTTP 404 error from prism
+  test.skip('eligibility: only required params', async () => {
+    const responsePromise = client.aiGateway.billing.topup.eligibility({ account_id: 'account_id' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // HTTP 404 error from prism
+  test.skip('eligibility: required and optional params', async () => {
+    const response = await client.aiGateway.billing.topup.eligibility({
+      account_id: 'account_id',
+      contract_version: 0,
+      payment_methods: [
+        {
+          default: true,
+          last_four: '4242',
+          type: 'CREDIT_CARD',
+        },
+      ],
+    });
+  });
+
+  // HTTP 404 error from prism
+  test.skip('getEligibility: only required params', async () => {
+    const responsePromise = client.aiGateway.billing.topup.getEligibility({ account_id: 'account_id' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // HTTP 404 error from prism
+  test.skip('getEligibility: required and optional params', async () => {
+    const response = await client.aiGateway.billing.topup.getEligibility({ account_id: 'account_id' });
+  });
+
+  // HTTP 404 error from prism
+  test.skip('limits: only required params', async () => {
+    const responsePromise = client.aiGateway.billing.topup.limits({ account_id: 'account_id' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // HTTP 404 error from prism
+  test.skip('limits: required and optional params', async () => {
+    const response = await client.aiGateway.billing.topup.limits({ account_id: 'account_id' });
+  });
+
+  // HTTP 404 error from prism
   test.skip('status: only required params', async () => {
     const responsePromise = client.aiGateway.billing.topup.status({
       account_id: 'account_id',

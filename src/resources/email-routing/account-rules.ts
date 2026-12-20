@@ -75,7 +75,8 @@ export interface AccountRule {
   enabled?: true | false;
 
   /**
-   * Matching patterns to forward to your actions.
+   * Matching patterns to forward to your actions. Creating or updating a rule
+   * requires exactly one matcher.
    */
   matchers?: Array<RulesAPI.Matcher>;
 

@@ -55,7 +55,7 @@ const runTests = (
       observation: 'Activity',
       order: 'finding.name',
       page: 0,
-      per_page: 0,
+      per_page: 1,
       product: 'Cloud',
       search: 'search',
       severity: 'Critical',

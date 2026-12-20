@@ -107,7 +107,7 @@ export namespace MitigationListResponse {
     /**
      * The type of entity targeted by a mitigation.
      */
-    entity_type: 'url_pattern' | 'account' | 'zone' | 'custom_expression';
+    entity_type: 'url_pattern' | 'account' | 'zone' | 'domain' | 'custom_expression';
 
     /**
      * The status of a mitigation
@@ -118,6 +118,13 @@ export namespace MitigationListResponse {
      * The type of mitigation applied to a reported entity.
      */
     type: string;
+
+    /**
+     * Date when the mitigation is scheduled to be removed. Present only when a removal
+     * is scheduled, for example after an approved counter notice. Time in RFC 3339
+     * format (https://www.rfc-editor.org/rfc/rfc3339.html)
+     */
+    scheduled_removal_date?: string;
   }
 }
 
@@ -138,7 +145,7 @@ export interface MitigationReviewResponse {
   /**
    * The type of entity targeted by a mitigation.
    */
-  entity_type: 'url_pattern' | 'account' | 'zone' | 'custom_expression';
+  entity_type: 'url_pattern' | 'account' | 'zone' | 'domain' | 'custom_expression';
 
   /**
    * The status of a mitigation
@@ -149,6 +156,13 @@ export interface MitigationReviewResponse {
    * The type of mitigation applied to a reported entity.
    */
   type: string;
+
+  /**
+   * Date when the mitigation is scheduled to be removed. Present only when a removal
+   * is scheduled, for example after an approved counter notice. Time in RFC 3339
+   * format (https://www.rfc-editor.org/rfc/rfc3339.html)
+   */
+  scheduled_removal_date?: string;
 }
 
 export interface MitigationListParams extends V4PagePaginationParams {
@@ -170,7 +184,7 @@ export interface MitigationListParams extends V4PagePaginationParams {
   /**
    * Query param: Filter by the type of entity the mitigation impacts.
    */
-  entity_type?: 'url_pattern' | 'account' | 'zone' | 'custom_expression';
+  entity_type?: 'url_pattern' | 'account' | 'zone' | 'domain' | 'custom_expression';
 
   /**
    * Query param: A property to sort by, followed by the order

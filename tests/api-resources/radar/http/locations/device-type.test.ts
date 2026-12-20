@@ -46,6 +46,7 @@ const runTests = (
       client.radar.http.locations.deviceType.get(
         'DESKTOP',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

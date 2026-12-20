@@ -261,8 +261,8 @@ export namespace OrganizationCreateParams {
 
 export interface OrganizationUpdateParams {
   /**
-   * The Organization's display name, limited to 65 UTF-8 bytes. An omitted, empty,
-   * or unchanged value is a no-op.
+   * The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or
+   * unchanged value is a no-op.
    */
   name?: string;
 

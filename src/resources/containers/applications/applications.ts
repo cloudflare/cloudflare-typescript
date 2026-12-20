@@ -422,7 +422,7 @@ export namespace ApplicationCreateResponse {
     export namespace Health {
       export interface Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         event: Error.Event;
 
@@ -435,7 +435,7 @@ export namespace ApplicationCreateResponse {
 
       export namespace Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         export interface Event {
           id: string;
@@ -594,6 +594,11 @@ export namespace ApplicationCreateResponse {
     updated_at: string;
 
     /**
+     * An identifier for a specific rollout within an application.
+     */
+    active_rollout_id?: string;
+
+    /**
      * Application-wide settings for a Durable Object-managed application.
      */
     configuration?: CcDurableObjectApplication.Configuration;
@@ -619,6 +624,11 @@ export namespace ApplicationCreateResponse {
      * not create a deployment or rollout.
      */
     observability?: CcDurableObjectApplication.Observability;
+
+    /**
+     * The latest application configuration version.
+     */
+    version?: number;
   }
 
   export namespace CcDurableObjectApplication {
@@ -637,6 +647,54 @@ export namespace ApplicationCreateResponse {
      */
     export interface Configuration {
       authorized_keys?: Array<Configuration.AuthorizedKey>;
+
+      /**
+       * The command that runs when the container starts, passed to the entrypoint. You
+       * can override this at run-time. If you override only the command, it gets passed
+       * to the default entrypoint specified in the image.
+       */
+      command?: Array<string>;
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      disk?: Configuration.Disk;
+
+      /**
+       * The entry point for the container, specifying the executable to run when the
+       * container starts. You can override this at run-time. If you do, the default
+       * command from the image is ignored. Specify both entrypoint and command at
+       * run-time to completely replace the image defaults.
+       */
+      entrypoint?: Array<string>;
+
+      /**
+       * Container environment variables. Start options override matching application
+       * variable names.
+       */
+      environment_variables?: Array<Configuration.EnvironmentVariable>;
+
+      /**
+       * Default image for a container started without an explicit image or guest
+       * snapshot.
+       */
+      image?: string;
+
+      /**
+       * Default resource allocation for a container started without an explicit
+       * instance.
+       */
+      instance_type?: 'lite' | 'basic' | 'standard-1' | 'standard-2' | 'standard-3' | 'standard-4';
+
+      /**
+       * Default memory allocation, in MiB. Cannot be combined with instance_type.
+       */
+      memory_mib?: number;
+
+      /**
+       * Default vCPU allocation. Cannot be combined with instance_type.
+       */
+      vcpu?: number;
 
       /**
        * Configuration properties for connecting with SSH to a container using Wrangler.
@@ -658,6 +716,28 @@ export namespace ApplicationCreateResponse {
          * Optional human readable name for this key.
          */
         name?: string;
+      }
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      export interface Disk {
+        size_mb: number;
+      }
+
+      /**
+       * An environment variable with a value set.
+       */
+      export interface EnvironmentVariable {
+        /**
+         * An environment variable name.
+         */
+        name: string;
+
+        /**
+         * An environment variable value.
+         */
+        value: string;
       }
 
       /**
@@ -972,7 +1052,7 @@ export namespace ApplicationListResponse {
     export namespace Health {
       export interface Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         event: Error.Event;
 
@@ -985,7 +1065,7 @@ export namespace ApplicationListResponse {
 
       export namespace Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         export interface Event {
           id: string;
@@ -1144,6 +1224,11 @@ export namespace ApplicationListResponse {
     updated_at: string;
 
     /**
+     * An identifier for a specific rollout within an application.
+     */
+    active_rollout_id?: string;
+
+    /**
      * Application-wide settings for a Durable Object-managed application.
      */
     configuration?: CcDurableObjectApplication.Configuration;
@@ -1169,6 +1254,11 @@ export namespace ApplicationListResponse {
      * not create a deployment or rollout.
      */
     observability?: CcDurableObjectApplication.Observability;
+
+    /**
+     * The latest application configuration version.
+     */
+    version?: number;
   }
 
   export namespace CcDurableObjectApplication {
@@ -1187,6 +1277,54 @@ export namespace ApplicationListResponse {
      */
     export interface Configuration {
       authorized_keys?: Array<Configuration.AuthorizedKey>;
+
+      /**
+       * The command that runs when the container starts, passed to the entrypoint. You
+       * can override this at run-time. If you override only the command, it gets passed
+       * to the default entrypoint specified in the image.
+       */
+      command?: Array<string>;
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      disk?: Configuration.Disk;
+
+      /**
+       * The entry point for the container, specifying the executable to run when the
+       * container starts. You can override this at run-time. If you do, the default
+       * command from the image is ignored. Specify both entrypoint and command at
+       * run-time to completely replace the image defaults.
+       */
+      entrypoint?: Array<string>;
+
+      /**
+       * Container environment variables. Start options override matching application
+       * variable names.
+       */
+      environment_variables?: Array<Configuration.EnvironmentVariable>;
+
+      /**
+       * Default image for a container started without an explicit image or guest
+       * snapshot.
+       */
+      image?: string;
+
+      /**
+       * Default resource allocation for a container started without an explicit
+       * instance.
+       */
+      instance_type?: 'lite' | 'basic' | 'standard-1' | 'standard-2' | 'standard-3' | 'standard-4';
+
+      /**
+       * Default memory allocation, in MiB. Cannot be combined with instance_type.
+       */
+      memory_mib?: number;
+
+      /**
+       * Default vCPU allocation. Cannot be combined with instance_type.
+       */
+      vcpu?: number;
 
       /**
        * Configuration properties for connecting with SSH to a container using Wrangler.
@@ -1208,6 +1346,28 @@ export namespace ApplicationListResponse {
          * Optional human readable name for this key.
          */
         name?: string;
+      }
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      export interface Disk {
+        size_mb: number;
+      }
+
+      /**
+       * An environment variable with a value set.
+       */
+      export interface EnvironmentVariable {
+        /**
+         * An environment variable name.
+         */
+        name: string;
+
+        /**
+         * An environment variable value.
+         */
+        value: string;
       }
 
       /**
@@ -1529,7 +1689,7 @@ export namespace ApplicationEditResponse {
     export namespace Health {
       export interface Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         event: Error.Event;
 
@@ -1542,7 +1702,7 @@ export namespace ApplicationEditResponse {
 
       export namespace Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         export interface Event {
           id: string;
@@ -1701,6 +1861,11 @@ export namespace ApplicationEditResponse {
     updated_at: string;
 
     /**
+     * An identifier for a specific rollout within an application.
+     */
+    active_rollout_id?: string;
+
+    /**
      * Application-wide settings for a Durable Object-managed application.
      */
     configuration?: CcDurableObjectApplication.Configuration;
@@ -1726,6 +1891,11 @@ export namespace ApplicationEditResponse {
      * not create a deployment or rollout.
      */
     observability?: CcDurableObjectApplication.Observability;
+
+    /**
+     * The latest application configuration version.
+     */
+    version?: number;
   }
 
   export namespace CcDurableObjectApplication {
@@ -1744,6 +1914,54 @@ export namespace ApplicationEditResponse {
      */
     export interface Configuration {
       authorized_keys?: Array<Configuration.AuthorizedKey>;
+
+      /**
+       * The command that runs when the container starts, passed to the entrypoint. You
+       * can override this at run-time. If you override only the command, it gets passed
+       * to the default entrypoint specified in the image.
+       */
+      command?: Array<string>;
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      disk?: Configuration.Disk;
+
+      /**
+       * The entry point for the container, specifying the executable to run when the
+       * container starts. You can override this at run-time. If you do, the default
+       * command from the image is ignored. Specify both entrypoint and command at
+       * run-time to completely replace the image defaults.
+       */
+      entrypoint?: Array<string>;
+
+      /**
+       * Container environment variables. Start options override matching application
+       * variable names.
+       */
+      environment_variables?: Array<Configuration.EnvironmentVariable>;
+
+      /**
+       * Default image for a container started without an explicit image or guest
+       * snapshot.
+       */
+      image?: string;
+
+      /**
+       * Default resource allocation for a container started without an explicit
+       * instance.
+       */
+      instance_type?: 'lite' | 'basic' | 'standard-1' | 'standard-2' | 'standard-3' | 'standard-4';
+
+      /**
+       * Default memory allocation, in MiB. Cannot be combined with instance_type.
+       */
+      memory_mib?: number;
+
+      /**
+       * Default vCPU allocation. Cannot be combined with instance_type.
+       */
+      vcpu?: number;
 
       /**
        * Configuration properties for connecting with SSH to a container using Wrangler.
@@ -1765,6 +1983,28 @@ export namespace ApplicationEditResponse {
          * Optional human readable name for this key.
          */
         name?: string;
+      }
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      export interface Disk {
+        size_mb: number;
+      }
+
+      /**
+       * An environment variable with a value set.
+       */
+      export interface EnvironmentVariable {
+        /**
+         * An environment variable name.
+         */
+        name: string;
+
+        /**
+         * An environment variable value.
+         */
+        value: string;
       }
 
       /**
@@ -2079,7 +2319,7 @@ export namespace ApplicationGetResponse {
     export namespace Health {
       export interface Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         event: Error.Event;
 
@@ -2092,7 +2332,7 @@ export namespace ApplicationGetResponse {
 
       export namespace Error {
         /**
-         * An event within a Placement or a Job.
+         * An event within a Placement.
          */
         export interface Event {
           id: string;
@@ -2251,6 +2491,11 @@ export namespace ApplicationGetResponse {
     updated_at: string;
 
     /**
+     * An identifier for a specific rollout within an application.
+     */
+    active_rollout_id?: string;
+
+    /**
      * Application-wide settings for a Durable Object-managed application.
      */
     configuration?: CcDurableObjectApplication.Configuration;
@@ -2276,6 +2521,11 @@ export namespace ApplicationGetResponse {
      * not create a deployment or rollout.
      */
     observability?: CcDurableObjectApplication.Observability;
+
+    /**
+     * The latest application configuration version.
+     */
+    version?: number;
   }
 
   export namespace CcDurableObjectApplication {
@@ -2294,6 +2544,54 @@ export namespace ApplicationGetResponse {
      */
     export interface Configuration {
       authorized_keys?: Array<Configuration.AuthorizedKey>;
+
+      /**
+       * The command that runs when the container starts, passed to the entrypoint. You
+       * can override this at run-time. If you override only the command, it gets passed
+       * to the default entrypoint specified in the image.
+       */
+      command?: Array<string>;
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      disk?: Configuration.Disk;
+
+      /**
+       * The entry point for the container, specifying the executable to run when the
+       * container starts. You can override this at run-time. If you do, the default
+       * command from the image is ignored. Specify both entrypoint and command at
+       * run-time to completely replace the image defaults.
+       */
+      entrypoint?: Array<string>;
+
+      /**
+       * Container environment variables. Start options override matching application
+       * variable names.
+       */
+      environment_variables?: Array<Configuration.EnvironmentVariable>;
+
+      /**
+       * Default image for a container started without an explicit image or guest
+       * snapshot.
+       */
+      image?: string;
+
+      /**
+       * Default resource allocation for a container started without an explicit
+       * instance.
+       */
+      instance_type?: 'lite' | 'basic' | 'standard-1' | 'standard-2' | 'standard-3' | 'standard-4';
+
+      /**
+       * Default memory allocation, in MiB. Cannot be combined with instance_type.
+       */
+      memory_mib?: number;
+
+      /**
+       * Default vCPU allocation. Cannot be combined with instance_type.
+       */
+      vcpu?: number;
 
       /**
        * Configuration properties for connecting with SSH to a container using Wrangler.
@@ -2315,6 +2613,28 @@ export namespace ApplicationGetResponse {
          * Optional human readable name for this key.
          */
         name?: string;
+      }
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      export interface Disk {
+        size_mb: number;
+      }
+
+      /**
+       * An environment variable with a value set.
+       */
+      export interface EnvironmentVariable {
+        /**
+         * An environment variable name.
+         */
+        name: string;
+
+        /**
+         * An environment variable value.
+         */
+        value: string;
       }
 
       /**
@@ -2439,8 +2759,9 @@ export declare namespace ApplicationCreateParams {
     constraints?: CcContainersCreateScheduledApplicationRequest.Constraints;
 
     /**
-     * Body param: Optionally associates this scheduler-backed application with a
-     * Durable Object namespace.
+     * Body param: Associates this scheduler-backed application with a Durable Object
+     * namespace. Required for default scheduling on private-network-only accounts
+     * unless the account has a temporary standalone-application exception.
      */
     durable_objects?:
       | CcContainersCreateScheduledApplicationRequest.CcDurableObjectsConfigurationNamespaceID
@@ -2698,6 +3019,54 @@ export declare namespace ApplicationCreateParams {
       authorized_keys?: Array<Configuration.AuthorizedKey>;
 
       /**
+       * The command that runs when the container starts, passed to the entrypoint. You
+       * can override this at run-time. If you override only the command, it gets passed
+       * to the default entrypoint specified in the image.
+       */
+      command?: Array<string>;
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      disk?: Configuration.Disk;
+
+      /**
+       * The entry point for the container, specifying the executable to run when the
+       * container starts. You can override this at run-time. If you do, the default
+       * command from the image is ignored. Specify both entrypoint and command at
+       * run-time to completely replace the image defaults.
+       */
+      entrypoint?: Array<string>;
+
+      /**
+       * Container environment variables. Start options override matching application
+       * variable names.
+       */
+      environment_variables?: Array<Configuration.EnvironmentVariable>;
+
+      /**
+       * Default image for a container started without an explicit image or guest
+       * snapshot.
+       */
+      image?: string;
+
+      /**
+       * Default resource allocation for a container started without an explicit
+       * instance.
+       */
+      instance_type?: 'lite' | 'basic' | 'standard-1' | 'standard-2' | 'standard-3' | 'standard-4';
+
+      /**
+       * Default memory allocation, in MiB. Cannot be combined with instance_type.
+       */
+      memory_mib?: number;
+
+      /**
+       * Default vCPU allocation. Cannot be combined with instance_type.
+       */
+      vcpu?: number;
+
+      /**
        * Configuration properties for connecting with SSH to a container using Wrangler.
        */
       wrangler_ssh?: Configuration.WranglerSSH;
@@ -2717,6 +3086,28 @@ export declare namespace ApplicationCreateParams {
          * Optional human readable name for this key.
          */
         name?: string;
+      }
+
+      /**
+       * Default disk allocation. Cannot be combined with instance_type.
+       */
+      export interface Disk {
+        size_mb: number;
+      }
+
+      /**
+       * An environment variable with a value set.
+       */
+      export interface EnvironmentVariable {
+        /**
+         * An environment variable name.
+         */
+        name: string;
+
+        /**
+         * An environment variable value.
+         */
+        value: string;
       }
 
       /**

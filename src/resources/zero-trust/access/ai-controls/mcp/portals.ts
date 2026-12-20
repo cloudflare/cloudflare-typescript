@@ -15,7 +15,8 @@ export class BasePortals extends APIResource {
     Object.freeze(['zeroTrust', 'access', 'aiControls', 'mcp', 'portals'] as const);
 
   /**
-   * Creates a new MCP portal for managing AI tool access through Cloudflare Access.
+   * Creates a new MCP portal. Each account supports up to 50 portals, including
+   * disabled portals.
    *
    * @example
    * ```ts
@@ -364,29 +365,57 @@ export namespace PortalCreateResponse {
     export interface UpdatedPrompt {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
 
     export interface UpdatedTool {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
   }
 }
@@ -620,29 +649,57 @@ export namespace PortalUpdateResponse {
     export interface UpdatedPrompt {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
 
     export interface UpdatedTool {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
   }
 }
@@ -876,29 +933,57 @@ export namespace PortalListResponse {
     export interface UpdatedPrompt {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
 
     export interface UpdatedTool {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
   }
 }
@@ -1185,29 +1270,57 @@ export namespace PortalReadResponse {
     export interface UpdatedPrompt {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
 
     export interface UpdatedTool {
       name: string;
 
+      /**
+       * Effective availability of the capability: the portal-level value when set,
+       * otherwise the server-level value.
+       */
       enabled?: boolean;
 
       portal_alias?: string;
 
       portal_description?: string;
 
+      /**
+       * Availability set on this portal. Absent when the portal does not set it.
+       */
+      portal_enabled?: boolean;
+
       server_alias?: string;
 
       server_description?: string;
+
+      /**
+       * Availability set on the MCP server. Absent when the server does not set it.
+       */
+      server_enabled?: boolean;
     }
   }
 }

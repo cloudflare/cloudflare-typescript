@@ -238,6 +238,13 @@ export interface CustomCreateParams {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Body param: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the
+   * WARP tunnel interface. (Windows only). NetBT is disabled by default for security
+   * reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Body param: Whether the policy will be applied to matching devices.
    */
   enabled?: boolean;
@@ -252,6 +259,11 @@ export interface CustomCreateParams {
    * Body param: Whether to add Microsoft IPs to Split Tunnel exclusions.
    */
   exclude_office_ips?: boolean;
+
+  /**
+   * Body param
+   */
+  fallback_domains?: Array<PoliciesAPI.FallbackDomainParam>;
 
   /**
    * Body param: Global Acceleration settings for China. When configured, WARP
@@ -271,16 +283,15 @@ export interface CustomCreateParams {
   /**
    * Body param: The amount of time in minutes a user is allowed access to their LAN.
    * A value of 0 will allow LAN access until the next WARP reconnection, such as a
-   * reboot or a laptop waking from sleep. Note that this field is omitted from the
-   * response if null or unset.
+   * reboot or a laptop waking from sleep. Set to null to unset.
    */
-  lan_allow_minutes?: number;
+  lan_allow_minutes?: number | null;
 
   /**
-   * Body param: The size of the subnet for the local access network. Note that this
-   * field is omitted from the response if null or unset.
+   * Body param: The size of the subnet for the local access network. Set to null to
+   * unset.
    */
-  lan_allow_subnet_size?: number;
+  lan_allow_subnet_size?: number | null;
 
   /**
    * Body param: The wirefilter expression to match devices. Available values:
@@ -535,6 +546,13 @@ export interface CustomEditParams {
   enable_device_credential_authentication?: boolean;
 
   /**
+   * Body param: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the
+   * WARP tunnel interface. (Windows only). NetBT is disabled by default for security
+   * reasons.
+   */
+  enable_netbt?: boolean;
+
+  /**
    * Body param: Whether the policy will be applied to matching devices.
    */
   enabled?: boolean;
@@ -568,16 +586,15 @@ export interface CustomEditParams {
   /**
    * Body param: The amount of time in minutes a user is allowed access to their LAN.
    * A value of 0 will allow LAN access until the next WARP reconnection, such as a
-   * reboot or a laptop waking from sleep. Note that this field is omitted from the
-   * response if null or unset.
+   * reboot or a laptop waking from sleep. Set to null to unset.
    */
-  lan_allow_minutes?: number;
+  lan_allow_minutes?: number | null;
 
   /**
-   * Body param: The size of the subnet for the local access network. Note that this
-   * field is omitted from the response if null or unset.
+   * Body param: The size of the subnet for the local access network. Set to null to
+   * unset.
    */
-  lan_allow_subnet_size?: number;
+  lan_allow_subnet_size?: number | null;
 
   /**
    * Body param: The wirefilter expression to match devices. Available values:

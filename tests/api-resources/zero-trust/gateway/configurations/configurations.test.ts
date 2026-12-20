@@ -82,6 +82,12 @@ const runTests = (
         inspection: { mode: 'static' },
         max_ttl_secs: 3600,
         protocol_detection: { enabled: true },
+        regions: {
+          wnam: {
+            tls_decrypt: { enabled: true },
+            certificate: { id: 'd1b364c5-1311-466e-a194-f0e943e0799f' },
+          },
+        },
         sandbox: { enabled: true, fallback_action: 'allow' },
         tls_decrypt: { enabled: true },
       },
@@ -141,6 +147,12 @@ const runTests = (
         inspection: { mode: 'static' },
         max_ttl_secs: 3600,
         protocol_detection: { enabled: true },
+        regions: {
+          wnam: {
+            tls_decrypt: { enabled: true },
+            certificate: { id: 'd1b364c5-1311-466e-a194-f0e943e0799f' },
+          },
+        },
         sandbox: { enabled: true, fallback_action: 'allow' },
         tls_decrypt: { enabled: true },
       },

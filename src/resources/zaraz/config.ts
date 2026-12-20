@@ -139,6 +139,11 @@ export namespace Configuration {
     autoInjectScript: boolean;
 
     /**
+     * Minimum bot score required to load Zaraz.
+     */
+    botScoreThreshold?: number;
+
+    /**
      * Details of the worker that receives and edits Zaraz Context object.
      */
     contextEnricher?: Settings.ContextEnricher;
@@ -222,7 +227,7 @@ export namespace Configuration {
     blockingTriggers: Array<string>;
 
     /**
-     * Tool's internal name.
+     * Name of the Managed Component the tool runs, for example `google-analytics_v4`.
      */
     component: string;
 
@@ -264,8 +269,9 @@ export namespace Configuration {
     defaultPurpose?: string;
 
     /**
-     * DEPRECATED - List of actions configured on a tool. Either this or actions field
-     * is required. If both are present, actions field will take precedence.
+     * @deprecated DEPRECATED - List of actions configured on a tool. Either this or
+     * actions field is required. If both are present, actions field will take
+     * precedence.
      */
     neoEvents?: Array<ZarazAPI.NeoEvent>;
 
@@ -289,7 +295,7 @@ export namespace Configuration {
     blockingTriggers: Array<string>;
 
     /**
-     * Tool's internal name.
+     * Name of the Managed Component the tool runs, for example `google-analytics_v4`.
      */
     component: string;
 
@@ -321,7 +327,7 @@ export namespace Configuration {
     type: 'custom-mc';
 
     /**
-     * Cloudflare worker that acts as a managed component.
+     * Cloudflare Worker that acts as a Managed Component.
      */
     worker: Worker.Worker;
 
@@ -336,8 +342,9 @@ export namespace Configuration {
     defaultPurpose?: string;
 
     /**
-     * DEPRECATED - List of actions configured on a tool. Either this or actions field
-     * is required. If both are present, actions field will take precedence.
+     * @deprecated DEPRECATED - List of actions configured on a tool. Either this or
+     * actions field is required. If both are present, actions field will take
+     * precedence.
      */
     neoEvents?: Array<ZarazAPI.NeoEvent>;
 
@@ -356,12 +363,23 @@ export namespace Configuration {
 
   export namespace Worker {
     /**
-     * Cloudflare worker that acts as a managed component.
+     * Cloudflare Worker that acts as a Managed Component.
      */
     export interface Worker {
+      /**
+       * Name of the Worker script.
+       */
       escapedWorkerName: string;
 
+      /**
+       * Tag of the Worker script.
+       */
       workerTag: string;
+
+      /**
+       * Set by Cloudflare when the config is saved. Do not set or change it.
+       */
+      mutableId?: string;
     }
   }
 
@@ -831,6 +849,11 @@ export namespace ConfigUpdateParams {
     autoInjectScript: boolean;
 
     /**
+     * Minimum bot score required to load Zaraz.
+     */
+    botScoreThreshold?: number;
+
+    /**
      * Details of the worker that receives and edits Zaraz Context object.
      */
     contextEnricher?: Settings.ContextEnricher;
@@ -914,7 +937,7 @@ export namespace ConfigUpdateParams {
     blockingTriggers: Array<string>;
 
     /**
-     * Tool's internal name.
+     * Name of the Managed Component the tool runs, for example `google-analytics_v4`.
      */
     component: string;
 
@@ -956,8 +979,9 @@ export namespace ConfigUpdateParams {
     defaultPurpose?: string;
 
     /**
-     * DEPRECATED - List of actions configured on a tool. Either this or actions field
-     * is required. If both are present, actions field will take precedence.
+     * @deprecated DEPRECATED - List of actions configured on a tool. Either this or
+     * actions field is required. If both are present, actions field will take
+     * precedence.
      */
     neoEvents?: Array<ZarazAPI.NeoEventParam>;
 
@@ -981,7 +1005,7 @@ export namespace ConfigUpdateParams {
     blockingTriggers: Array<string>;
 
     /**
-     * Tool's internal name.
+     * Name of the Managed Component the tool runs, for example `google-analytics_v4`.
      */
     component: string;
 
@@ -1013,7 +1037,7 @@ export namespace ConfigUpdateParams {
     type: 'custom-mc';
 
     /**
-     * Cloudflare worker that acts as a managed component.
+     * Cloudflare Worker that acts as a Managed Component.
      */
     worker: Worker.Worker;
 
@@ -1028,8 +1052,9 @@ export namespace ConfigUpdateParams {
     defaultPurpose?: string;
 
     /**
-     * DEPRECATED - List of actions configured on a tool. Either this or actions field
-     * is required. If both are present, actions field will take precedence.
+     * @deprecated DEPRECATED - List of actions configured on a tool. Either this or
+     * actions field is required. If both are present, actions field will take
+     * precedence.
      */
     neoEvents?: Array<ZarazAPI.NeoEventParam>;
 
@@ -1048,11 +1073,17 @@ export namespace ConfigUpdateParams {
 
   export namespace Worker {
     /**
-     * Cloudflare worker that acts as a managed component.
+     * Cloudflare Worker that acts as a Managed Component.
      */
     export interface Worker {
+      /**
+       * Name of the Worker script.
+       */
       escapedWorkerName: string;
 
+      /**
+       * Tag of the Worker script.
+       */
       workerTag: string;
     }
   }

@@ -44,6 +44,7 @@ const runTests = (client: PartialCloudflare<{ radar: { http: { ases: { os: BaseO
       client.radar.http.ases.os.get(
         'WINDOWS',
         {
+          asCategory: ['ACCESS_ISP'],
           asn: ['string'],
           botClass: ['LIKELY_AUTOMATED'],
           browserFamily: ['CHROME'],

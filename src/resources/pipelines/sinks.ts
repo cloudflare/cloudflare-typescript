@@ -566,6 +566,11 @@ export interface SinkGetResponse {
 
   created_at: string;
 
+  /**
+   * Indicates the latest version of this sink.
+   */
+  latest: number;
+
   modified_at: string;
 
   /**
@@ -577,6 +582,11 @@ export interface SinkGetResponse {
    * Specifies the type of sink.
    */
   type: 'r2' | 'r2_data_catalog' | 'basin_catalog';
+
+  /**
+   * Indicates the version of this sink.
+   */
+  version: number;
 
   /**
    * Defines the configuration of the R2 Sink.
@@ -596,6 +606,11 @@ export interface SinkGetResponse {
    * Defines the schema of the events in the data stream.
    */
   schema?: SinkGetResponse.Schema;
+
+  /**
+   * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+   */
+  used_by?: Array<SinkGetResponse.UsedBy>;
 }
 
 export namespace SinkGetResponse {
@@ -773,6 +788,23 @@ export namespace SinkGetResponse {
     fields?: Array<PipelinesAPI.SourceField>;
 
     inferred?: boolean | null;
+  }
+
+  export interface UsedBy {
+    /**
+     * Indicates the unique identifier of the pipeline.
+     */
+    id: string;
+
+    /**
+     * Indicates the API URL of the pipeline.
+     */
+    href: string;
+
+    /**
+     * Indicates the type of resource using this sink.
+     */
+    type: 'pipeline';
   }
 }
 

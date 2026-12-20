@@ -37,7 +37,8 @@ export class BaseWebhooks extends APIResource {
   }
 
   /**
-   * Update a webhook destination.
+   * Update a webhook destination. Only `name` can be updated. `url` and `secret` are
+   * immutable; to change them, delete the webhook and create a new one.
    *
    * @example
    * ```ts
@@ -47,7 +48,6 @@ export class BaseWebhooks extends APIResource {
    *     {
    *       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
    *       name: 'Slack Webhook',
-   *       url: 'https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd',
    *     },
    *   );
    * ```
@@ -253,18 +253,6 @@ export interface WebhookUpdateParams {
    * request body when you receive a webhook notification.
    */
   name: string;
-
-  /**
-   * Body param: The POST endpoint to call when dispatching a notification.
-   */
-  url: string;
-
-  /**
-   * Body param: Optional secret that will be passed in the `cf-webhook-auth` header
-   * when dispatching generic webhook notifications or formatted for supported
-   * destinations. Secrets are not returned in any API response body.
-   */
-  secret?: string;
 }
 
 export interface WebhookListParams {

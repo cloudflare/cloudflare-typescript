@@ -61,7 +61,11 @@ const runTests = (client: PartialCloudflare<{ keylessCertificates: BaseKeylessCe
   });
 
   test('list: required and optional params', async () => {
-    const response = await client.keylessCertificates.list({ zone_id: '023e105f4ecef8ad9ca31a8372d0c353' });
+    const response = await client.keylessCertificates.list({
+      zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
+      page: 1,
+      per_page: 1,
+    });
   });
 
   test('delete: only required params', async () => {

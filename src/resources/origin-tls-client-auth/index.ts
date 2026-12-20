@@ -12,7 +12,7 @@ export {
   type HostnameCertificateListParams,
   type HostnameCertificateDeleteParams,
   type HostnameCertificateGetParams,
-  type HostnameCertificateListResponsesSinglePage,
+  type HostnameCertificateListResponsesV4PagePaginationArray,
 } from './hostname-certificates';
 export {
   Hostnames,
@@ -44,5 +44,5 @@ export {
   type ZoneCertificateListParams,
   type ZoneCertificateDeleteParams,
   type ZoneCertificateGetParams,
-  type ZoneCertificateListResponsesSinglePage,
+  type ZoneCertificateListResponsesV4PagePaginationArray,
 } from './zone-certificates';

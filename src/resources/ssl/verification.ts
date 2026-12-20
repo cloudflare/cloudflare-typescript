@@ -13,19 +13,30 @@ export class BaseVerificationResource extends APIResource {
   ] as const);
 
   /**
-   * Edit SSL validation method for a certificate pack. A PATCH request will request
-   * an immediate validation check on any certificate, and return the updated status.
-   * If a validation method is provided, the validation will be immediately attempted
-   * using that method.
+   * Update the configured SSL validation method for a Universal SSL certificate
+   * pack, or request another validation attempt for a pack in pending_validation.
+   * This endpoint does not change the validation method for advanced certificates.
+   * For an active certificate pack, a method-only update saves the method without
+   * rerunning validation or replacing the active certificate. For a pack pending
+   * validation, changing the method initializes validation using the requested
+   * method. Cloudflare may select a different method during automatic renewal. Omit
+   * validation_method, send an empty JSON object, or omit the request body to use
+   * the current or default method. For a pack in pending_validation, keeping the
+   * current method requests another validation attempt. Cloudflare may queue this
+   * attempt rather than complete validation before returning. For an active pack, an
+   * empty JSON object or a request without a body does not rerun DCV. The response
+   * returns the current status and does not guarantee that validation has completed.
+   * Available methods depend on the DNS setup and certificate authority. For Google
+   * Trust Services, Let's Encrypt, and SSL.com, full DNS setups support txt only,
+   * while partial DNS setups support txt or http. HTTP validation does not support
+   * wildcard certificates. This endpoint allows four PATCH requests per zone per 60
+   * seconds.
    *
    * @example
    * ```ts
    * const response = await client.ssl.verification.edit(
    *   'a77f8bd7-3b47-46b4-a6f1-75cf98109948',
-   *   {
-   *     zone_id: '023e105f4ecef8ad9ca31a8372d0c353',
-   *     validation_method: 'txt',
-   *   },
+   *   { zone_id: '023e105f4ecef8ad9ca31a8372d0c353' },
    * );
    * ```
    */
@@ -138,7 +149,7 @@ export interface VerificationEditResponse {
   status?: string;
 
   /**
-   * Desired validation method.
+   * SSL validation method.
    */
   validation_method?: 'http' | 'cname' | 'txt' | 'email';
 }
@@ -152,9 +163,9 @@ export interface VerificationEditParams {
   zone_id: string;
 
   /**
-   * Body param: Desired validation method.
+   * Body param: SSL validation method.
    */
-  validation_method: 'http' | 'cname' | 'txt' | 'email';
+  validation_method?: 'http' | 'cname' | 'txt' | 'email';
 }
 
 export interface VerificationGetParams {

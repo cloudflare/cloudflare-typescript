@@ -46,6 +46,9 @@ export class BaseHostnameAssociations extends APIResource {
 export class HostnameAssociations extends BaseHostnameAssociations {}
 
 export interface TLSHostnameAssociation {
+  /**
+   * Unordered set of hostnames. Hostnames are stored as lowercase punycode.
+   */
   hostnames?: Array<string>;
 
   /**
@@ -57,11 +60,19 @@ export interface TLSHostnameAssociation {
 }
 
 export interface HostnameAssociationUpdateResponse {
-  hostnames?: Array<string>;
+  /**
+   * Hostnames are returned in lowercase punycode, in no particular order. Null when
+   * there are no associations.
+   */
+  hostnames?: Array<string> | null;
 }
 
 export interface HostnameAssociationGetResponse {
-  hostnames?: Array<string>;
+  /**
+   * Hostnames are returned in lowercase punycode, in no particular order. Null when
+   * there are no associations.
+   */
+  hostnames?: Array<string> | null;
 }
 
 export interface HostnameAssociationUpdateParams {
@@ -71,7 +82,8 @@ export interface HostnameAssociationUpdateParams {
   zone_id: string;
 
   /**
-   * Body param
+   * Body param: Unordered set of hostnames. Hostnames are stored as lowercase
+   * punycode.
    */
   hostnames?: Array<string>;
 

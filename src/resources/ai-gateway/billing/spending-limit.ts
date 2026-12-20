@@ -36,13 +36,7 @@ export class BaseSpendingLimit extends APIResource {
   /**
    * Remove the spending limit for the account.
    *
-   * @example
-   * ```ts
-   * const spendingLimit =
-   *   await client.aiGateway.billing.spendingLimit.delete({
-   *     account_id: 'account_id',
-   *   });
-   * ```
+   * @deprecated
    */
   delete(
     params: SpendingLimitDeleteParams,
@@ -60,13 +54,7 @@ export class BaseSpendingLimit extends APIResource {
   /**
    * Retrieve the current spending limit configuration for the account.
    *
-   * @example
-   * ```ts
-   * const spendingLimit =
-   *   await client.aiGateway.billing.spendingLimit.get({
-   *     account_id: 'account_id',
-   *   });
-   * ```
+   * @deprecated
    */
   get(params: SpendingLimitGetParams, options?: RequestOptions): APIPromise<SpendingLimitGetResponse> {
     const { account_id } = params;
@@ -85,17 +73,35 @@ export type SpendingLimitCreateResponse = unknown;
 export type SpendingLimitDeleteResponse = unknown;
 
 export interface SpendingLimitGetResponse {
+  /**
+   * Spending limit configuration.
+   */
   config: SpendingLimitGetResponse.Config;
 
+  /**
+   * Whether a spending limit is enforced for the account.
+   */
   enabled: boolean;
 }
 
 export namespace SpendingLimitGetResponse {
+  /**
+   * Spending limit configuration.
+   */
   export interface Config {
+    /**
+     * Spending limit amount in cents.
+     */
     amount: number | null;
 
+    /**
+     * Window the limit applies to: `daily`, `weekly`, or `monthly`.
+     */
     duration: string | null;
 
+    /**
+     * Window type: `fixed` or `sliding`.
+     */
     strategy: string | null;
   }
 }

@@ -105,6 +105,27 @@ export class BaseWebhooks extends APIResource {
   }
 
   /**
+   * Returns the list of webhook event names supported by RealtimeKit.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.realtimeKit.webhooks.getAllWebhooks(
+   *     '14a396e7-ca44-4937-bf1f-050a69118543',
+   *     { account_id: '023e105f4ecef8ad9ca31a8372d0c353' },
+   *   );
+   * ```
+   */
+  getAllWebhooks(
+    appID: string,
+    params: WebhookGetAllWebhooksParams,
+    options?: RequestOptions,
+  ): APIPromise<WebhookGetAllWebhooksResponse> {
+    const { account_id } = params;
+    return this._client.get(path`/accounts/${account_id}/realtime/kit/${appID}/webhooks/all`, options);
+  }
+
+  /**
    * Returns webhook details for the given webhook ID.
    *
    * @example
@@ -349,6 +370,22 @@ export namespace WebhookEditWebhookResponse {
   }
 }
 
+export interface WebhookGetAllWebhooksResponse {
+  data: Array<
+    | 'meeting.started'
+    | 'meeting.ended'
+    | 'meeting.participantJoined'
+    | 'meeting.participantLeft'
+    | 'meeting.chatSynced'
+    | 'recording.statusUpdate'
+    | 'livestreaming.statusUpdate'
+    | 'meeting.transcript'
+    | 'meeting.summary'
+  >;
+
+  success: boolean;
+}
+
 export interface WebhookGetWebhookByIDResponse {
   data: WebhookGetWebhookByIDResponse.Data;
 
@@ -575,7 +612,7 @@ export interface WebhookEditWebhookParams {
   app_id: string;
 
   /**
-   * Body param
+   * Body param: Omit to keep the current value.
    */
   enabled?: boolean;
 
@@ -603,6 +640,13 @@ export interface WebhookEditWebhookParams {
    * Body param: URL the webhook will send events to
    */
   url?: string;
+}
+
+export interface WebhookGetAllWebhooksParams {
+  /**
+   * The account identifier tag.
+   */
+  account_id: string;
 }
 
 export interface WebhookGetWebhookByIDParams {
@@ -671,12 +715,14 @@ export declare namespace Webhooks {
     type WebhookCreateWebhookResponse as WebhookCreateWebhookResponse,
     type WebhookDeleteWebhookResponse as WebhookDeleteWebhookResponse,
     type WebhookEditWebhookResponse as WebhookEditWebhookResponse,
+    type WebhookGetAllWebhooksResponse as WebhookGetAllWebhooksResponse,
     type WebhookGetWebhookByIDResponse as WebhookGetWebhookByIDResponse,
     type WebhookGetWebhooksResponse as WebhookGetWebhooksResponse,
     type WebhookReplaceWebhookResponse as WebhookReplaceWebhookResponse,
     type WebhookCreateWebhookParams as WebhookCreateWebhookParams,
     type WebhookDeleteWebhookParams as WebhookDeleteWebhookParams,
     type WebhookEditWebhookParams as WebhookEditWebhookParams,
+    type WebhookGetAllWebhooksParams as WebhookGetAllWebhooksParams,
     type WebhookGetWebhookByIDParams as WebhookGetWebhookByIDParams,
     type WebhookGetWebhooksParams as WebhookGetWebhooksParams,
     type WebhookReplaceWebhookParams as WebhookReplaceWebhookParams,

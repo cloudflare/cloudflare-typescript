@@ -74,6 +74,8 @@ const runTests = (
       is_default_network: true,
       is_deleted: true,
       name: 'us-east-1-vpc',
+      page: 1,
+      per_page: 1,
     });
   });
 

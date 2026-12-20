@@ -15,7 +15,9 @@ export { Settings, BaseSettings } from './settings/index';
 export {
   Submissions,
   BaseSubmissions,
+  type SubmissionCreateResponse,
   type SubmissionListResponse,
+  type SubmissionCreateParams,
   type SubmissionListParams,
   type SubmissionListResponsesV4PagePaginationArray,
 } from './submissions';

@@ -13,6 +13,30 @@ export class BaseOverrideCodes extends APIResource {
   ] as const);
 
   /**
+   * Generates an account-wide or device-specific uninstall protection override code.
+   *
+   * @example
+   * ```ts
+   * const overrideCode =
+   *   await client.zeroTrust.devices.overrideCodes.create({
+   *     account_id: 'account_id',
+   *     duration_hours: 1,
+   *     scope: 'account',
+   *     type: 'uninstall_protection',
+   *   });
+   * ```
+   */
+  create(params: OverrideCodeCreateParams, options?: RequestOptions): APIPromise<OverrideCodeCreateResponse> {
+    const { account_id, ...body } = params;
+    return (
+      this._client.post(path`/accounts/${account_id}/devices/override_codes`, {
+        body,
+        ...options,
+      }) as APIPromise<{ result: OverrideCodeCreateResponse }>
+    )._thenUnwrap((obj) => obj.result);
+  }
+
+  /**
    * Fetches a one-time use admin override code for a device. This relies on the
    * **Admin Override** setting being enabled in your device configuration. Not
    * supported when
@@ -66,6 +90,13 @@ export class BaseOverrideCodes extends APIResource {
 }
 export class OverrideCodes extends BaseOverrideCodes {}
 
+export interface OverrideCodeCreateResponse {
+  /**
+   * Uninstall protection override code.
+   */
+  code: string;
+}
+
 export interface OverrideCodeListResponse {
   disable_for_time?: OverrideCodeListResponse.DisableForTime;
 }
@@ -103,6 +134,35 @@ export interface OverrideCodeGetResponse {
   disable_for_time?: { [key: string]: string };
 }
 
+export interface OverrideCodeCreateParams {
+  /**
+   * Path param
+   */
+  account_id: string;
+
+  /**
+   * Body param: Number of hours for which the override code should remain valid.
+   */
+  duration_hours: number;
+
+  /**
+   * Body param: Whether the code applies to every device in the account or one
+   * physical device.
+   */
+  scope: 'account' | 'device';
+
+  /**
+   * Body param: The feature that the override code applies to.
+   */
+  type: 'uninstall_protection';
+
+  /**
+   * Body param: Physical device ID. Required when scope is device and forbidden when
+   * scope is account.
+   */
+  device_id?: string;
+}
+
 export interface OverrideCodeListParams {
   account_id: string;
 }
@@ -113,8 +173,10 @@ export interface OverrideCodeGetParams {
 
 export declare namespace OverrideCodes {
   export {
+    type OverrideCodeCreateResponse as OverrideCodeCreateResponse,
     type OverrideCodeListResponse as OverrideCodeListResponse,
     type OverrideCodeGetResponse as OverrideCodeGetResponse,
+    type OverrideCodeCreateParams as OverrideCodeCreateParams,
     type OverrideCodeListParams as OverrideCodeListParams,
     type OverrideCodeGetParams as OverrideCodeGetParams,
   };

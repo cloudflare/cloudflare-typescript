@@ -27,8 +27,7 @@ const parentPartialClient = createClient({
 });
 
 const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePresets } }>) => {
-  // TODO: auth not handled well
-  test.skip('create: only required params', async () => {
+  test('create: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.create('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       config: {
@@ -133,8 +132,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('create: required and optional params', async () => {
+  test('create: required and optional params', async () => {
     const response = await client.realtimeKit.presets.create('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       config: {
@@ -205,6 +203,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
         show_participant_list: true,
         waiting_room_type: 'SKIP',
         accept_stage_requests: true,
+        can_edit_meeting_title: true,
         is_recorder: true,
         stage_access: 'ALLOWED',
         stage_enabled: true,
@@ -246,8 +245,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('update: only required params', async () => {
+  test('update: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.update('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -261,8 +259,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('update: required and optional params', async () => {
+  test('update: required and optional params', async () => {
     const response = await client.realtimeKit.presets.update('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -288,6 +285,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
         can_accept_production_requests: true,
         can_change_participant_permissions: true,
         can_edit_display_name: true,
+        can_edit_meeting_title: true,
         can_livestream: true,
         can_record: true,
         can_spotlight: true,
@@ -375,8 +373,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('delete: only required params', async () => {
+  test('delete: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.delete('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -390,16 +387,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('delete: required and optional params', async () => {
+  test('delete: required and optional params', async () => {
     const response = await client.realtimeKit.presets.delete('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('get: only required params', async () => {
+  test('get: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.get('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
     });
@@ -412,8 +407,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('get: required and optional params', async () => {
+  test('get: required and optional params', async () => {
     const response = await client.realtimeKit.presets.get('14a396e7-ca44-4937-bf1f-050a69118543', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       page_no: 0,
@@ -422,8 +416,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('getPresetByID: only required params', async () => {
+  test('getPresetByID: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.getPresetByID('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
@@ -437,16 +430,14 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('getPresetByID: required and optional params', async () => {
+  test('getPresetByID: required and optional params', async () => {
     const response = await client.realtimeKit.presets.getPresetByID('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {
       account_id: '023e105f4ecef8ad9ca31a8372d0c353',
       app_id: '14a396e7-ca44-4937-bf1f-050a69118543',
     });
   });
 
-  // TODO: auth not handled well
-  test.skip('replacePresetByID: only required params', async () => {
+  test('replacePresetByID: only required params', async () => {
     const responsePromise = client.realtimeKit.presets.replacePresetByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -555,8 +546,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
-  // TODO: auth not handled well
-  test.skip('replacePresetByID: required and optional params', async () => {
+  test('replacePresetByID: required and optional params', async () => {
     const response = await client.realtimeKit.presets.replacePresetByID(
       '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
       {
@@ -630,6 +620,7 @@ const runTests = (client: PartialCloudflare<{ realtimeKit: { presets: BasePreset
           show_participant_list: true,
           waiting_room_type: 'SKIP',
           accept_stage_requests: true,
+          can_edit_meeting_title: true,
           is_recorder: true,
           stage_access: 'ALLOWED',
           stage_enabled: true,
