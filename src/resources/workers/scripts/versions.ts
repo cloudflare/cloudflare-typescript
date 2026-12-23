@@ -41,7 +41,7 @@ export class BaseVersions extends APIResource {
     return (
       this._client.post(
         path`/accounts/${account_id}/workers/scripts/${scriptName}/versions`,
-        multipartFormRequestOptions({ query: { bindings_inherit }, body, ...options }, this._client),
+        multipartFormRequestOptions({ query: { bindings_inherit }, body, ...options }, this._client, 'json'),
       ) as APIPromise<{ result: VersionCreateResponse }>
     )._thenUnwrap((obj) => obj.result);
   }

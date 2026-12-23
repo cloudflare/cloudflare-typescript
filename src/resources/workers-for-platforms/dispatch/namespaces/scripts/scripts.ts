@@ -115,6 +115,7 @@ export class BaseScripts extends APIResource {
             headers: buildHeaders([{ 'Content-Type': 'application/javascript' }, options?.headers]),
           },
           this._client,
+          'json',
         ),
       ) as APIPromise<{ result: ScriptUpdateResponse }>
     )._thenUnwrap((obj) => obj.result);

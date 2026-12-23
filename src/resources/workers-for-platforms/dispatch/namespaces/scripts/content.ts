@@ -66,6 +66,7 @@ export class BaseContent extends APIResource {
             ]),
           },
           this._client,
+          'json',
         ),
       ) as APIPromise<{ result: ScriptsAPI.Script }>
     )._thenUnwrap((obj) => obj.result);

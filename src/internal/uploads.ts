@@ -1,6 +1,7 @@
 import { type RequestOptions } from './request-options';
 import type { FilePropertyBag, Fetch } from './builtin-types';
 import type { BaseCloudflare } from '../client';
+import { buildHeaders } from './headers';
 import { ReadableStreamFrom } from './shims';
 
 export type BlobPart = string | ArrayBuffer | ArrayBufferView | Blob | DataView;
@@ -69,16 +70,24 @@ export const isAsyncIterable = (value: any): value is AsyncIterable<any> =>
   value != null && typeof value === 'object' && typeof value[Symbol.asyncIterator] === 'function';
 
 /**
+ * By default nested values are flattened into bracketed keys, e.g. `metadata[main_module]`.
+ * With `'json'`, each nested object or array is sent as a single `application/json` part instead,
+ * and arrays of files are repeated under the bare key.
+ */
+type MultipartSyntax = 'json';
+
+/**
  * Returns a multipart/form-data request if any part of the given request body contains a File / Blob value.
  * Otherwise returns the request as is.
  */
 export const maybeMultipartFormRequestOptions = async (
   opts: RequestOptions,
   fetch: BaseCloudflare | Fetch,
+  syntax?: MultipartSyntax,
 ): Promise<RequestOptions> => {
   if (!hasUploadableValue(opts.body)) return opts;
 
-  return { ...opts, body: await createForm(opts.body, fetch) };
+  return multipartFormRequestOptions({ ...opts, body: opts.body }, fetch, syntax);
 };
 
 type MultipartFormRequestOptions = Omit<RequestOptions, 'body'> & { body: unknown };
@@ -86,8 +95,14 @@ type MultipartFormRequestOptions = Omit<RequestOptions, 'body'> & { body: unknow
 export const multipartFormRequestOptions = async (
   opts: MultipartFormRequestOptions,
   fetch: BaseCloudflare | Fetch,
+  syntax?: MultipartSyntax,
 ): Promise<RequestOptions> => {
-  return { ...opts, body: await createForm(opts.body, fetch) };
+  return {
+    ...opts,
+    // `fetch` has to set `Content-Type` itself so that it includes the multipart boundary
+    headers: buildHeaders([opts.headers, { 'Content-Type': null }]),
+    body: await createForm(opts.body, fetch, syntax),
+  };
 };
 
 const supportsFormDataMap = /* @__PURE__ */ new WeakMap<Fetch, Promise<boolean>>();
@@ -125,6 +140,7 @@ function supportsFormData(fetchObject: BaseCloudflare | Fetch): Promise<boolean>
 export const createForm = async <T = Record<string, unknown>>(
   body: T | undefined,
   fetch: BaseCloudflare | Fetch,
+  syntax?: MultipartSyntax,
 ): Promise<FormData> => {
   if (!(await supportsFormData(fetch))) {
     throw new TypeError(
@@ -132,7 +148,8 @@ export const createForm = async <T = Record<string, unknown>>(
     );
   }
   const form = new FormData();
-  await Promise.all(Object.entries(body || {}).map(([key, value]) => addFormValue(form, key, value)));
+  const add = syntax === 'json' ? addFormValueJson : addFormValue;
+  await Promise.all(Object.entries(body || {}).map(([key, value]) => add(form, key, value)));
   return form;
 };
 
@@ -183,5 +200,19 @@ const addFormValue = async (form: FormData, key: string, value: unknown): Promis
     throw new TypeError(
       `Invalid value given to form, expected a string, number, boolean, object, Array, File or Blob but got ${value} instead`,
     );
+  }
+};
+
+const addFormValueJson = async (form: FormData, key: string, value: unknown): Promise<void> => {
+  if (Array.isArray(value) && value.some(isUploadable)) {
+    // one at a time, to keep the files in the order they were given
+    for (const entry of value) await addFormValueJson(form, key, entry);
+  } else if (typeof value === 'object' && value !== null && !isUploadable(value)) {
+    form.append(key, makeFile([JSON.stringify(value)], key, { type: 'application/json' }), key);
+  } else if (isNamedBlob(value) && value instanceof File) {
+    // keep directories in the name, as Worker modules are imported by path
+    form.append(key, value, value.name);
+  } else {
+    await addFormValue(form, key, value);
   }
 };

@@ -42,7 +42,7 @@ export class BaseSettings extends APIResource {
     return (
       this._client.patch(
         path`/accounts/${account_id}/workers/dispatch/namespaces/${dispatch_namespace}/scripts/${scriptName}/settings`,
-        multipartFormRequestOptions({ body, ...options }, this._client),
+        multipartFormRequestOptions({ body, ...options }, this._client, 'json'),
       ) as APIPromise<{ result: SettingEditResponse }>
     )._thenUnwrap((obj) => obj.result);
   }
