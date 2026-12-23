@@ -36,7 +36,7 @@ export class BaseScriptAndVersionSettings extends APIResource {
     return (
       this._client.patch(
         path`/accounts/${account_id}/workers/scripts/${scriptName}/settings`,
-        multipartFormRequestOptions({ body, ...options }, this._client),
+        multipartFormRequestOptions({ body, ...options }, this._client, 'json'),
       ) as APIPromise<{ result: ScriptAndVersionSettingEditResponse }>
     )._thenUnwrap((obj) => obj.result);
   }

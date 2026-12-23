@@ -49,6 +49,7 @@ export class BaseValues extends APIResource {
         multipartFormRequestOptions(
           { query: { expiration, expiration_ttl }, body, ...options },
           this._client,
+          'json',
         ),
       ) as APIPromise<{ result: ValueUpdateResponse | null }>
     )._thenUnwrap((obj) => obj.result);

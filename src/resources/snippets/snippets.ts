@@ -42,7 +42,7 @@ export class BaseSnippets extends APIResource {
     return (
       this._client.put(
         path`/zones/${zone_id}/snippets/${snippetName}`,
-        multipartFormRequestOptions({ body, ...options }, this._client),
+        multipartFormRequestOptions({ body, ...options }, this._client, 'json'),
       ) as APIPromise<{ result: SnippetUpdateResponse }>
     )._thenUnwrap((obj) => obj.result);
   }
